@@ -11,9 +11,7 @@ fi
 
 # Remove stuff
 packages_to_remove=(
-    "tflint",
-    "kbenv",
-    "git-fresh"
+
 )
 
 for package in "${packages_to_remove[@]}"; do
@@ -22,8 +20,6 @@ for package in "${packages_to_remove[@]}"; do
         brew uninstall "$package"
     fi
 done
-
-pipx uninstall busylight-for-humans || true
 
 e_success "Cleanup complete"
 
