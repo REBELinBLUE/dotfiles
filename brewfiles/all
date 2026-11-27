@@ -57,6 +57,7 @@ brew 'php'
 brew 'php@8.4'
 brew 'php@8.3'
 brew 'php@8.2'
+brew 'pie'
 
 # Install media tools
 brew 'ffmpeg'
