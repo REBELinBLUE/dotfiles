@@ -75,6 +75,7 @@ brew 'colima', restart_service: :always  #   brew services start colima
 brew 'docker'
 brew 'docker-compose'
 brew 'docker-buildx'
+brew 'docker-clean'
 brew 'docker-credential-helper'
 brew 'hadolint'
 brew 'lazydocker'
