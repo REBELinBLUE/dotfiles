@@ -13,6 +13,7 @@ fi
 packages_to_remove=(
     "mysql-client@8.0"
     "helmenv"
+    "lazydocker"
 )
 
 rm $HOME/.ssh/config.d

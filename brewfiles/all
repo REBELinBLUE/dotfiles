@@ -78,7 +78,6 @@ brew 'docker-buildx'
 brew 'docker-clean'
 brew 'docker-credential-helper'
 brew 'hadolint'
-brew 'lazydocker'
 brew 'ctop'
 brew 'dive'
 
