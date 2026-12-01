@@ -47,12 +47,6 @@ git clone https://github.com/serialhex/nano-highlight.git /opt/nano-highlight
     ./"${KREW}" install krew
 )
 
-#https://github.com/abiosoft/colima/issues/1431
-mkdir -p ~/.docker/cli-plugins
-ln -sfn $(brew --prefix)/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
-ln -sfn $(brew --prefix)/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx
-ln -sfn $(brew --prefix)/opt/docker-credential-helper/bin/docker-credential-osxkeychain ~/.docker/cli-plugins/docker-credential-osxkeychain
-
 kubectl krew install images
 kubectl krew install tree
 kubectl krew install neat

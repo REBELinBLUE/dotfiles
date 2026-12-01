@@ -16,6 +16,7 @@ set -gx HOMEBREW_REPOSITORY "/opt/homebrew"
 set -xg XDG_CONFIG_HOME $HOME/.config
 set -xg XDG_CACHE_HOME $HOME/.cache
 set -xg XDG_DATA_HOME $HOME/.local/share
+set -xg XDG_STATE_HOME $HOME/.local/state
 set -xg XDG_RUNTIME_DIR $XDG_CACHE_HOME
 
 # Setup terminal, and turn on colors
@@ -60,7 +61,6 @@ set -xg BABEL_CACHE_PATH $XDG_CACHE_HOME/babel.json
 set -xg GEMRC $XDG_CONFIG_HOME/gemrc/config  # Is this still used?
 #set -xg GEM_HOME $HOME/.local/lib/ruby/gems/$RUBY_VERSION # FIXME: Why is this not working?
 set -xg GEM_SPEC_CACHE $XDG_CACHE_HOME/gem/specs
-#set -xg DOCKER_CONFIG $XDG_CONFIG_HOME/docker
 set -xg GRIPHOME $XDG_CONFIG_HOME/grip # Is this still used?
 set -xg VIMINIT 'let $MYVIMRC="$XDG_CONFIG_HOME/vim/vimrc" | source $MYVIMRC'
 set -xg NVM_DIR $XDG_CONFIG_HOME/nvm
