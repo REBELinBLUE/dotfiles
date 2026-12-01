@@ -1,7 +1,3 @@
-# The following lines were added by Docker Desktop to add commands to your PATH.
-export PATH="$PATH:/Users/stephen.ball/.docker/bin"
-# End of Docker Desktop section.
-
 # Load exports
 source $HOME/.dotfiles/files/shell/fish/scripts/exports.fish
 
