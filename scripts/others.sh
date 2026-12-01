@@ -47,6 +47,10 @@ git clone https://github.com/serialhex/nano-highlight.git /opt/nano-highlight
     ./"${KREW}" install krew
 )
 
+mkdir -p ~/.docker/cli-plugins
+ln -sfn $(brew --prefix)/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
+ln -sfn $(brew --prefix)/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx
+
 kubectl krew install images
 kubectl krew install tree
 kubectl krew install neat
@@ -63,8 +67,6 @@ cargo install cargo-cache
 cargo install jless
 
 pyenv install 2.7.18
-kbenv use 1.25.2
-helmenv use 3.11.3
 
 mkdir -p $XDG_RUNTIME_DIR/1password
 ln -s ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock $XDG_RUNTIME_DIR/1password/agent.sock

@@ -71,6 +71,10 @@ brew 'gitup'
 brew 'diff-so-fancy'
 
 # Docker related
+brew 'colima', restart_service: :always  #   brew services start colima
+brew 'docker'
+brew 'docker-compose'
+brew 'docker-buildx'
 brew 'hadolint'
 brew 'lazydocker'
 brew 'ctop'
@@ -84,7 +88,7 @@ brew 'stern'
 brew 'kubecolor'
 brew 'k9s'
 brew 'popeye'
-brew 'helmenv' # Instead of helm
+brew 'helm'
 brew 'kubeseal'
 #brew 'linkerd'
 #brew 'velero'
@@ -156,7 +160,7 @@ brew 'ripgrep'
 brew 'asciinema'
 brew 'agg'
 brew 'tree'
-brew 'sleepwatcher' #   brew services start sleepwatcher
+brew 'sleepwatcher', restart_service: :always #   brew services start sleepwatcher
 brew 'topgrade'
 brew 'direnv'
 brew 'viddy'

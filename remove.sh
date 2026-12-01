@@ -12,6 +12,7 @@ fi
 # Remove stuff
 packages_to_remove=(
     "mysql-client@8.0"
+    "helmenv"
 )
 
 for package in "${packages_to_remove[@]}"; do
