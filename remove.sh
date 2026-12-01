@@ -15,6 +15,8 @@ packages_to_remove=(
     "helmenv"
 )
 
+rm $HOME/.ssh/config.d
+
 for package in "${packages_to_remove[@]}"; do
     if brew list "$package" &>/dev/null; then
         e_arrow "Removing $package..."

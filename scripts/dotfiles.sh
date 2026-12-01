@@ -58,13 +58,12 @@ if [ ! -f $HOME/.config/git/config ]; then
     #     path = ~/.config/git/personal
 fi
 
-# Symlink the ssh config files
 if [ ! -d $HOME/.ssh ]; then
     mkdir $HOME/.ssh
 fi
 
-if [ ! -e $HOME/.ssh/config.d ]; then
-    ln -s $HOME/.dotfiles/files/.ssh/config.d/ $HOME/.ssh/config.d
+if [ ! -f $HOME/.ssh/config ]; then
+    echo -e "Include $HOME/.dotfiles/files/.ssh/config.d/*.config" > $HOME/.ssh/config
 fi
 
 # Starship
