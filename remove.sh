@@ -11,9 +11,7 @@ fi
 
 # Remove stuff
 packages_to_remove=(
-    "mysql-client@8.0"
-    "helmenv"
-    "lazydocker"
+
 )
 
 if [ -e $HOME/.ssh/config.d ]; then
@@ -24,6 +22,17 @@ for package in "${packages_to_remove[@]}"; do
     if brew list "$package" &>/dev/null; then
         e_arrow "Removing $package..."
         brew uninstall "$package"
+    fi
+done
+
+paths_to_remove=(
+
+)
+
+for path in "${paths_to_remove[@]}"; do
+    if [ -e $path ]; then
+        e_arrow "Removing $path..."
+        rm -ri $path
     fi
 done
 

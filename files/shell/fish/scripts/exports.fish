@@ -36,7 +36,7 @@ set -xg NPM_CONFIG_LOGLEVEL "error"
 #set -xg GPG_TTY (tty)
 set -xg SSH_AUTH_SOCK $XDG_RUNTIME_DIR/1password/agent.sock
 
-set -x DOCKER_HOST unix://$HOME/.colima/default/docker.sock
+#set -xg DOCKER_HOST unix://$HOME/.colima/default/docker.sock
 
 # Look for terminfo files under data
 set -xg TERMINFO $XDG_RUNTIME_DIR/terminfo
