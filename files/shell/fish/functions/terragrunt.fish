@@ -1,4 +1,4 @@
-function terragrunt
+function terragrunt --wraps=terragrunt
     set -l cmd terragrunt $argv
 
     if set -q OP_ENV
