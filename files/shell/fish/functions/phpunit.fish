@@ -1,4 +1,4 @@
-function phpunit -d "Runs PHPUnit"
+function phpunit -d "Runs PHPUnit" --wraps=phpunit
     php (which phpunit) "$argv"
 
     if [ $status -eq 0 ]

@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 
-mkdir -p ~/.docker/cli-plugins
+set -euo pipefail
 
-ln -sfn $(brew --prefix)/opt/docker-compose/bin/docker-compose ~/.docker/cli-plugins/docker-compose
-ln -sfn $(brew --prefix)/opt/docker-buildx/bin/docker-buildx ~/.docker/cli-plugins/docker-buildx
-#ln -sfn $(brew --prefix)/opt/docker-credential-helper/bin/docker-credential-osxkeychain ~/.docker/cli-plugins/docker-credential-osxkeychain
-#ln -sfn $(brew --prefix)/opt/docker-clean/bin/docker-clean ~/.docker/cli-plugins/docker-clean
+mkdir -p "$HOME/.docker/"
 
-# FIXME: Populate credstore in docker config
+config="$HOME/.docker/config.json"
 
-# FIXME: Implement
-#https://github.com/abiosoft/colima/issues/1431
-# https://github.com/abiosoft/colima/issues/1431#issuecomment-4583502829
-# FIXME: Move
+if [[ ! -s "$config" ]]; then
+  printf '{}' > "$config"
+fi
 
-# FIXME: Remove this once XDG_CONFIG_HOME is gone
-ln -s ~/.config/colima ~/.colima
+plugin_dir="$(brew --prefix)/lib/docker/cli-plugins"
+tmp="$(mktemp "${config}.XXXXXX")"
+#trap 'rm -f "$tmp"' EXIT
+
+jq --arg plugin_dir "$plugin_dir" \
+  '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]' \
+  "$config" > "$tmp"
+
+mv -f "$tmp" "$config"

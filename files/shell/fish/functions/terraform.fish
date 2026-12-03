@@ -1,4 +1,4 @@
-function terraform
+function terraform --wraps=terraform
     set -l cmd terraform $argv
 
     if set -q OP_ENV
