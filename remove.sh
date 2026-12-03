@@ -21,7 +21,7 @@ fi
 for package in "${packages_to_remove[@]}"; do
     if brew list "$package" &>/dev/null; then
         e_arrow "Removing $package..."
-        brew uninstall "$package"
+        brew uninstall --zap "$package"
     fi
 done
 
