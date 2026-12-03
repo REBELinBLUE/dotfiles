@@ -2,6 +2,7 @@ fish_variables
 
 completions/fisher.fish
 completions/nvm.fish
+
 functions/__bass.py
 functions/__nvm_run.fish
 functions/bass.fish
@@ -14,3 +15,4 @@ functions/nvm_alias_command.fish
 functions/nvm_alias_function.fish
 functions/yarn.fish
 functions/man.fish
+functions/christmas.fish

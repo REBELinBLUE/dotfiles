@@ -232,4 +232,4 @@ format = '[ $time]($style)'
 disabled = false
 
 [docker_context]
-disabled = true
+disabled = false
