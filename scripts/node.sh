@@ -16,5 +16,5 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 nvm install --lts
 nvm alias default node
-npm install -g eslint create-project jscs npm-check json5 serve markdownlint-cli markdown-toc @bchatard/alfred-jetbrains
+npm install -g eslint create-project jscs npm-check json5 markdownlint-cli @bchatard/alfred-jetbrains
 npm config -g set init-license MIT
