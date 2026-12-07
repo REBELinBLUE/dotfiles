@@ -1,4 +1,5 @@
 # Load exports
+
 source $HOME/.config/fish/scripts/exports.fish
 
 set -U fish_greeting ""
