@@ -11,7 +11,13 @@
 [includeIf "hasconfig:remote.*.url:git@github.com:REBELinBLUE/**"]
     path = ~/.config/git/personal
 
-[includeIf "hasconfig:remote.*.url:git@github.com:lend-inves/**"]
+[includeIf "hasconfig:remote.*.url:https://github.com/REBELinBLUE/**"]
+    path = ~/.config/git/personal
+
+[includeIf "hasconfig:remote.*.url:git@github.com:lend-invest/**"]
+    path = ~/.config/git/work
+
+[includeIf "hasconfig:remote.*.url:https://github.com/lend-invest/**"]
     path = ~/.config/git/work
 
 [apply]
