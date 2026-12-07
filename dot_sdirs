@@ -3,7 +3,6 @@ export DIR_dotfiles="$HOME/.dotfiles"
 
 export DIR_infra="/Volumes/Workspace/infrastructure"
 export DIR_aws="/Volumes/Workspace/infrastructure/aws/main"
-export DIR_unclutter="$HOME/Library/Containers/com.softwareambience.Unclutter/Data/Library/Application Support/Unclutter/FileStorage"
 
 export DIR_icloud="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
 export DIR_podcasts="$HOME/Library/Group Containers/243LU875E5.groups.com.apple.podcasts/Library/Cache"
