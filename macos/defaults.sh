@@ -249,8 +249,8 @@ defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string
 # Terminal                                                                    #
 ###############################################################################
 
-open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/IR_Black.terminal
-open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/Afterglow.terminal
+#open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/IR_Black.terminal
+#open -g -a /System/Applications/Utilities/Terminal.app $HOME/.dotfiles/prefs/Afterglow.terminal
 
 # Only use UTF-8 in Terminal.app
 defaults write com.apple.terminal StringEncodings -array 4
