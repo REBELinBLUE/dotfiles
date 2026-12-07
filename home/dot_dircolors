@@ -1,6 +1,23 @@
 # Configuration file for dircolors, a utility to help you set the
 # LS_COLORS environment variable used by GNU ls with the --color option.
 
+# ---------------------------------------------------------------------------
+# CUSTOMISATIONS: how this file differs from GNU dircolors' built-in defaults
+# (compared against `dircolors -b` from coreutils 9.12)
+#
+#  * Basic file types (the NORMAL..EXEC block below): changed lines are marked
+#    "CHANGED" with the default value. In short, directories, symlinks,
+#    executables, sockets and doors are plain (00) instead of bold (01), and
+#    orphaned/missing links, capability files and other-writable dirs use
+#    different colours.
+#  * File extensions: heavily customised and grouped into the "##" sections
+#    below (archives, images, documents, templates, audio, video, config,
+#    source code, data, logs, special files, machine-generated files). The
+#    built-in defaults colour far fewer extensions.
+#  * Unchanged from the defaults: FIFO, BLK, CHR, SETUID, SETGID,
+#    STICKY_OTHER_WRITABLE, STICKY.
+# ---------------------------------------------------------------------------
+
 # Copyright (C) 1996, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006
 # Free Software Foundation, Inc.
 # Copying and distribution of this file, with or without modification,
@@ -62,27 +79,27 @@ TERM xterm-termite
 # Background color codes:
 # 40=black 41=red 42=green 43=yellow 44=blue 45=magenta 46=cyan 47=white
 
-NORMAL                  00          # global default, although everything should be something.
-FILE                    01;34       # normal file
-RESET                   00          # reset to "normal" color
-DIR                     00;34       # directory
-LINK                    00;36       # symbolic link.  (If you set this to 'target' instead of a
+NORMAL                  00          # global default, although everything should be something. CHANGED: default has no entry (unset)
+FILE                    01;34       # normal file. CHANGED: default has no entry (unset)
+RESET                   00          # reset to "normal" color. CHANGED: default is 0 (same colour, written 00)
+DIR                     00;34       # directory. CHANGED: default 01;34 (bold blue)
+LINK                    00;36       # symbolic link. CHANGED: default 01;36 (bold cyan). (If you set this to 'target' instead of a
                                     # numerical value, the color is as for the file pointed to.)
-MULTIHARDLINK           00;37       # regular file with more than one link
-FIFO                    40;33       # pipe
-SOCK                    00;35       # socket
-DOOR                    00;35       # door
-BLK                     40;33;01    # block device driver
-CHR                     40;33;01    # character device driver
-ORPHAN                  00;05;37;41 # orphaned syminks
-MISSING                 00;05;37;41 # ... and the files they point to
-SETUID                  37;41       # file that is setuid (u+s)
-SETGID                  30;43       # file that is setgid (g+s)
-CAPABILITY              30;41       # file with capability
-STICKY_OTHER_WRITABLE   30;42       # dir that is sticky and other-writable (+t,o+w)
-OTHER_WRITABLE          04;34       # dir that is other-writable (o+w) and not sticky
-STICKY                  37;44       # dir with the sticky bit set (+t) and not other-writable
-EXEC                    00;32       # This is for files with execute permission:
+MULTIHARDLINK           00;37       # regular file with more than one link. CHANGED: default 00
+FIFO                    40;33       # pipe (default)
+SOCK                    00;35       # socket. CHANGED: default 01;35 (bold magenta)
+DOOR                    00;35       # door. CHANGED: default 01;35 (bold magenta)
+BLK                     40;33;01    # block device driver (default)
+CHR                     40;33;01    # character device driver (default)
+ORPHAN                  00;05;37;41 # orphaned syminks. CHANGED: default 40;31;01 (bold red on black)
+MISSING                 00;05;37;41 # ... and the files they point to. CHANGED: default 00
+SETUID                  37;41       # file that is setuid (u+s) (default)
+SETGID                  30;43       # file that is setgid (g+s) (default)
+CAPABILITY              30;41       # file with capability. CHANGED: default 00
+STICKY_OTHER_WRITABLE   30;42       # dir that is sticky and other-writable (+t,o+w) (default)
+OTHER_WRITABLE          04;34       # dir that is other-writable (o+w) and not sticky. CHANGED: default 34;42 (blue on green)
+STICKY                  37;44       # dir with the sticky bit set (+t) and not other-writable (default)
+EXEC                    00;32       # This is for files with execute permission. CHANGED: default 01;32 (bold green)
 
 # If you use DOS-style suffixes, you may want to uncomment the following:
 .cmd 00;33 # executables (yellow)
