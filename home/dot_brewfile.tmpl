@@ -1,5 +1,3 @@
-# brewfile for all machines
-
 # Taps
 tap 'alehouse/homebrew-unofficial'
 tap 'wagoodman/dive'
@@ -193,6 +191,7 @@ brew 'elio'
 brew 'poppler'
 brew 'resvg'
 brew '7zip'
+
 cask 'copilot-cli'
 
 # Taps
@@ -200,7 +199,7 @@ cask 'copilot-cli'
 #tap 'homebrew/cask-fonts'
 
 # Make sure apps get installed in system Applications dir
-cask_args appdir: '/Applications'
+#cask_args appdir: '/Applications'
 
 brew 'svn'
 
@@ -217,7 +216,7 @@ brew 'svn'
 # cask 'virtualbox'
 # cask 'virtualbox-extension-pack'
 # cask 'paw'
-#cask 'java'
+# cask 'java'
 
 cask 'ngrok'
 
@@ -237,3 +236,65 @@ cask 'font-source-serif-pro'
 cask 'font-fira-code'
 cask 'font-fira-mono-nerd-font'
 cask 'font-fira-code-nerd-font'
+
+{{ if eq .machine "personal" }}
+# Additional brewfile only for personal Macs
+
+####tap 'caskroom/cask'
+
+cask_args appdir: '/Applications'
+
+#brew 'mplayer'
+brew 'switchaudio-osx'
+brew 'media-info'
+brew 'xvid'
+brew 'tvnamer'
+brew 'rtmpdump'
+brew 'atomicparsley'
+brew 'id3v2'
+brew 'get_iplayer'
+brew 'libdvdcss'
+brew 'handbrake'
+brew 'k3d'
+brew 'yt-dlp'
+
+# cask 'garmin-express'
+# cask 'houdahgeo'
+# cask 'imageoptim'
+# cask 'transmission'
+# cask 'vlc'
+# cask 'gitbook-editor'
+# cask 'medis'
+# cask 'handbrake'
+# cask 'mdrp'
+# cask 'batch-rip-actions-for-automator'
+# cask 'garmin-virb-edit'
+# cask 'boxofsnoo-fairmount'
+
+{{ else if eq .machine "work" }}
+# Additional brewfile only for work Mac
+
+#tap 'cloudflare/cloudflare'
+tap 'lucagrulla/tap'
+tap 'hashicorp/tap'
+
+brew 'xan'
+brew 'pre-commit'
+brew 'kubecm'
+brew 'kind'
+brew 'docker-credential-helper-ecr'
+brew 'switchaudio-osx'
+brew 'terraformer'
+brew 'aws-sam-cli'
+brew 'git-filter-repo'
+brew 'hashicorp/tap/vault'
+brew 'liquibase'
+
+#cask 'cloudflare/cloudflare/cf-terraforming'
+
+brew 'cw'
+brew 'gradle'
+brew 'openjdk@21'
+
+cask 'claude-code@beta'
+{{ end }}
