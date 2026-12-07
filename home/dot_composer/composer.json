@@ -1,0 +1,15 @@
+{
+    "require": {
+        "ergebnis/composer-normalize": "^2.5",
+        "icanhazstring/composer-unused": "^0.9.3"
+    },
+    "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true,
+            "icanhazstring/composer-unused": true
+        },
+        "platform": {
+            "php": "8.4"
+        }
+    }
+}
