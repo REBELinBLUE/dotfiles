@@ -1,8 +1,8 @@
 # Templated: paths here are target paths (relative to $HOME), not source names.
-{{- if ne .chezmoi.os "darwin" }}
+{{ if ne .chezmoi.os "darwin" }}
 .brewfile
-{{- end }}
+{{ end }}
 
-{{- if eq .machine "work" -}}
+{{ if eq .machine "work" }}
 .get_iplayer/options
-{{- end }}
+{{ end }}
