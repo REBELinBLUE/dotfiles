@@ -1,0 +1,12 @@
+# Colours: Afterglow theme (from Ghostty's built-in themes)
+theme = Afterglow
+
+# Font (the default is the built-in JetBrains Mono)
+font-family = FiraCode Nerd Font Mono
+
+# Stop the cursor blinking, even when a program asks it to blink
+cursor-style-blink = false
+
+# Copy selected text straight to the system clipboard
+# (the macOS default "primary" copies to a pasteboard only Ghostty uses)
+copy-on-select = clipboard
