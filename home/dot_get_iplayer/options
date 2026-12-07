@@ -1,0 +1,3 @@
+output {{ .chezmoi.homeDir }}/Downloads/Torrents/Completed
+type tv
+fileprefix <name>-<episode>
