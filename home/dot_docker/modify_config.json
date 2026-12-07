@@ -1,0 +1,13 @@
+#!/bin/bash
+# Colima and docker CLI also write to this file (currentContext and auths)
+# so only merge in the keys we manage
+
+# cliPluginsExtraDirs: so that `docker compose` & `docker buildx` find brew's plugins
+# credsStore: so that Docker uses the macOS keychain for credentials
+
+set -euo pipefail
+
+plugin_dir="$(brew --prefix)/lib/docker/cli-plugins"
+
+jq -e --arg plugin_dir $plugin_dir \
+  '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]'

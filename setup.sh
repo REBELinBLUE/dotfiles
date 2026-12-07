@@ -3,7 +3,7 @@
 set -euo pipefail
 
 info() { printf "\033[0;34m[info]\033[0m %s\n" "$1"; }
-success()   { printf "\033[0;32m✔ [ok]\033[0m   %s\n" "$1"; }
+success() { printf "\033[0;32m✔ [ok]\033[0m %s\n" "$1"; }
 
 if [ "$(uname)" = Darwin ]; then
     if ! command -v brew &>/dev/null; then
