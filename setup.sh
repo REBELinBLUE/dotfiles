@@ -2,8 +2,6 @@
 
 set -euo pipefail
 
-DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
-
 info() { printf "\033[0;34m[info]\033[0m %s\n" "$1"; }
 success()   { printf "\033[0;32m✔ [ok]\033[0m   %s\n" "$1"; }
 
@@ -24,8 +22,7 @@ fi
 
 success "chezmoi installed - $(chezmoi --version | awk '{print $3}')"
 
-# FIXME: Add this when moved to ~/.dotfiles
-#chezmoi init --source "$DOTFILES_DIR"
+chezmoi init git@github.com:REBELinBLUE/dotfiles.git
 
 chezmoi apply
 
