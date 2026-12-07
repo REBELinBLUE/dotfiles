@@ -1,6 +1,6 @@
 {{ if eq .chezmoi.os "darwin" -}}
 Include {{ .chezmoi.homeDir }}/.colima/ssh_config
-Include ~/.config/colima/ssh_config
+Include {{ .chezmoi.homeDir }}/.config/colima/ssh_config
 {{ end -}}
 
-Include ~/.ssh/config.d/*.config
+Include {{ .chezmoi.homeDir }}/.ssh/config.d/*.config
