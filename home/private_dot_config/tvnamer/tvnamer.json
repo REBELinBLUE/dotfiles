@@ -1,4 +1,3 @@
-{{- if eq .machine "personal" -}}
 {
     "valid_extensions": ["m4v"],
     "search_all_languages": false,
@@ -12,4 +11,3 @@
     "move_files_enable": true,
     "move_files_destination": "./%(seriesname)s/Season %(seasonnumber)d/"
 }
-{{ end -}}
