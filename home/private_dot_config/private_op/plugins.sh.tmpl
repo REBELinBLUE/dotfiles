@@ -1,0 +1,8 @@
+export OP_PLUGIN_ALIASES_SOURCED=1
+{{- if eq .machine "personal" -}}
+alias gh="op plugin run -- gh"
+alias aws="op plugin run -- aws"
+alias gh="op plugin run -- gh"
+alias linode-cli="op plugin run -- linode-cli"
+alias linode="op plugin run -- linode-cli"
+{{- end -}}
