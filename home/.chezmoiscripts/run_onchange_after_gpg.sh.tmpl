@@ -1,0 +1,8 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# all hash: {{ include "private_dot_gnupg" | sha256sum }}
+
+set -uo pipefail
+
+/usr/local/MacGPG2/bin/gpgconf --kill all
+{{ end -}}
