@@ -1,0 +1,71 @@
+# GNU readline configuration, used by bash and other programs linked against
+# readline (e.g. psql, the Python REPL). Fish has its own line editor and
+# ignores this file. Readline finds it at ~/.inputrc, or wherever $INPUTRC points.
+
+# Make Tab autocomplete regardless of filename case
+set completion-ignore-case on
+
+# List all matches in case multiple possible completions are possible
+set show-all-if-ambiguous on
+
+# Immediately add a trailing slash when autocompleting symlinks to directories
+set mark-symlinked-directories on
+
+# Down/Up arrow: search history for commands starting with the text already typed
+# (basically more intelligent Up/Down behavior). \e[B is Down and \e[A is Up.
+"\e[B": history-search-forward
+"\e[A": history-search-backward
+
+# Ctrl+Shift+Right / Ctrl+Shift+Left: move forward / backward one word
+# (modifier code 6 in the escape sequence is Ctrl+Shift)
+"\e[1;6C": forward-word
+"\e[1;6D": backward-word
+
+# Default readline shortcuts, listed here for reference (not set in this file):
+
+# CTRL - A - Beginning
+# CTRL - E - End
+# CTRL - B - Left
+# CTRL - F - Right
+# CTRL - U - Cut all
+# CTRL - K - Cut to right
+# CTRL - H - Delete left
+# CTRL - D - Delete right or exit
+# CTRL - W - Cut one word to left
+# ALT  - D - Cut one word to right
+# CTRL - Y - Paste
+# CTRL - L - Clear
+# CTRL - Z - Suspend
+# CTRL - C - Terminate
+# CTRL - P = Up
+# CTRL - N = Down
+
+# Do not autocomplete hidden files unless the pattern explicitly begins with a dot
+set match-hidden-files off
+
+# Show all autocomplete results at once
+set page-completions off
+
+# If there are more than 200 possible completions for a word, ask to show them all
+set completion-query-items 200
+
+# Show extra file information when completing, like `ls -F` does
+set visible-stats on
+
+# Be more intelligent when autocompleting by also looking at the text after
+# the cursor. For example, when the current line is "cd ~/src/mozil", and
+# the cursor is on the "z", pressing Tab will not autocomplete it to "cd
+# ~/src/mozillail", but to "cd ~/src/mozilla". (This is supported by the
+# Readline used by Bash 4.)
+set skip-completed-text on
+
+# Allow UTF-8 input and output, instead of showing stuff like $'\0123\0456'
+# input-meta / output-meta: pass 8-bit characters through unchanged
+# convert-meta off: do not rewrite 8-bit characters as ESC-prefixed sequences
+set input-meta on
+set output-meta on
+set convert-meta off
+
+# Alt + forward-Delete (fn+Delete on a Mac keyboard) deletes the word after the cursor
+# (kill-word works forward from the cursor, unlike backward-kill-word)
+"\e[3;3~": kill-word
