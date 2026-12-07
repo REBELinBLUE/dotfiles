@@ -1,3 +1,13 @@
+{{- $machine := "server" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $machine = promptChoiceOnce . "machine" "Machine type" (list "work" "personal") "personal" -}}
+{{- else if eq .chezmoi.os "windows" -}}
+{{-   $machine = "windows" -}}
+{{- end -}}
+
 [git]
     autoCommit = true
     autoPush = true
+
+[data]
+    machine = {{ $machine | quote }}
