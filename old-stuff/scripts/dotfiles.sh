@@ -32,12 +32,6 @@ if [ ! -d $HOME/.config/readline/ ]; then
     mkdir -p $HOME/.config/readline/
 fi
 
-if [ ! -e $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty ]; then
-    ln -s $HOME/.dotfiles/files/config/config.ghostty $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
-fi
-
-/usr/local/MacGPG2/bin/gpgconf --kill all
-
 if [ ! -f $HOME/.config/extras.fish ]; then
     echo -e "#!/usr/bin/env fish\n\n# Stick any extra functions and exports for fish in this file" > $HOME/.config/extras.fish
     echo "set -gx HOMEBREW_GITHUB_API_TOKEN your_token_here" >> $HOME/.config/extras.fish
