@@ -49,7 +49,6 @@ cleanup = true
 notify_end = "never"
 
 [git]
-repos = ["~/.dotfiles"]
 #max_concurrency = 5
 # Additional git repositories to pull
 #repos = [
@@ -72,8 +71,8 @@ repos = ["~/.dotfiles"]
 
 # Custom commands
 [commands]
-"Brew Bundle Install" = "brew bundle --file=~/.brewfile --no-upgrade --quiet"
-"Brew Bundle Cleanup" = "~/.dotfiles/remove.sh"
+#"Brew Bundle Install" = "brew bundle --file=~/.brewfile --no-upgrade --quiet"
+#"Brew Bundle Cleanup" = "~/.dotfiles/remove.sh"
 "Colima Runtime" = "colima status >/dev/null 2>&1 && colima update || true"
 #"Python Environment" = "~/dev/.env/bin/pip install -i https://pypi.python.org/simple -U --upgrade-strategy eager jupyter"
 
