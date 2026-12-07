@@ -3,7 +3,8 @@
 .brewfile
 {{ end }}
 
-{{ if neq .machine "personal" }}
+{{ if ne .machine "personal" }}
 .get_iplayer/options
 .config/tvnamer/tvnamer.json
 {{ end }}
+
