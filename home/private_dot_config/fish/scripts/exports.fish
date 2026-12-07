@@ -11,12 +11,6 @@ set -xg HOMEBREW_PREFIX "/opt/homebrew"
 set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
 
-# XDG directories
-set -xg XDG_CONFIG_HOME $HOME/.config
-set -xg XDG_CACHE_HOME $HOME/.cache
-set -xg XDG_DATA_HOME $HOME/.local/share
-set -xg XDG_STATE_HOME $HOME/.local/state
-set -xg XDG_RUNTIME_DIR $XDG_CACHE_HOME
 
 # Prefer UK English and use UTF-8, but sort bytewise. Don't set LC_ALL: it
 # overrides every LC_* variable, including LC_COLLATE.
@@ -31,12 +25,7 @@ set -xg NPM_CONFIG_LOGLEVEL "error"
 # Set the session ssh-agent socket path
 set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
 
-# FIXME: Remove this once XDG_CONFIG_HOME is gone
-set -xg COMPOSER_HOME $HOME/.composer
-
 # Other config files
-set -xg NVM_DIR $XDG_CONFIG_HOME/nvm
-set -xg OP_TOKENS_FILE $HOME/.dotfiles/files/.tokens.env # What is this?
 set -xg TG_LOG_FORMAT bare
 
 set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
