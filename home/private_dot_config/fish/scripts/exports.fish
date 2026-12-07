@@ -1,0 +1,109 @@
+# Make code the default editor locally and nano when via SSH
+if not set -q SSH_CLIENT; and not set -q SSH_TTY
+    set -xg EDITOR "code -w"
+    set -xg KUBE_EDITOR "subl -w"
+else
+    set -xg EDITOR "nano -w"
+end
+
+# Homebrew options from brew shellenv
+set -xg HOMEBREW_PREFIX "/opt/homebrew"
+set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
+set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
+
+# XDG directories
+set -xg XDG_CONFIG_HOME $HOME/.config
+set -xg XDG_CACHE_HOME $HOME/.cache
+set -xg XDG_DATA_HOME $HOME/.local/share
+set -xg XDG_STATE_HOME $HOME/.local/state
+set -xg XDG_RUNTIME_DIR $XDG_CACHE_HOME
+
+# Prefer UK English and use UTF-8, but sort bytewise. Don't set LC_ALL: it
+# overrides every LC_* variable, including LC_COLLATE.
+set -xg LANG "en_GB.UTF-8"
+set -xg LC_CTYPE "en_GB.UTF-8"
+set -xg LC_MESSAGES "en_GB.UTF-8"
+set -xg LC_COLLATE C
+
+# Default log level for NPM
+set -xg NPM_CONFIG_LOGLEVEL "error"
+
+# Set the session ssh-agent socket path
+set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+
+# FIXME: Remove this once XDG_CONFIG_HOME is gone
+set -xg COMPOSER_HOME $HOME/.composer
+
+# Other config files
+set -xg NVM_DIR $XDG_CONFIG_HOME/nvm
+set -xg OP_TOKENS_FILE $HOME/.dotfiles/files/.tokens.env # What is this?
+set -xg TG_LOG_FORMAT bare
+
+set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
+
+set -xg QUOTING_STYLE literal
+
+set -xg GOPATH $HOME/.go
+
+# fish_add_path skips dirs that don't exist or are already in PATH, so nested
+# shells don't duplicate entries. --global --path edits PATH directly instead of
+# the universal fish_user_paths.
+fish_add_path --global --path --append \
+            /usr/local/MacGPG2/bin \
+            $HOME/.local/bin \
+            $HOME/.krew/bin \
+            $HOME/.docker/bin \
+            $GOPATH/bin \
+            $HOME/.composer/vendor/bin \
+            $HOME/.cargo/bin \
+            $HOME/Library/Python/*/bin
+
+# --move keeps this block at the front even if a parent process already put
+# some of these dirs further down PATH.
+fish_add_path --global --path --move \
+        $HOMEBREW_PREFIX/opt/vim/bin \
+        $HOMEBREW_PREFIX/opt/nano/bin \
+        $HOMEBREW_PREFIX/opt/sqlite/bin \
+        $HOMEBREW_PREFIX/bin \
+        $HOMEBREW_PREFIX/sbin \
+        $HOMEBREW_PREFIX/opt/gnu-sed/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/findutils/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/coreutils/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/gnu-indent/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/gnu-tar/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/gnu-which/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/make/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/gnu-getopt/bin \
+        $HOMEBREW_PREFIX/opt/grep/libexec/gnubin \
+        $HOMEBREW_PREFIX/opt/mysql-client@8.4/bin \
+        $HOMEBREW_PREFIX/opt/postgresql@16/bin \
+        /usr/local/sbin
+
+# MANPATH is deliberately left unset. When it is unset, macOS man (/usr/bin/man,
+# search_path) builds the search path from PATH: for each entry it uses
+# <dir>/man if that exists, otherwise for */bin dirs ../share/man and ../man
+# (so /usr/bin gives /usr/share/man). Homebrew puts a man/ link inside each
+# libexec/gnubin, so the GNU pages win in the same order as the GNU commands,
+# and anything added to PATH brings its man pages with it. Uncomment only if a
+# page can't be found that way.
+#set -xg MANPATH $HOMEBREW_PREFIX/opt/findutils/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/coreutils/share/man \
+#                $HOMEBREW_PREFIX/opt/gnu-tar/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/gnu-which/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/gnu-sed/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/make/libexec/gnuman \
+#                $HOMEBREW_PREFIX/opt/mysql-client@8.4/share/man \
+#                $HOMEBREW_PREFIX/opt/postgresql@16/share/man \
+#                $HOMEBREW_PREFIX/share/man \
+#                /usr/local/MacGPG2/share/man \
+#                "" # Trailing ':' makes man also search its default dirs
+
+# Set LS_COLORS
+if status is-interactive
+    if type -q dircolors
+        set -gx LS_COLORS (dircolors -b ~/.dircolors | string match -rg "LS_COLORS='(.*)'")
+    end
+end
+
+# Fix behat colours
+set -xg BEHAT_PARAMS '{"formatters": {"pretty": {"output_styles": {"comment": ["blue"]}}}}'
