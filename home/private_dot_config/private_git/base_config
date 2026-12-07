@@ -1,3 +1,25 @@
+[user]
+    name = Stephen Ball
+    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO97E4/hIR8khtqgkwpvzGhAdHYPx2vsodThUQxFM2XT
+
+[url "git@github.com:lend-invest"]
+    insteadOf = https://github.com/lend-invest
+
+[url "git@github.com:REBELinBLUE"]
+    insteadOf = https://github.com/REBELinBLUE
+
+[includeIf "hasconfig:remote.*.url:git@github.com:REBELinBLUE/**"]
+    path = ~/.config/git/personal
+
+[includeIf "hasconfig:remote.*.url:https://github.com/REBELinBLUE/**"]
+    path = ~/.config/git/personal
+
+[includeIf "hasconfig:remote.*.url:git@github.com:lend-invest/**"]
+    path = ~/.config/git/work
+
+[includeIf "hasconfig:remote.*.url:https://github.com/lend-invest/**"]
+    path = ~/.config/git/work
+
 [apply]
     # Detect whitespace errors when applying a patch
     whitespace = fix
@@ -219,6 +241,3 @@
 
     # Switches to master/main, removes the previous branch then pulls
     done = "!f() { git switch master || git checkout main && git branch -D $(git rev-parse --abbrev-ref @{-1}) && git pull; }; f"
-
-[url "git@github.com:"]
-    insteadOf = https://github.com/
