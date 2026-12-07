@@ -49,19 +49,6 @@ if [ ! -e $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostt
     ln -s $HOME/.dotfiles/files/config/config.ghostty $HOME/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
 fi
 
-# Symlink gnupg
-if [ ! -f $HOME/.gnupg/gpg-agent.conf ]; then
-    ln -s $HOME/.dotfiles/files/config/gpg-agent.conf $HOME/.gnupg/gpg-agent.conf
-fi
-
-if [ ! -f $HOME/.gnupg/gpg.conf ]; then
-    ln -s $HOME/.dotfiles/files/config/gpg.conf $HOME/.gnupg/gpg.conf
-fi
-
-if [ ! -f $HOME/.gnupg/scdaemon.conf ]; then
-    ln -s $HOME/.dotfiles/files/config/scdaemon.conf $HOME/.gnupg/scdaemon.conf
-fi
-
 /usr/local/MacGPG2/bin/gpgconf --kill all
 
 if [ ! -f $HOME/.config/extras.fish ]; then
