@@ -9,8 +9,7 @@ Dotfiles managed with [chezmoi](https://chezmoi.io).
 ## Install
 
 ```bash
-git clone git@github.com:REBELinBLUE/dotfiles.git ~/.dotfiles
-~/.dotfiles/install.sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/REBELinBLUE/dotfiles/HEAD/set.sh)"
 ```
 
 Installs Homebrew and chezmoi if needed, asks work/personal, shows a diff
