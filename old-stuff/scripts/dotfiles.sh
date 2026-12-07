@@ -17,19 +17,6 @@ if is_os "darwin"; then
     done
 fi
 
-# Symlink any files except those listed above
-for path in $HOME/.dotfiles/files/.*; do
-    if [ -f $path ]; then
-        name=$(basename $path)
-
-        if [ -f $HOME/$name ]; then
-            rm $HOME/$name
-        fi
-
-        ln -s $path $HOME/$name
-    fi
-done
-
 # Make ~/.config directory if missing
 if [ ! -d $HOME/.config ]; then
     mkdir $HOME/.config

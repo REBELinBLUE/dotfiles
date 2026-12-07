@@ -1,6 +1,8 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
-# all hash: {{ include "private_dot_gnupg" | sha256sum }}
+# gpg.conf: {{ include "private_dot_gnupg/gpg.conf" | sha256sum }}
+# gpg-agent.conf: {{ include "private_dot_gnupg/gpg-agent.conf" | sha256sum }}
+# scdaemon.conf: {{ include "private_dot_gnupg/scdaemon.conf" | sha256sum }}
 
 set -uo pipefail
 
