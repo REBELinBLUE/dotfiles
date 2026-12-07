@@ -11,7 +11,6 @@ set -xg HOMEBREW_PREFIX "/opt/homebrew"
 set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
 
-
 # Prefer UK English and use UTF-8, but sort bytewise. Don't set LC_ALL: it
 # overrides every LC_* variable, including LC_COLLATE.
 set -xg LANG "en_GB.UTF-8"
