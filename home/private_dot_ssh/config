@@ -1,0 +1,5 @@
+Include ~/.config/colima/ssh_config
+
+Include ~/.colima/ssh_config
+
+Include ~/.ssh/config.d/*.config
