@@ -1,22 +1,17 @@
-{{- if eq .chezmoi.os "darwin" -}}
+{{- /* Rendered only when Dropshare is installed and the link needs fixing; an empty script is skipped by apply and diff */ -}}
+{{- $target := "/opt/homebrew/bin/ffmpeg" -}}
+{{- $link := "/usr/local/bin/ffmpeg-static" -}}
+{{- $apps := concat (glob "/Applications/Dropshare*.app") (glob (joinPath .chezmoi.homeDir "Applications/Dropshare*.app")) -}}
+{{- if and (eq .chezmoi.os "darwin") $apps (stat $target) (ne (output "/bin/sh" "-c" `readlink "$1" || true` "sh" $link | trim) $target) -}}
 #!/usr/bin/env bash
 # Dropshare looks for ffmpeg at /usr/local/bin/ffmpeg-static to convert screen recordings.
-# Runs on every apply and is a no-op when the link is already correct.
 
 set -euo pipefail
 
-shopt -s nullglob
-apps=(/Applications/Dropshare*.app "$HOME"/Applications/Dropshare*.app)
-[ ${#apps[@]} -gt 0 ] || exit 0
-
-target="/opt/homebrew/bin/ffmpeg"
-link="/usr/local/bin/ffmpeg-static"
+target={{ $target | quote }}
+link={{ $link | quote }}
 
 admin_user={{ get . "adminUser" | default "" | quote }}
-
-[ -e "$target" ] || exit 0
-
-[ "$(readlink "$link" 2>/dev/null)" = "$target" ] && exit 0
 
 if [ -n "$admin_user" ] && [ "$admin_user" != "$(id -un)" ]; then
   echo "Linking $link -> $target for Dropshare (as $admin_user: enter its password for su, then again for sudo)"

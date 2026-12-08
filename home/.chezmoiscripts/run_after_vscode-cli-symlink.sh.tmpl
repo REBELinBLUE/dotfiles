@@ -1,17 +1,16 @@
-{{- if eq .chezmoi.os "darwin" -}}
+{{- /* Rendered only when the link needs fixing; an empty script is skipped by apply and diff */ -}}
+{{- $target := "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code" -}}
+{{- $link := "/usr/local/bin/code" -}}
+{{- if and (eq .chezmoi.os "darwin") (stat $target) (ne (output "/bin/sh" "-c" `readlink "$1" || true` "sh" $link | trim) $target) -}}
 #!/usr/bin/env bash
 # Ensure /usr/local/bin/code points at the VS Code CLI.
 
 set -euo pipefail
 
-target="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
-link="/usr/local/bin/code"
+target={{ $target | quote }}
+link={{ $link | quote }}
 
 admin_user={{ get . "adminUser" | default "" | quote }}
-
-[ -e "$target" ] || exit 0
-
-[ "$(readlink "$link" 2>/dev/null)" = "$target" ] && exit 0
 
 if [ -n "$admin_user" ] && [ "$admin_user" != "$(id -un)" ]; then
   echo "Linking $link -> $target (as $admin_user: enter its password for su, then again for sudo)"
