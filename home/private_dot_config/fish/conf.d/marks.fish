@@ -1,3 +1,7 @@
+# Interactive only, and skipped in IntelliJ terminals
+status is-interactive; or return
+set -q __INTELLIJ_COMMAND_HISTFILE__; and return
+
 # Copyright 2013 Kunal Sarkhel
 #
 # Licensed under the Apache License, Version 2.0 (the "License"); you may not
