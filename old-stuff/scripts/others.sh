@@ -11,9 +11,6 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 #pipx install busylight-for-humans
 
-#pip3 install --user datadog
-pip3 install --user linode-cli
-
 # Install additional CLIs
 ln -s $(brew --prefix)/bin/ffmpeg /usr/local/bin/ffmpeg-static
 
