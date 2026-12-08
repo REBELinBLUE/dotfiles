@@ -1,17 +1,13 @@
-{{- if eq .chezmoi.os "darwin" -}}
+{{- /* Rendered only when /opt exists and isn't hidden; an empty script is skipped by apply and diff */ -}}
+{{- if and (eq .chezmoi.os "darwin") (stat "/opt") -}}
+{{- /* BSD stat by full path: GNU coreutils' stat may be first on PATH */ -}}
+{{- if not (regexMatch "(^|,)hidden(,|$)" (output "/usr/bin/stat" "-f" "%Sf" "/opt" | trim)) -}}
 #!/usr/bin/env bash
-# Hide /opt in Finder. Runs on every apply and is a no-op when already hidden.
+# Hide /opt in Finder.
 
 set -euo pipefail
 
 admin_user={{ get . "adminUser" | default "" | quote }}
-
-[ -d /opt ] || exit 0
-
-# BSD stat by full path: GNU coreutils' stat may be first on PATH
-case ",$(/usr/bin/stat -f '%Sf' /opt)," in
-  *,hidden,*) exit 0 ;;
-esac
 
 if [ -n "$admin_user" ] && [ "$admin_user" != "$(id -un)" ]; then
   echo "Hiding /opt (as $admin_user: enter its password for su, then again for sudo)"
@@ -21,3 +17,4 @@ else
   sudo chflags hidden /opt
 fi
 {{ end -}}
+{{- end -}}
