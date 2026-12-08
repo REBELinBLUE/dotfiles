@@ -256,17 +256,6 @@ defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string
 defaults write com.apple.terminal StringEncodings -array 4
 
 ###############################################################################
-# Sublime Text                                                                #
-###############################################################################
-
-# Install Sublime Text settings
-mkdir -p "$HOME/Library/Application Support/Sublime Text/Packages/User/"
-mkdir -p "$HOME/Library/Application Support/Sublime Text/Installed Packages/"
-
-curl -fsSL -o "$HOME/Library/Application Support/Sublime Text/Installed Packages/Package Control.sublime-package" \
-    https://packagecontrol.io/Package%20Control.sublime-package
-
-###############################################################################
 # Transmission                                                                #
 ###############################################################################
 
