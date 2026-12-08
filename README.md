@@ -1,6 +1,6 @@
 # dotfiles
 
-This repository contains my system configuration managed by [chezmoi](https://chezmoi.io).
+This repository contains my dotfiles (and some other things) managed by [chezmoi](https://chezmoi.io).
 
 ## Install
 
