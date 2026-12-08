@@ -1,0 +1,25 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Ensure /usr/local/bin/code points at the VS Code CLI.
+
+set -euo pipefail
+
+target="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+link="/usr/local/bin/code"
+
+admin_user={{ get . "adminUser" | default "" | quote }}
+
+[ -e "$target" ] || exit 0
+
+[ "$(readlink "$link" 2>/dev/null)" = "$target" ] && exit 0
+
+if [ -n "$admin_user" ] && [ "$admin_user" != "$(id -un)" ]; then
+  echo "Linking $link -> $target (as $admin_user: enter its password for su, then again for sudo)"
+  # su -c takes a single command string parsed by the admin's login shell, so quote the paths with %q
+  su "$admin_user" -c "$(printf 'sudo mkdir -p /usr/local/bin && sudo ln -sfn %q %q' "$target" "$link")"
+else
+  echo "Linking $link -> $target (requires sudo)"
+  sudo mkdir -p /usr/local/bin
+  sudo ln -sfn "$target" "$link"
+fi
+{{ end -}}
