@@ -15,4 +15,7 @@ mkdir -p "$NVM_DIR"
 
 nvm install --lts --latest-npm
 nvm alias default 'lts/*'
+
+# Stable path to the default version's bin for PATH (see fish 00-exports)
+ln -sfn "$NVM_DIR/versions/node/$(nvm version default)" "$NVM_DIR/default"
 {{ end -}}

@@ -14,5 +14,6 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 # rm -rf ~/.cache/npm/ ~/.config/nvm/
 # brew install nvm
 
-npm install -g eslint create-project jscs npm-check json5 markdownlint-cli @bchatard/alfred-jetbrains
+#npm install -g eslint create-project jscs npm-check json5 markdownlint-cli 
+npm install -g @bchatard/alfred-jetbrains
 

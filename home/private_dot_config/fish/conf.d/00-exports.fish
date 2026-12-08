@@ -44,6 +44,7 @@ end
 fish_add_path --global --path --append \
             /usr/local/MacGPG2/bin \
             $HOME/.local/bin \
+            $HOME/.nvm/default/bin \
             $HOME/.krew/bin \
             $GOPATH/bin \
             $HOME/.composer/vendor/bin \

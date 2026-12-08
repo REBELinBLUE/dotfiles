@@ -1,0 +1,5 @@
+# Nano syntax highlighting definitions, included from ~/.nanorc
+[".local/share/nano-highlight"]
+    type = "git-repo"
+    url = "https://github.com/serialhex/nano-highlight.git"
+    refreshPeriod = "168h"
