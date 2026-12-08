@@ -1,0 +1,20 @@
+{
+	"bootstrapped": true,
+	"in_process_packages":
+	[
+	],
+	"installed_packages":
+	[
+		"Alignment",
+		"DashDoc",
+		"Dockerfile Syntax Highlighting",
+		"DotENV",
+		"EditorConfig",
+		"fish",
+		"Package Control",
+		"Pretty JSON",
+		"Theme - Afterglow",
+		"TrailingSpaces",
+        "Markdown Extended"
+	],
+}
