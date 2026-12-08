@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source $HOME/.local/share/chezmoi/scripts/utils/utils.sh
+source $HOME/.local/share/chezmoi/old-stuff/scripts/utils/utils.sh
 
 # Ask for the administrator password upfront
 sudo -v
@@ -37,8 +37,6 @@ git clone https://github.com/serialhex/nano-highlight.git /opt/nano-highlight
 
 helm plugin install https://github.com/databus23/helm-diff.git --version master # FIXME
 helm plugin install https://github.com/chartmuseum/helm-push.git
-
-pyenv install 2.7.18
 
 #ln -s ~/.dotfiles/bin/notify-yubikey-sign /usr/local/bin/notify-yubikey-sign
 #ln -s ~/.dotfiles/bin/notify-yubikey-ssh /usr/local/bin/notify-yubikey-ssh

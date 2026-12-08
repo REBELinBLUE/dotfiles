@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# Script to set up GPG keys and configure YubiKey for use with GPG
+
 # Hacked together from https://github.com/DataDog/yubikey & https://github.com/drduh/YubiKey-Guide/tree/1ad37577db92726eadde4dc302a6f982ba7e82dc#create-temporary-working-directory-for-gpg
 
 ykman info

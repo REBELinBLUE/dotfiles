@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source $HOME/.local/share/chezmoi/scripts/utils/utils.sh
+source $HOME/.local/share/chezmoi/old-stuff/scripts/utils/utils.sh
 
 if ! is_os "darwin"; then
     e_error "The setup script is only for OS X"
