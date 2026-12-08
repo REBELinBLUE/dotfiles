@@ -4,12 +4,7 @@ set -euo pipefail
 
 # Remove stuff
 packages_to_remove=(
-    "switchaudio-osx"
-    "aws-vault"
-    "aws-nuke"
-    "vault"
-    "liquibase"
-    "claude-code@beta"
+
 )
 
 for package in "${packages_to_remove[@]}"; do

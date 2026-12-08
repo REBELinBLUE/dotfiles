@@ -41,8 +41,6 @@ Thumbs.db
 
 # IDE's and Editors #
 #####################
-*.sublime-project
-*.sublime-workspace
 .idea
 .vscode
 **/.claude/settings.local.json
