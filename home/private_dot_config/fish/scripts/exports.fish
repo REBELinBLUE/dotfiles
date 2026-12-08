@@ -21,8 +21,8 @@ set -xg LC_COLLATE C
 set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Set the session ssh-agent socket path
-if [ -e "~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock" ]; fi
-    set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 end
 
 # Other config files
@@ -34,7 +34,7 @@ set -xg QUOTING_STYLE literal
 
 set -xg GOPATH $HOME/.go
 
-if [ -e "$HOMEBREW_PREFIX/opt/openjdk@21" ]; fish
+if test -e "$HOMEBREW_PREFIX/opt/openjdk@21"
     set -xg JAVA_HOME $HOMEBREW_PREFIX/opt/openjdk@21
 end
 
