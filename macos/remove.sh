@@ -14,11 +14,7 @@ for package in "${packages_to_remove[@]}"; do
     fi
 done
 
-cargo uninstall jless
-cargo uninstall cargo-update
-cargo uninstall cargo-cache
-cargo uninstall git-tools
-
-rm -rf ~/.cargo
+brew untap localstack/tap
+rm /usr/local/bin/m
 
 #e_success "Cleanup complete"

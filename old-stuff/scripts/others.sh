@@ -19,8 +19,6 @@ pip3 install --user http-prompt
 #pip3 install --user datadog
 pip3 install --user linode-cli
 
-curl -fsSL https://raw.githubusercontent.com/rgcr/m-cli/master/install.sh |  sh
-
 # Install additional CLIs
 ln -s $(brew --prefix)/bin/ffmpeg /usr/local/bin/ffmpeg-static
 
