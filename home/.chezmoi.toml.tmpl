@@ -1,9 +1,12 @@
 {{- $machine := "server" -}}
+{{- $adminUser := "" -}}
 {{- if eq .chezmoi.os "darwin" -}}
 {{-   $machine = promptChoiceOnce . "machine" "Machine type" (list "work" "personal") "personal" -}}
+{{-   $adminUser = promptStringOnce . "adminUser" "Admin username for sudo tasks (blank if your own user is an admin)" -}}
 {{- else if eq .chezmoi.os "windows" -}}
 {{-   $machine = "windows" -}}
 {{- end -}}
 
 [data]
     machine = {{ $machine | quote }}
+    adminUser = {{ $adminUser | quote }}
