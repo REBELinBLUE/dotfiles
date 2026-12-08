@@ -3,8 +3,10 @@ Host linode
     User stephen
     HostName rebelinblue.com
 
+{{- if eq .chezmoi.os "darwin" }}
 # Web Hosting - Dropshare
 Host dropshare
     HostName rebelinblue.com
     User dropshare
     IdentityFile ~/.ssh/keys/dropshare_key
+{{- end }}
