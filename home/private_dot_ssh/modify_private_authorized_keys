@@ -1,0 +1,28 @@
+#!/bin/sh
+
+KEYS="
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEgnlCD5hNitroeqHKun4svSkQwkt6OcWkTyA0g66Wj5
+"
+
+# Read the current authorized_keys content from stdin into a temp file
+tmpfile="$(mktemp)"
+trap 'rm -f "${tmpfile}"' EXIT
+cat > "${tmpfile}"
+
+# Output the existing content unchanged
+cat "${tmpfile}"
+
+# Ensure existing file ends with a newline before appending
+if [ -s "${tmpfile}" ] && [ -n "$(tail -c 1 "${tmpfile}")" ]; then
+    printf '\n'
+fi
+
+# Append each key if an exact line match is not already present
+printf '%s\n' "${KEYS}" | while IFS= read -r key; do
+    # Skip empty lines
+    [ -z "${key}" ] && continue
+
+    if ! grep -Fxq "${key}" "${tmpfile}"; then
+        printf '%s\n' "${key}"
+    fi
+done
