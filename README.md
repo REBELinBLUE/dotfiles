@@ -14,19 +14,15 @@ always **server** and never prompts. The answer lives in
 
 ## Layout
 
-Everything chezmoi manages is under `home/`
+Everything chezmoi manages is under `home/`, files follow a certain [naming convention](https://www.chezmoi.io/reference/target-types/) but as the scripts have additional functionality they are as follow
 
-
-- `.chezmoi.toml.tmpl`: Settings for chezmoi
-- `.chezmoiignore.tmpl`: Files which are skipped on certain machines or OSes
-- `.chezmoiscripts/*`: Scripts which run whenever they change, or conditionally when other files change
 - `.chezmoiscripts/run_after_*`: Sets up symlinks on macOS when the source files become available
 - `.chezmoiscripts/run_onchange_after_brew-bundle.sh.tmpl`: Runs whenever `dot_brewfile.tmpl` changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
 - `.chezmoiscripts/run_onchange_after_composer-install.sh.tmpl`: Runs whenever `dot_composer/composer.lock` changes to install new composer packages
 - `.chezmoiscripts/run_onchange_after_fisher.sh.tmpl`: Runs whenever `private_dot_config/fish/fish_plugins.tmpl` changes to install new fisher plugins.
 - `.chezmoiscripts/run_onchange_after_gpg.sh.tmpl`: Runs whenever any GPG config changes to restart gpgconf
-- `.chezmoiscripts/run_onchange_after_helm-plugins.sh.tmpl`: Runs to install helm plugins from the `plugins` array
-- `.chezmoiscripts/run_onchange_after_httpie-plugins.sh.tmpl`: Runs to install httpie plugins from the `plugins` array
+- `.chezmoiscripts/run_onchange_after_helm-plugins.sh.tmpl`: Runs whenever `dot_helmplugins` changes to install new helm plugins.
+- `.chezmoiscripts/run_onchange_after_httpie-plugins.sh.tmpl`: Runs whenever `dot_httpieplugins` changes to install new helm plugins.
 - `.chezmoiscripts/run_onchange_after_krewfile.sh.tmpl`: Runs whenever `dot_krewfile` changes to run install krew plugins
 - `.chezmoiscripts/run_onchange_after_nvm-lts.sh.tmpl`: Setup nvm to install the latest lts release initally
 
@@ -36,8 +32,8 @@ These scripts only set up the inital applications, plugins etc or install new on
 
 When removing things from dotfiles
 
-- `.chezmoiremove.tmpl`: Add the paths to cause them to be removed from all machines
-- `run_onchange_after_cleanup.sh.tmpl`: Add to the arrays to cause `brew` to remove things (TODO: helm plugin, fisher plugin, krew plugin)
+- `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
+- `run_onchange_after_cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins, krew plugins, fisher plugins & httpie plugins to be removed.
 
 ## Install
 
