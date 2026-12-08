@@ -13,6 +13,7 @@ set functioncolor yellow
 # Dim line numbers on the terminal's own background
 set numbercolor gray,normal
 
+{{ if eq .chezmoi.os "darwin" -}}
 # Syntax highlighting: Homebrew nano's own set
 include "/opt/homebrew/share/nano/*.nanorc"
 
@@ -21,4 +22,8 @@ include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/Dockerfile.nanorc"
 include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/toml.nanorc"
 include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/ini.nanorc"
 include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/dotenv.nanorc"
+{{- else -}}
+# Syntax highlighting: everything from nano-highlight (see .chezmoiexternal.toml)
+include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/*.nanorc"
+{{- end }}
 
