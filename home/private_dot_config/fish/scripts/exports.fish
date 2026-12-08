@@ -32,6 +32,8 @@ set -xg QUOTING_STYLE literal
 
 set -xg GOPATH $HOME/.go
 
+set -xg JAVA_HOME $HOMEBREW_PREFIX/opt/openjdk@21
+
 # fish_add_path skips dirs that don't exist or are already in PATH, so nested
 # shells don't duplicate entries. --global --path edits PATH directly instead of
 # the universal fish_user_paths.
