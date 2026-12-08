@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-github_token="$(op read "op://Private/Github/OTHER TOKENS/Composer" --account=my.1password.com)"
+github_token="$(op read "{{ .secrets.composerGithubToken }}" --account="{{ .secrets.onepasswordAccount }}")"
 
 # Match JSON formatting (tab indent, no trailing newline)
 out="$(jq -n -e --tab --arg token "$github_token" \

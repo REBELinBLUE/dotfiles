@@ -10,3 +10,13 @@
 [data]
     machine = {{ $machine | quote }}
     adminUser = {{ $adminUser | quote }}
+
+{{- if eq .chezmoi.os "darwin" }}
+[data.secrets]
+    # 1Password vault references 
+    composerGithubToken = "op://Private/Github/OTHER TOKENS/Composer"
+    dropsharePrivateKey = "op://Private/Dropshare SSH Key/dropshare_key"
+    dropsharePublicKey = "op://Private/Dropshare SSH Key/Public Key"
+    ngrokAuthtoken = "op://Private/ngrok/authtoken"
+    onepasswordAccount = "my.1password.com"
+{{- end -}}
