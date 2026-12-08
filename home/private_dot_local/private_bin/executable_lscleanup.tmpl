@@ -1,0 +1,10 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Rebuild the Launch Services database (fixes duplicate "Open With" entries)
+
+lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+
+"$lsregister" -gc
+"$lsregister" -r -f -all local,system,user
+killall Finder
+{{ end -}}
