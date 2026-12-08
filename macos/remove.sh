@@ -14,7 +14,4 @@ for package in "${packages_to_remove[@]}"; do
     fi
 done
 
-brew untap localstack/tap
-rm /usr/local/bin/m
-
 #e_success "Cleanup complete"
