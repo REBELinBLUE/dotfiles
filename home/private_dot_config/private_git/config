@@ -1,5 +1,6 @@
 [user]
     name = Stephen Ball
+    email = stephen@rebelinblue.com
     signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO97E4/hIR8khtqgkwpvzGhAdHYPx2vsodThUQxFM2XT
 
 [url "git@github.com:lend-invest"]
@@ -7,12 +8,6 @@
 
 [url "git@github.com:REBELinBLUE"]
     insteadOf = https://github.com/REBELinBLUE
-
-[includeIf "hasconfig:remote.*.url:git@github.com:REBELinBLUE/**"]
-    path = ~/.config/git/personal
-
-[includeIf "hasconfig:remote.*.url:https://github.com/REBELinBLUE/**"]
-    path = ~/.config/git/personal
 
 [includeIf "hasconfig:remote.*.url:git@github.com:lend-invest/**"]
     path = ~/.config/git/work
@@ -61,7 +56,6 @@
     defaultBranch = main
 
 [gpg]
-    #program = /usr/local/bin/notify-yubikey-sign
     format = ssh
 
 [gpg "ssh"]
@@ -76,7 +70,6 @@
     quotepath = false
     excludesfile =  ~/.config/git/ignore
     #attributesfile = ~/.config/git/attributes
-    #sshCommand = /usr/local/bin/notify-yubikey-ssh
 
     pager = diff-so-fancy | less --tabs=4 -RFX
 
