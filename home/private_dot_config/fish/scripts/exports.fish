@@ -45,7 +45,6 @@ fish_add_path --global --path --append \
             /usr/local/MacGPG2/bin \
             $HOME/.local/bin \
             $HOME/.krew/bin \
-            $HOME/.docker/bin \
             $GOPATH/bin \
             $HOME/.composer/vendor/bin \
             $HOME/.cargo/bin \ # Not actually used right now
