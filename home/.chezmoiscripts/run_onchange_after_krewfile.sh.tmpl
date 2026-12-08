@@ -1,0 +1,9 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# .brewfile: {{ include "dot_krewfile.tmpl" | sha256sum }}
+
+set -uo pipefail
+
+krewfile -command "kubectl krew" || echo "krewfile: some entries failed"
+
+{{ end -}}
