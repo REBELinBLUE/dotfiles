@@ -9,11 +9,11 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 # Remove stuff
 packages_to_remove=(
-
+    "gist"
 )
 
 paths_to_remove=(
-
+    "$HOME/.gist"
 )
 
 for package in ${packages_to_remove[@]+"${packages_to_remove[@]}"}; do
