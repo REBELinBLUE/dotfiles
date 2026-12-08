@@ -1,0 +1,4 @@
+{{- if or (stat "/Applications/IntelliJ IDEA.app") (stat (joinPath .chezmoi.homeDir "Applications/IntelliJ IDEA.app")) -}}
+#!/usr/bin/env bash
+exec open -na "IntelliJ IDEA.app" --args "$@"
+{{ end -}}
