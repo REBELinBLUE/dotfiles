@@ -2,20 +2,6 @@
 
 source $HOME/.dotfiles/scripts/utils/utils.sh
 
-# Symlink sublime settings files
-if is_os "darwin"; then
-    for path in ${HOME}/.dotfiles/files/sublimetext/*.sublime-settings; do
-        if [ -f "${path}" ]; then
-            name=$(basename "${path}")
-
-            if [ -f "${HOME}/Library/Application Support/Sublime Text/Packages/User/${name}" ]; then
-                rm "${HOME}/Library/Application Support/Sublime Text/Packages/User/${name}"
-            fi
-
-            ln -s "${path}" "${HOME}/Library/Application Support/Sublime Text/Packages/User/${name}"
-        fi
-    done
-fi
 
 if [ ! -f $HOME/.config/extras.fish ]; then
     echo -e "#!/usr/bin/env fish\n\n# Stick any extra functions and exports for fish in this file" > $HOME/.config/extras.fish
