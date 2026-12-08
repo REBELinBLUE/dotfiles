@@ -4,7 +4,7 @@ This repository contains my system configuration managed by [chezmoi](https://ch
 
 ## Machines
 
-`chezmoi init` asks a Mac whether it's **work** or **personal**. Linux is always **server** and never prompts.
+`chezmoi init` asks on macOS whether it's **work** or **personal**. Linux is always **server** and never prompts.
 
 ## Install
 

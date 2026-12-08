@@ -2,6 +2,10 @@
 # composer.lock: {{ include "dot_composer/composer.lock" | sha256sum }}
 
 set -euo pipefail
+{{ if eq .chezmoi.os "darwin" }}
+export PATH="/opt/homebrew/bin:$PATH"
+{{ end }}
+command -v composer >/dev/null || exit 0
 
 cd "$HOME/.composer"
 

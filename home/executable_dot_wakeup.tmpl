@@ -6,8 +6,8 @@
 
 {{- if eq .machine "work" }}
 # Only open MuteMe-Client on weekdays between 8am and 6pm on the work laptop
-day_of_week=$(date +%u) # Day of the week (1-7, where 1 = Monday)
-current_hour=$(date +%-H) # Current hour (0-23, no leading zero)
+# day_of_week=$(date +%u) # Day of the week (1-7, where 1 = Monday)
+# current_hour=$(date +%-H) # Current hour (0-23, no leading zero)
 
 # if [[ "$day_of_week" -le 5 && "$current_hour" -ge 8 && "$current_hour" -lt 18 ]]; then
 #     open --background /Applications/MuteMe-Client.app
@@ -15,15 +15,15 @@ current_hour=$(date +%-H) # Current hour (0-23, no leading zero)
 
 
 # # If connected to the microphone, switch to it and unmute
-# if SwitchAudioSource -t output -f cli -a | cut -d',' -f1 | grep -qx "Razer"; then
-#     SwitchAudioSource -t input -i 149 # Razer
-#     SwitchAudioSource -t input -m unmute
+# if /opt/homebrew/bin/SwitchAudioSource -t output -f cli -a | cut -d',' -f1 | grep -qx "Razer"; then
+#     /opt/homebrew/bin/SwitchAudioSource -t input -i 149 # Razer
+#     /opt/homebrew/bin/SwitchAudioSource -t input -m unmute
 # fi
 
 # # If connected to the monitor, switch the audio output to it and mute
-# if SwitchAudioSource -t output -f cli -a | cut -d',' -f1 | grep -qx "C34J79x"; then
-#     SwitchAudioSource -t output -s "C34J79x"  # -u BuiltInSpeakerDevice
-#     #SwitchAudioSource -t output -m mute || true
-#     /usr/local/bin/m volume mute
-    # fi
+# if /opt/homebrew/bin/SwitchAudioSource -t output -f cli -a | cut -d',' -f1 | grep -qx "C34J79x"; then
+#     /opt/homebrew/bin/SwitchAudioSource -t output -s "C34J79x"  # -u BuiltInSpeakerDevice
+#     #/opt/homebrew/bin/SwitchAudioSource -t output -m mute || true
+#     /opt/homebrew/bin/m volume mute
+# fi
 {{- end }}

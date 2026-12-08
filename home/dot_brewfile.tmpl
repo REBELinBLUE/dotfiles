@@ -37,7 +37,7 @@ brew 'rsync'
 brew 'less'
 brew 'ack'
 brew 'unzip'
-brew 'expect'
+brew 'expect' # Deprecated (unmaintained); depends on deprecated tcl-tk@8
 brew 'duf'
 
 # Install shells
@@ -109,7 +109,7 @@ brew 'awscli'
 cask 'tfswitch' # Instead of terraform
 brew 'tgswitch'
 brew 'tfsec'
-brew 'terrascan'
+brew 'terrascan' # Deprecated: upstream repo archived
 brew 'trivy'
 brew 'tf-summarize'
 
@@ -166,7 +166,7 @@ brew 'sleepwatcher', restart_service: :always #   brew services start sleepwatch
 brew 'topgrade'
 brew 'direnv'
 brew 'viddy'
-brew 'the_silver_searcher'
+brew 'the_silver_searcher' # Depends on deprecated pcre; ripgrep is also installed
 brew 'duck'
 
 # Used to colorise some output
@@ -210,8 +210,10 @@ cask 'ngrok'
 
 # Fonts
 cask 'font-source-code-pro'
-cask 'font-source-sans-pro'
-cask 'font-source-serif-pro'
+# Removed from Homebrew: Adobe replaced these with redesigned fonts under new
+# family names (font-source-sans-3 "Source Sans 3", font-source-serif-4 "Source Serif 4")
+#cask 'font-source-sans-pro'
+#cask 'font-source-serif-pro'
 cask 'font-fira-code'
 cask 'font-fira-mono-nerd-font'
 cask 'font-fira-code-nerd-font'
@@ -253,7 +255,7 @@ brew 'pre-commit'
 brew 'kubecm'
 brew 'kind'
 brew 'docker-credential-helper-ecr'
-brew 'terraformer'
+brew 'terraformer' # Deprecated: upstream repo archived
 brew 'aws-sam-cli'
 brew 'git-filter-repo'
 brew 'hashicorp/tap/vault'

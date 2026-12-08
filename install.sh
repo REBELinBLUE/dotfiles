@@ -22,9 +22,7 @@ fi
 
 success "chezmoi installed - $(chezmoi --version | awk '{print $3}')"
 
-chezmoi init git@github.com:REBELinBLUE/dotfiles.git
-
-chezmoi apply
+chezmoi init --apply https://github.com/REBELinBLUE/dotfiles.git
 
 success "dotfiles applied"
 
