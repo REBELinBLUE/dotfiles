@@ -7,8 +7,6 @@ if status is-interactive
         if type -q starship
             starship init fish | source
         end
-
-        source $HOME/.config/fish/scripts/helpers.fish
     end
 
     # if type -q gpgconf
