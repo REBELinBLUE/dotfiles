@@ -84,12 +84,3 @@ is_os() {
     return 1
 }
 
-WORK_HOSTNAME="Stephen-Ball-L56HJQV7CR"
-
-is_work_machine() {
-    if [[ "$(scutil --get LocalHostName 2>/dev/null)" == "${WORK_HOSTNAME}" ]]; then
-        return 0
-    fi
-
-    return 1
-}

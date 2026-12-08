@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Ensure the latest Node LTS is installed via nvm and is the default.
+# 'lts/*' always resolves to the newest installed LTS; topgrade installs new LTS releases.
+
+set -uo pipefail
+
+nvm_sh=/opt/homebrew/opt/nvm/nvm.sh
+[ -s "$nvm_sh" ] || exit 0
+
+export NVM_DIR="$HOME/.nvm"
+mkdir -p "$NVM_DIR"
+# shellcheck source=/dev/null
+. "$nvm_sh" --no-use
+
+nvm install --lts --latest-npm
+nvm alias default 'lts/*'
+{{ end -}}
