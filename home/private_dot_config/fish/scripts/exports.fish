@@ -47,7 +47,8 @@ fish_add_path --global --path --append \
             $HOME/.krew/bin \
             $GOPATH/bin \
             $HOME/.composer/vendor/bin \
-            $HOME/.cargo/bin \ # Not actually used right now
+            # Not actually used right now
+            $HOME/.cargo/bin \
             $HOME/Library/Python/*/bin
 
 # --move keeps this block at the front even if a parent process already put
