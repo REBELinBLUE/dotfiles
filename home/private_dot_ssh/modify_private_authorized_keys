@@ -1,5 +1,6 @@
 #!/bin/sh
 
+# Hard coded rather than read from 1password as this is to apply on Linux servers
 KEYS="
 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEgnlCD5hNitroeqHKun4svSkQwkt6OcWkTyA0g66Wj5
 "
