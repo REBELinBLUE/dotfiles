@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# Set up GPG agent to use Yubikey for SSH
+# Since migrated to 1password for SSH key management
+
 install() {
     cat << EOF > gpg.gpg-agent.plist
 <?xml version="1.0" encoding="UTF-8"?>

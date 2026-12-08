@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-source $HOME/.local/share/chezmoi/scripts/utils/utils.sh
+source $HOME/.local/share/chezmoi/old-stuff/scripts/utils/utils.sh
 
 
 if [ ! -f $HOME/.config/extras.fish ]; then
