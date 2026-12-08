@@ -1,0 +1,5 @@
+{{- if or (stat "/Applications/DataGrip.app") (stat (joinPath .chezmoi.homeDir "Applications/DataGrip.app")) -}}
+#!/usr/bin/env bash
+
+exec open -na "DataGrip.app" --args "$@"
+{{ end -}}

@@ -1,0 +1,4 @@
+{{- if or (stat "/Applications/PhpStorm.app") (stat (joinPath .chezmoi.homeDir "Applications/PhpStorm.app")) -}}
+#!/usr/bin/env bash
+exec open -na "PhpStorm.app" --args "$@"
+{{ end -}}
