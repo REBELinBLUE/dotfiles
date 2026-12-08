@@ -2,15 +2,19 @@
 
 This repository contains my system configuration managed by [chezmoi](https://chezmoi.io).
 
+## Install
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/REBELinBLUE/dotfiles/HEAD/install.sh)"
+```
+
+This install chezmoi and applies the repo.
+
+On macOS it will also install homebrew and run `brew bundle`, then optionally apply macOS defaults.
+
 ## Machines
 
 `chezmoi init` asks on macOS whether it's **work** or **personal**. Linux is always **server** and never prompts. Windows is not supported.
-
-## Machines
-
-`chezmoi init` asks a Mac once whether it's **work** or **personal**; Linux is
-always **server** and never prompts. The answer lives in
-`~/.config/chezmoi/chezmoi.toml` (re-ask with `chezmoi init --prompt`).
 
 ## Layout
 
@@ -35,19 +39,9 @@ When removing things from dotfiles
 - `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
 - `run_onchange_after_cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins, krew plugins, fisher plugins & httpie plugins to be removed.
 
-## Install
+### Adding custom variables & functions to fish
 
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/REBELinBLUE/dotfiles/HEAD/install.sh)"
-```
-
-This install chezmoi and applies the repo.
-
-On macOS it will also install homebrew and run `brew bundle`, then optionally apply macOS defaults.
-
-### Add custom commands
-
-If `~/.config/extras.fish` exists, it will be sourced along with the other files. You can use this to add a few custom commands, or to add commands you don’t want to commit to a public repository.
+If `~/.config/extras.fish` exists, it will be sourced along with the other files. You can use this to add a few custom functions, or to add variables you don’t want to commit to a public repository.
 
 ## TODO
 
