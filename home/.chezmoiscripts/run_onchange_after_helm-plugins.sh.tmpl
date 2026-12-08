@@ -1,8 +1,6 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
-# Install missing Helm plugins. Re-runs whenever this list changes.
-
-# FIXME: Why is helm disabled in topgrade?
+# .helmplugins: {{ include "dot_helmplugins" | sha256sum }}
 
 set -euo pipefail
 
@@ -14,22 +12,25 @@ command -v helm >/dev/null || exit 0
 # git's fsmonitor daemon (core.fsmonitor in ~/.config/git/config) leaves in .git
 export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.fsmonitor GIT_CONFIG_VALUE_0=false
 
-# "name url"
-plugins=(
-    # "diff https://github.com/databus23/helm-diff"
-    # Only needed to push to ChartMuseum; helm push is built in for OCI registries
-    # "cm-push https://github.com/chartmuseum/helm-push"
-)
+helmplugins_file="${HOME}/.helmplugins"
+
+if [[ ! -f "$helmplugins_file" ]]; then
+    exit 0
+fi
 
 installed=$(helm plugin list | awk 'NR > 1 { print $1 }')
 
-for entry in ${plugins[@]+"${plugins[@]}"}; do
-    name=${entry%% *}
-    url=${entry#* }
+while IFS= read -r line; do
+    # Skip comments and empty lines
+    [[ "$line" =~ ^[[:space:]]*# ]] && continue
+    [[ -z "$line" ]] && continue
+
+    name=${line%% *}
+    url=${line#* }
 
     if ! grep -qx "$name" <<<"$installed"; then
         echo "Installing helm plugin $name..."
         helm plugin install --verify=false "$url"
     fi
-done
+done < "$helmplugins_file"
 {{ end -}}

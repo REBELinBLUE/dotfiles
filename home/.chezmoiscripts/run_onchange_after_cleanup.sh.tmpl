@@ -7,15 +7,37 @@ set -euo pipefail
 
 export PATH="/opt/homebrew/bin:$PATH"
 
-# Remove stuff
+# Homebrew packages to remove
 packages_to_remove=(
-    "gist"
+    # "gist"
 )
 
+# Paths to remove
 paths_to_remove=(
-    "$HOME/.gist"
+    # "$HOME/.gist"
 )
 
+# Helm plugins to remove
+helm_plugins_to_remove=(
+    # "diff"
+)
+
+# Krew plugins to remove
+krew_plugins_to_remove=(
+    # "tree"
+)
+
+# Fisher plugins to remove
+fisher_plugins_to_remove=(
+    # "decors/fish-colored-man"
+)
+
+# HTTPie plugins to remove
+httpie_plugins_to_remove=(
+    # "httpie-oauth"
+)
+
+# Remove Homebrew packages
 for package in ${packages_to_remove[@]+"${packages_to_remove[@]}"}; do
     if brew list "$package" &>/dev/null; then
         e_arrow "Removing $package..."
@@ -23,18 +45,57 @@ for package in ${packages_to_remove[@]+"${packages_to_remove[@]}"}; do
     fi
 done
 
+# Remove helm plugins
+if command -v helm >/dev/null 2>&1; then
+    installed=$(helm plugin list | awk 'NR > 1 { print $1 }')
+    for plugin in ${helm_plugins_to_remove[@]+"${helm_plugins_to_remove[@]}"}; do
+        if grep -qx "$plugin" <<<"$installed"; then
+            e_arrow "Removing helm plugin $plugin..."
+            helm plugin uninstall "$plugin"
+        fi
+    done
+fi
+
+# Remove krew plugins
+if command -v kubectl-krew >/dev/null 2>&1; then
+    installed=$(kubectl krew list | awk '{ print $1 }')
+    for plugin in ${krew_plugins_to_remove[@]+"${krew_plugins_to_remove[@]}"}; do
+        if grep -qx "$plugin" <<<"$installed"; then
+            e_arrow "Removing krew plugin $plugin..."
+            kubectl krew uninstall "$plugin"
+        fi
+    done
+fi
+
+# Remove fisher plugins
+if command -v fisher >/dev/null 2>&1; then
+    installed=$(fisher list)
+    for plugin in ${fisher_plugins_to_remove[@]+"${fisher_plugins_to_remove[@]}"}; do
+        if grep -q "^${plugin}" <<<"$installed"; then
+            e_arrow "Removing fisher plugin $plugin..."
+            fisher remove "$plugin"
+        fi
+    done
+fi
+
+# Remove httpie plugins
+if command -v httpie >/dev/null 2>&1; then
+    installed=$(httpie cli plugins list)
+    for plugin in ${httpie_plugins_to_remove[@]+"${httpie_plugins_to_remove[@]}"}; do
+        if grep -q "^${plugin}[[:space:](]" <<<"$installed"; then
+            e_arrow "Removing HTTPie plugin $plugin..."
+            httpie cli plugins uninstall "$plugin"
+        fi
+    done
+fi
+
+# Remove paths
 for path in ${paths_to_remove[@]+"${paths_to_remove[@]}"}; do
     if [ -e "$path" ] || [ -L "$path" ]; then
         e_arrow "Removing $path..."
-        # -I asks once per path instead of once per file inside it
         rm -rI "$path"
     fi
 done
-
-# TODO:
-#helm plugin remove 
-#krew plugin remove
-#fisher plugin remove
 
 e_success "Cleanup complete"
 {{ end -}}
