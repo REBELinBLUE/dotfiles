@@ -21,7 +21,9 @@ set -xg LC_COLLATE C
 set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Set the session ssh-agent socket path
-set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+if [ -e "~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock" ]; fi
+    set -xg SSH_AUTH_SOCK ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
+end
 
 # Other config files
 set -xg TG_LOG_FORMAT bare
@@ -32,7 +34,9 @@ set -xg QUOTING_STYLE literal
 
 set -xg GOPATH $HOME/.go
 
-set -xg JAVA_HOME $HOMEBREW_PREFIX/opt/openjdk@21
+if [ -e "$HOMEBREW_PREFIX/opt/openjdk@21" ]; fish
+    set -xg JAVA_HOME $HOMEBREW_PREFIX/opt/openjdk@21
+end
 
 # fish_add_path skips dirs that don't exist or are already in PATH, so nested
 # shells don't duplicate entries. --global --path edits PATH directly instead of

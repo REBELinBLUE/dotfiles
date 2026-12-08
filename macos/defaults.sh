@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# From https://macos-defaults.com
+
 set -euo pipefail
 
 # Close any open System Settings panes, to prevent them from overriding

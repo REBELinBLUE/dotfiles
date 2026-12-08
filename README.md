@@ -9,11 +9,10 @@ This repository contains my system configuration managed by [chezmoi](https://ch
 ## Install
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/REBELinBLUE/dotfiles/HEAD/set.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/REBELinBLUE/dotfiles/HEAD/install.sh)"
 ```
 
-Installs Homebrew and chezmoi if needed, asks work/personal, shows a diff
-before replacing any existing file, runs `brew bundle` and optionally applies macOS defaults.
+Installs Homebrew and chezmoi if needed, runs `brew bundle` and applies macOS defaults.
 
 ### Add custom commands
 
