@@ -32,6 +32,14 @@ set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
 
 set -xg QUOTING_STYLE literal
 
+# Reuse the Composer GitHub OAuth token
+# if test -e ~/.composer/auth.json; and type -q jq
+#     set -l token (jq -r '."github-oauth"."github.com" // empty' < ~/.composer/auth.json)
+#     if test -n "$token"
+#         set -gx GITHUB_TOKEN $token
+#     end
+# end
+
 set -xg GOPATH $HOME/.go
 
 if test -e "$HOMEBREW_PREFIX/opt/openjdk@21"

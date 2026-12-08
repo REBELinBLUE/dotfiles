@@ -18,15 +18,13 @@ Installs Homebrew and chezmoi if needed, runs `brew bundle` and applies macOS de
 
 If `~/.config/extras.fish` exists, it will be sourced along with the other files. You can use this to add a few custom commands, or to add commands you don’t want to commit to a public repository.
 
-
 ## Final steps
 
 Run the following commands to authenticate with various services
 
 ```bash
-$ composer config --global github-oauth.github.com OAUTH_TOKEN
-$ gist --login
-$ ngrok authtoken OAUTH_TOKEN
+$ composer config --global github-oauth.github.com OAUTH_TOKEN  # FIXME: Get from 1password
+$ ngrok authtoken OAUTH_TOKEN # FIXME: Get from 1password
 $ asciinema auth
-$ gh auth login
+$ gh auth login # Should now use 1password
 ```
