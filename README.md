@@ -8,13 +8,11 @@ This repository contains my dotfiles (and some other things) managed by [chezmoi
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/REBELinBLUE/dotfiles/HEAD/install.sh)"
 ```
 
-This install chezmoi and applies the repo.
+This installs chezmoi and applies the repo.
+
+During install, `chezmoi init` asks on macOS whether it's the **work** or **personal** machine. Linux is always **server** and never prompts. Windows is not supported.
 
 On macOS it will also install homebrew and run `brew bundle`, then optionally apply macOS defaults.
-
-## Machines
-
-`chezmoi init` asks on macOS whether it's **work** or **personal**. Linux is always **server** and never prompts. Windows is not supported.
 
 ## Layout
 
