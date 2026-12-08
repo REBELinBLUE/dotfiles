@@ -11,9 +11,6 @@ while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 #pipx install busylight-for-humans
 
-# Install additional CLIs
-ln -s $(brew --prefix)/bin/ffmpeg /usr/local/bin/ffmpeg-static
-
 # Install nerd fonts - https://github.com/ryanoasis/nerd-fonts
 # cd ~/Library/Fonts
 # curl -fLo "Sauce Code Pro Black Nerd Font Complete.ttf" https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/patched-fonts/SourceCodePro/Black/complete/Sauce%20Code%20Pro%20Black%20Nerd%20Font%20Complete.ttf
