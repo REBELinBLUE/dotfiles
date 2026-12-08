@@ -9,16 +9,19 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 # Remove stuff
 packages_to_remove=(
-    "expect"
-    "terrascan"
-    "the_silver_searcher"
-    "ripgrep"
-    "viddy"
-    "terraformer"
+    "php@8.2"
+    "php@8.3"
+    "php@8.4"
+    "php@8.5"
+    "pie"
+    "php"
+    "composer"
+    "psysh"
 )
 
 paths_to_remove=(
-    
+    "/opt/homebrew/etc/php/"
+    "/opt/homebrew/lib/php/"
 )
 
 for package in ${packages_to_remove[@]+"${packages_to_remove[@]}"}; do
