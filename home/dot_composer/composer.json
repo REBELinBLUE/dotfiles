@@ -9,7 +9,7 @@
             "icanhazstring/composer-unused": true
         },
         "platform": {
-            "php": "8.4"
+            "php": "8.5"
         }
     }
 }

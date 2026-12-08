@@ -1,0 +1,11 @@
+#!/bin/bash
+
+set -euo pipefail
+
+github_token="$(op read "op://Private/Github/OTHER TOKENS/Composer" --account=my.1password.com)"
+
+# Match JSON formatting (tab indent, no trailing newline)
+out="$(jq -n -e --tab --arg token "$github_token" \
+  '(try input catch {}) // {} | .["github-oauth"]["github.com"] = $token')"
+
+printf '%s' "$out"

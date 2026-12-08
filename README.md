@@ -23,8 +23,8 @@ If `~/.config/extras.fish` exists, it will be sourced along with the other files
 Run the following commands to authenticate with various services
 
 ```bash
-$ composer config --global github-oauth.github.com OAUTH_TOKEN  # FIXME: Get from 1password
-$ ngrok authtoken OAUTH_TOKEN # FIXME: Get from 1password
 $ asciinema auth
-$ gh auth login # Should now use 1password
+
+$ op read "op://Private/Docker/access tokens/cli" --account=my.1password.com | docker login -u $(op read "op://Private/Docker/username" --account=my.1password.com) --password-stdin
 ```
+

@@ -13,4 +13,5 @@ plugin_dir="$(brew --prefix)/lib/docker/cli-plugins"
 # doesn't flip-flop between chezmoi and docker/colima rewrites
 out="$(jq -n -e --tab --arg plugin_dir "$plugin_dir" \
   '(try input catch {}) // {} | .credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]')"
+
 printf '%s' "$out"
