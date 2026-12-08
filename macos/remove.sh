@@ -2,12 +2,6 @@
 
 set -euo pipefail
 
-kubectl krew uninstall images
-kubectl krew uninstall tree
-kubectl krew uninstall neat
-kubectl krew uninstall ctx
-kubectl krew uninstall ns
-
 # Remove stuff
 packages_to_remove=(
 
