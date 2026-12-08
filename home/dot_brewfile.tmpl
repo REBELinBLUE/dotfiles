@@ -3,6 +3,7 @@
 tap 'wagoodman/dive', trusted: true
 tap 'derailed/k9s', trusted: true
 tap 'derailed/popeye', trusted: true
+tap 'brumhard/tap', trusted: true
 tap 'little-angry-clouds/homebrew-my-brews', trusted: true
 tap 'warrensbox/tap', trusted: true
 tap '1password/tap', trusted: { casks: ['1password-cli@beta'] }
@@ -91,6 +92,8 @@ brew 'container'
 
 # Kubernetes related
 brew 'kubectl'
+brew 'krew'
+brew 'krewfile'
 brew 'stern'
 brew 'kubecolor'
 brew 'k9s'
