@@ -66,8 +66,8 @@ cp /tmp/php8.5-pcov.so $(brew --prefix php@8.5)/pecl/20250925/pcov.so
 
 brew-php-switcher 8.4 -s
 
-e_arrow 'Downloading PHP Manual for Psysh'
-mkdir -p ~/.local/share/psysh/
-curl -LsS http://psysh.org/manual/en/php_manual.sqlite -o ~/.local/share/psysh/php_manual.sqlite
+# e_arrow 'Downloading PHP Manual for Psysh'
+# mkdir -p ~/.local/share/psysh/
+# curl -LsS http://psysh.org/manual/en/php_manual.sqlite -o ~/.local/share/psysh/php_manual.sqlite
 
-$(brew --prefix composer)/bin/composer global install
+# $(brew --prefix composer)/bin/composer global install
