@@ -1,0 +1,23 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Hide /opt in Finder. Runs on every apply and is a no-op when already hidden.
+
+set -euo pipefail
+
+admin_user={{ get . "adminUser" | default "" | quote }}
+
+[ -d /opt ] || exit 0
+
+# BSD stat by full path: GNU coreutils' stat may be first on PATH
+case ",$(/usr/bin/stat -f '%Sf' /opt)," in
+  *,hidden,*) exit 0 ;;
+esac
+
+if [ -n "$admin_user" ] && [ "$admin_user" != "$(id -un)" ]; then
+  echo "Hiding /opt (as $admin_user: enter its password for su, then again for sudo)"
+  su "$admin_user" -c 'sudo chflags hidden /opt'
+else
+  echo "Hiding /opt (requires sudo)"
+  sudo chflags hidden /opt
+fi
+{{ end -}}

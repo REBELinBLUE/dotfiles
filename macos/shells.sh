@@ -2,15 +2,12 @@
 
 source $HOME/.local/share/chezmoi/old-stuff/scripts/utils/utils.sh
 
-if ! is_os "darwin"; then
-    e_error "The setup script is only for OS X"
-    exit 1
-fi
+set -euo pipefail
 
 # Ask for the administrator password upfront
 sudo -v
 
-# Keep-alive: update existing `sudo` time stamp until the script has finished.
+# Keep-alive: update existing `sudo` time stamp until `osx.sh` has finished
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 # Add bash, fish and zsh to the shells - Rootless needs to be disabled
@@ -31,5 +28,3 @@ else
 
     chsh -s $FISHPATH
 fi
-
-sudo SetFile -a V /opt
