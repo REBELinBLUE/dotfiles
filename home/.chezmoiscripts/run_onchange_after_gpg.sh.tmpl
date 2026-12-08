@@ -7,5 +7,9 @@
 
 set -uo pipefail
 
-/usr/local/MacGPG2/bin/gpgconf --kill all
+gpgconf=/usr/local/MacGPG2/bin/gpgconf
+
+[ -x "$gpgconf" ] || exit 0
+
+"$gpgconf" --kill all
 {{ end -}}

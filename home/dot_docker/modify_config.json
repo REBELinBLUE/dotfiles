@@ -9,5 +9,5 @@ set -euo pipefail
 
 plugin_dir="$(brew --prefix)/lib/docker/cli-plugins"
 
-jq -e --arg plugin_dir $plugin_dir \
-  '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]'
+jq -n -e --arg plugin_dir "$plugin_dir" \
+  '(try input catch {}) // {} | .credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]'
