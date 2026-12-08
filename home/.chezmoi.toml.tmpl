@@ -1,10 +1,11 @@
+{{- if eq .chezmoi.os "windows" -}}
+{{- warnf "These dotfiles are only supported on macOS or Linux. Exiting, run chezmoi purge to cleanup." .chezmoi.os -}}
+{{- else -}}
 {{- $machine := "server" -}}
 {{- $adminUser := "" -}}
 {{- if eq .chezmoi.os "darwin" -}}
 {{-   $machine = promptChoiceOnce . "machine" "Machine type" (list "work" "personal") "personal" -}}
 {{-   $adminUser = promptStringOnce . "adminUser" "Admin username for sudo tasks (blank if your own user is an admin)" -}}
-{{- else if eq .chezmoi.os "windows" -}}
-{{-   $machine = "windows" -}}
 {{- end -}}
 
 [data]
@@ -17,6 +18,10 @@
     composerGithubToken = "op://Private/Github/OTHER TOKENS/Composer"
     dropsharePrivateKey = "op://Private/Dropshare SSH Key/dropshare_key"
     dropsharePublicKey = "op://Private/Dropshare SSH Key/Public Key"
+    dockerUsername = "op://Private/Docker/username"
+    dockerToken = "op://Private/Docker/access tokens/cli"
+    asciinemaInstallId = "op://Private/Asciinema/uuid"
     ngrokAuthtoken = "op://Private/ngrok/authtoken"
     onepasswordAccount = "my.1password.com"
+{{- end -}}
 {{- end -}}
