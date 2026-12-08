@@ -1,9 +1,0 @@
-#!/bin/sh
-# Switch the symlinked PHP version
-
-set -e
-
-# FIXME: See if we can deprecate this
-brew-php-switcher "$1" -s
-
-echo "$1" > "$HOME/.php_version"

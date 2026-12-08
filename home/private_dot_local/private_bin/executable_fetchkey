@@ -1,7 +1,0 @@
-#!/bin/sh
-# Fetch the public key from the URL on the smartcard and import it
-
-set -e
-
-url=$(gpg --card-status | grep "public key" | cut -d: -f2- | xargs)
-curl -fsSL "$url" | gpg --import

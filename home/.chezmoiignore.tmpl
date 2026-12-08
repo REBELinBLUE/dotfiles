@@ -1,6 +1,15 @@
 # Templated: paths here are target paths (relative to $HOME), not source names.
 {{ if ne .chezmoi.os "darwin" }}
 .brewfile
+.krewfile
+.sleep
+.wakeup
+.tfswitch
+.tgswitch
+.composer/
+.docker/
+.gnupg/
+Library/
 {{ end }}
 
 {{ if ne .machine "personal" }}
