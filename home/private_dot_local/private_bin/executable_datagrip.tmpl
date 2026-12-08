@@ -1,4 +1,4 @@
-{{- if or (stat "/Applications/DataGrip.app") (stat (joinPath .chezmoi.homeDir "Applications/DataGrip.app")) -}}
+{{- if and (eq .chezmoi.os "darwin") (or (stat "/Applications/DataGrip.app") (stat (joinPath .chezmoi.homeDir "Applications/DataGrip.app"))) -}}
 #!/usr/bin/env bash
 
 exec open -na "DataGrip.app" --args "$@"
