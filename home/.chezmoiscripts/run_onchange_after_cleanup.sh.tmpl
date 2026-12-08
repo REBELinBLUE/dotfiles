@@ -9,11 +9,16 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 # Remove stuff
 packages_to_remove=(
-    # "pyenv"
+    "expect"
+    "terrascan"
+    "the_silver_searcher"
+    "ripgrep"
+    "viddy"
+    "terraformer"
 )
 
 paths_to_remove=(
-    # "$HOME/.pyenv"
+    
 )
 
 for package in ${packages_to_remove[@]+"${packages_to_remove[@]}"}; do
