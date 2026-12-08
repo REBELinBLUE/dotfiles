@@ -1,3 +1,3 @@
 function kubectl --wraps kubectl
-  command kubecolor $argv
+    command kubecolor $argv
 end

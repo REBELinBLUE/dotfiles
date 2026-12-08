@@ -1,6 +1,4 @@
-# Load exports
-
-source $HOME/.config/fish/scripts/exports.fish
+# Exports and abbreviations load from conf.d (00-exports.fish, abbr.fish) before this file
 
 set -U fish_greeting ""
 
