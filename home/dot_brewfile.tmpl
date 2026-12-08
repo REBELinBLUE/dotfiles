@@ -69,7 +69,7 @@ brew 'gitup'
 brew 'diff-so-fancy'
 
 # Docker related
-brew 'colima', restart_service: :always  #   brew services start colima
+brew 'colima', restart_service: :always
 brew 'docker'
 brew 'docker-compose'
 brew 'docker-buildx'
@@ -89,9 +89,6 @@ brew 'k9s'
 brew 'popeye'
 brew 'helm'
 brew 'kubeseal'
-#brew 'linkerd'
-#brew 'velero'
-#brew 'vault'
 brew 'yq'
 brew 'kubeconform'
 brew 'kustomize'
@@ -99,8 +96,6 @@ brew 'argocd'
 
 # AWS related
 brew 'awscli'
-brew 'aws-vault'
-brew 'aws-nuke'
 
 # Terraform related
 cask 'tfswitch' # Instead of terraform
@@ -191,33 +186,9 @@ brew 'elio'
 brew 'poppler'
 brew 'resvg'
 brew '7zip'
-
-cask 'copilot-cli'
-
-# Taps
-
-#tap 'homebrew/cask-fonts'
-
-# Make sure apps get installed in system Applications dir
-#cask_args appdir: '/Applications'
-
 brew 'svn'
 
-# Apps
-# cask 'keybase'
-# cask 'changes'
-# cask 'dropshare'
-# cask 'gpgtools'
-# cask 'iterm2'
-# cask 'macdown'
-# cask 'onyx'
-# cask 'postman'
-# cask 'sublime-text'
-# cask 'virtualbox'
-# cask 'virtualbox-extension-pack'
-# cask 'paw'
-# cask 'java'
-
+cask 'copilot-cli'
 cask 'ngrok'
 
 # Quicklook
@@ -240,12 +211,6 @@ cask 'font-fira-code-nerd-font'
 {{ if eq .machine "personal" }}
 # Additional brewfile only for personal Macs
 
-####tap 'caskroom/cask'
-
-cask_args appdir: '/Applications'
-
-#brew 'mplayer'
-brew 'switchaudio-osx'
 brew 'media-info'
 brew 'xvid'
 brew 'tvnamer'
@@ -258,23 +223,9 @@ brew 'handbrake'
 brew 'k3d'
 brew 'yt-dlp'
 
-# cask 'garmin-express'
-# cask 'houdahgeo'
-# cask 'imageoptim'
-# cask 'transmission'
-# cask 'vlc'
-# cask 'gitbook-editor'
-# cask 'medis'
-# cask 'handbrake'
-# cask 'mdrp'
-# cask 'batch-rip-actions-for-automator'
-# cask 'garmin-virb-edit'
-# cask 'boxofsnoo-fairmount'
-
 {{ else if eq .machine "work" }}
 # Additional brewfile only for work Mac
 
-#tap 'cloudflare/cloudflare'
 tap 'lucagrulla/tap'
 tap 'hashicorp/tap'
 
@@ -283,12 +234,10 @@ brew 'pre-commit'
 brew 'kubecm'
 brew 'kind'
 brew 'docker-credential-helper-ecr'
-brew 'switchaudio-osx'
 brew 'terraformer'
 brew 'aws-sam-cli'
 brew 'git-filter-repo'
 brew 'hashicorp/tap/vault'
-brew 'liquibase'
 
 #cask 'cloudflare/cloudflare/cf-terraforming'
 
@@ -296,5 +245,61 @@ brew 'cw'
 brew 'gradle'
 brew 'openjdk@21'
 
-cask 'claude-code@beta'
+# AWS related
+brew 'aws-vault'
+brew 'aws-nuke'
+
+cask 'claude-code@latest'
 {{ end }}
+
+#mas "1Password for Safari", id: 1569813296
+#mas "Fantastical", id: 975937182
+#mas "HEIC Converter", id: 1294126402
+#mas "iA Writer", id: 775737590
+#mas "InYourFace", id: 1476964367
+#mas "Keynote", id: 361285480
+#mas "Numbers", id: 361304891
+#mas "Pages", id: 361309726
+#mas "Parcel", id: 375589283
+#mas "Patterns", id: 429449079
+#mas "Pixelmator Pro", id: 1289583905
+mas "SnippetsLab", id: 1006087419
+##mas "reMarkable", id: 1276493162
+#mas "Things", id: 904280696
+#mas "Unclutter", id: 577085396
+#mas "WireGuard", id: 1451685025
+#vscode "4ops.terraform"
+#vscode "alefragnani.bookmarks"
+#vscode "alexkrechik.cucumberautocomplete"
+#vscode "amazonwebservices.aws-toolkit-vscode"
+#vscode "anthropic.claude-code"
+#vscode "bierner.markdown-preview-github-styles"
+#vscode "ciarant.vscode-structurizr"
+#vscode "dbaeumer.vscode-eslint"
+#vscode "docker.docker"
+#vscode "es6kr.claude-sessions"
+#vscode "fwcd.kotlin"
+#vscode "github.vscode-github-actions"
+#vscode "golang.go"
+#vscode "gruntfuggly.todo-tree"
+#vscode "kaleidoscope-app.vscode-ksdiff"
+#vscode "mechatroner.rainbow-csv"
+#vscode "mikestead.dotenv"
+#vscode "mohsen1.prettify-json"
+#vscode "ms-azuretools.vscode-containers"
+#vscode "ms-azuretools.vscode-docker"
+#vscode "ms-python.debugpy"
+#vscode "ms-python.isort"
+#vscode "ms-python.python"
+#vscode "ms-python.vscode-pylance"
+#vscode "ms-python.vscode-python-envs"
+#vscode "ms-vscode-remote.remote-containers"
+#vscode "pascalreitermann93.vscode-yaml-sort"
+vscode "thenouillet.symfony-vscode"
+##vscode "redhat.vscode-yaml"
+#vscode "vlkoti.scratch-code"
+#vscode "xdebug.php-debug"
+#cargo "cargo-cache"
+#cargo "cargo-update"
+#cargo "git-tools"
+#cargo "jless"

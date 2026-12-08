@@ -4,7 +4,10 @@
     "warrensbox/tap/tfswitch"
   ],
   "trustedformulae": [
+    "hashicorp/tap/vault",
     "little-angry-clouds/my-brews/kbenv",
+    "lucagrulla/tap/cw",
+    "skyhook-io/tap/radar",
     "warrensbox/tap/tgswitch"
   ],
   "trustedtaps": [
@@ -12,10 +15,13 @@
     "arttor/tap",
     "derailed/k9s",
     "derailed/popeye",
+    "dgunzy/tap",
     "fairwindsops/tap",
     "golangci/tap",
     "little-angry-clouds/my-brews",
     "localstack/tap",
+    "lucagrulla/tap",
+    "mszostok/tap",
     "thecasualcoder/stable",
     "wagoodman/dive",
     "warrensbox/tap"
