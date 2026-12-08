@@ -41,7 +41,11 @@ Thumbs.db
 
 # IDE's and Editors #
 #####################
-.idea
-.vscode
+.idea/
+.vscode/
 **/.claude/settings.local.json
+
+# Temporary files #
+###################
+*.swp
 

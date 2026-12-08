@@ -32,7 +32,9 @@ if [ "$(uname)" = Darwin ]; then
     echo ""
     read -p "Apply macOS defaults? (y/N) " apply_defaults
     if [[ "$apply_defaults" =~ ^[Yy] ]]; then
-        bash "$DOTFILES_DIR/macos/defaults.sh"
+        # source-path is the .chezmoiroot (home/), so macos/ is one level up
+        bash "$(chezmoi source-path)/../macos/defaults.sh"
+
         success "macOS defaults applied"
     fi
 fi
