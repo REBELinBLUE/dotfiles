@@ -46,11 +46,11 @@ fish_add_path --global --path --append \
             $HOME/.local/bin \
             $HOME/.nvm/default/bin \
             $HOME/.krew/bin \
-            $GOPATH/bin \
-            $HOME/.composer/vendor/bin \
+            $HOME/.composer/vendor/bin
             # Not actually used right now
-            $HOME/.cargo/bin \
-            $HOME/Library/Python/*/bin
+            # $GOPATH/bin 
+            # $HOME/.cargo/bin \
+            # $HOME/Library/Python/*/bin
 
 # --move keeps this block at the front even if a parent process already put
 # some of these dirs further down PATH.
