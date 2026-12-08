@@ -8,11 +8,6 @@ sudo -v
 # Keep-alive: update existing `sudo` time stamp until the script has finished.
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
-# Install HTTPie plugins
-pip3 install --user --upgrade pip
-pip3 install --user httpie-oauth
-pip3 install --user httpie-jwt-auth
-pip3 install --user http-prompt
 
 #pipx install busylight-for-humans
 
@@ -32,9 +27,3 @@ ln -s $(brew --prefix)/bin/ffmpeg /usr/local/bin/ffmpeg-static
 # curl -fLo "Sauce Code Pro Regular Nerd Font Complete.ttf" https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/patched-fonts/SourceCodePro/Regular/complete/Sauce%20Code%20Pro%20Nerd%20Font%20Complete.ttf
 # curl -fLo "Sauce Code Pro Semibold Nerd Font Complete.ttf" https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/patched-fonts/SourceCodePro/Semibold/complete/Sauce%20Code%20Pro%20Semibold%20Nerd%20Font%20Complete.ttf
 # cd -
-
-helm plugin install https://github.com/databus23/helm-diff.git --version master # FIXME
-helm plugin install https://github.com/chartmuseum/helm-push.git
-
-#ln -s ~/.dotfiles/bin/notify-yubikey-sign /usr/local/bin/notify-yubikey-sign
-#ln -s ~/.dotfiles/bin/notify-yubikey-ssh /usr/local/bin/notify-yubikey-ssh
