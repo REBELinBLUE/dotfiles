@@ -128,13 +128,10 @@ notify_end = "on_failure"
 [post_commands]
 # "Emacs Snapshot" = "rm -rf ~/.emacs.d/elpa.bak && cp -rl ~/.emacs.d/elpa ~/.emacs.d/elpa.bak"
 
-
 # Custom commands
 [commands]
-#"Brew Bundle Install" = "brew bundle --file=~/.brewfile --no-upgrade --quiet"
-"Brew Bundle Cleanup" = "~/.local/share/chezmoi/macos/remove.sh"
 "Colima Runtime" = "colima status >/dev/null 2>&1 && colima update || true"
-"Node LTS" = "bash -c 'export NVM_DIR=$HOME/.nvm; . /opt/homebrew/opt/nvm/nvm.sh --no-use && nvm install --lts --latest-npm --reinstall-packages-from=lts/*'"
+"Node LTS" = "~/.local/share/chezmoi/macos/node-lts.sh"
 
 [python]
 # enable_pip_review = true                         ###disabled by default

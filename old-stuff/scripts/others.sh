@@ -33,8 +33,6 @@ ln -s $(brew --prefix)/bin/ffmpeg /usr/local/bin/ffmpeg-static
 # curl -fLo "Sauce Code Pro Semibold Nerd Font Complete.ttf" https://raw.githubusercontent.com/ryanoasis/nerd-fonts/master/patched-fonts/SourceCodePro/Semibold/complete/Sauce%20Code%20Pro%20Semibold%20Nerd%20Font%20Complete.ttf
 # cd -
 
-git clone https://github.com/serialhex/nano-highlight.git /opt/nano-highlight
-
 helm plugin install https://github.com/databus23/helm-diff.git --version master # FIXME
 helm plugin install https://github.com/chartmuseum/helm-push.git
 

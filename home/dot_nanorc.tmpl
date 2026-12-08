@@ -1,0 +1,24 @@
+set constantshow
+set autoindent
+set tabsize 4
+set tabstospaces
+set linenumbers
+set indicator
+set minibar
+
+set titlecolor lightwhite,green
+set statuscolor lightwhite,blue
+set keycolor red
+set functioncolor yellow
+# Dim line numbers on the terminal's own background
+set numbercolor gray,normal
+
+# Syntax highlighting: Homebrew nano's own set
+include "/opt/homebrew/share/nano/*.nanorc"
+
+# plus extras it lacks from nano-highlight (see .chezmoiexternal.toml)
+include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/Dockerfile.nanorc"
+include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/toml.nanorc"
+include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/ini.nanorc"
+include "{{ .chezmoi.homeDir }}/.local/share/nano-highlight/dotenv.nanorc"
+
