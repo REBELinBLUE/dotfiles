@@ -1,27 +1,20 @@
 # Taps
-tap 'alehouse/homebrew-unofficial'
-tap 'wagoodman/dive'
-tap 'derailed/k9s'
-tap 'derailed/popeye'
-tap 'little-angry-clouds/homebrew-my-brews'
-tap 'warrensbox/tap'
-tap 'thecasualcoder/stable'
-tap 'fairwindsops/tap'
 
-#tap "1password/tap", trusted: { casks: ["1password-cli@beta"] }
+tap 'wagoodman/dive', trusted: true
+tap 'derailed/k9s', trusted: true
+tap 'derailed/popeye', trusted: true
+tap 'little-angry-clouds/homebrew-my-brews', trusted: true
+tap 'warrensbox/tap', trusted: true
+tap '1password/tap', trusted: { casks: ['1password-cli@beta'] }
+
+tap 'thecasualcoder/stable'
+tap 'alehouse/homebrew-unofficial'
 #tap "alehouse/unofficial", trusted: true
 #tap "arttor/tap", trusted: true
-#tap "derailed/k9s", trusted: true
-#tap "derailed/popeye", trusted: true
-#tap "fairwindsops/tap", trusted: true
+#tap "fairwindsops/tap", trusted: true 
+tap 'fairwindsops/tap', trusted: true
 #tap "golangci/tap", trusted: true
-#tap "homebrew/cask"
-#tap "homebrew/core"
-#tap "little-angry-clouds/my-brews", trusted: true
-#tap "localstack/tap", trusted: true
 #tap "thecasualcoder/stable", trusted: true
-#tap "wagoodman/dive", trusted: true
-#tap "warrensbox/tap", trusted: true
 
 # Install standard tools
 brew 'findutils'
@@ -151,7 +144,7 @@ brew 'jsonpp'
 
 # Mac related
 brew 'mas'
-#brew 'm-cli'
+brew 'm-cli'
 
 # Network related
 brew 'wakeonlan'
@@ -223,17 +216,16 @@ cask 'font-fira-code'
 cask 'font-fira-mono-nerd-font'
 cask 'font-fira-code-nerd-font'
 
+# Mac App Store apps
 mas '1Password for Safari', id: 1569813296
 mas 'Fantastical', id: 975937182
 mas 'iA Writer', id: 775737590
 mas 'SnippetsLab', id: 1006087419
 mas 'reMarkable', id: 1276493162
-mas 'Refined GitHub', id: 1519867270
 mas 'Unclutter', id: 577085396
 
 {{ if eq .machine "personal" }}
-# Additional brewfile only for personal Macs
-
+# Additional brewfile only for personal Mac
 brew 'media-info'
 brew 'xvid'
 brew 'tvnamer'
@@ -246,11 +238,13 @@ brew 'handbrake'
 brew 'k3d'
 brew 'yt-dlp'
 
+mas 'Refined GitHub', id: 1519867270
+mas 'Litterbox', id: 6805719216
 {{ else if eq .machine "work" }}
 # Additional brewfile only for work Mac
 
-tap 'lucagrulla/tap'
-tap 'hashicorp/tap'
+tap 'lucagrulla/tap', trusted: true
+tap 'hashicorp/tap', trusted: true
 
 brew 'xan'
 brew 'pre-commit'
@@ -261,8 +255,6 @@ brew 'terraformer'
 brew 'aws-sam-cli'
 brew 'git-filter-repo'
 brew 'hashicorp/tap/vault'
-
-#cask 'cloudflare/cloudflare/cf-terraforming'
 
 brew 'cw'
 brew 'gradle'
@@ -284,7 +276,7 @@ cask 'claude-code@latest'
 #mas "Parcel", id: 375589283
 #mas "Patterns", id: 429449079
 #mas "Pixelmator Pro", id: 1289583905
-# mas "Litterbox", id: 6805719216
+# 
 #mas "Things", id: 904280696
 #mas "WireGuard", id: 1451685025
 #cask "warrensbox/tap/tfswitch", trusted: true
