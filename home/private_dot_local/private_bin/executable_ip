@@ -1,0 +1,4 @@
+#!/bin/sh
+# Print this machine's public IP address
+
+curl -fsS --max-time 5 https://checkip.amazonaws.com
