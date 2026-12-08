@@ -1,3 +1,7 @@
+# Interactive only, and skipped in IntelliJ terminals
+status is-interactive; or return
+set -q __INTELLIJ_COMMAND_HISTFILE__; and return
+
 function e_arrow
     printf "➜ $argv\n"
 end
