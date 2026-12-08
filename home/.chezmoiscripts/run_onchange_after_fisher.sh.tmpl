@@ -9,12 +9,12 @@ export PATH="/opt/homebrew/bin:$PATH"
 command -v fish >/dev/null || exit 0
 
 fish -c '
-    # Bootstrap fisher, or hand an unmanaged copy over to fisher (it refuses to overwrite files it did not install)
-    if not contains jorgebucaran/fisher $_fisher_plugins
+    # Bootstrap fisher on a new machine; after that it manages itself via fish_plugins
+    if not functions -q fisher
         curl -fsSL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source
         or exit 1
-        command rm -f $__fish_config_dir/functions/fisher.fish $__fish_config_dir/completions/fisher.fish
     end
+
     fisher update
 '
 {{ end -}}
