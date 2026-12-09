@@ -6,6 +6,7 @@
 .httpieplugins
 .sleep
 .wakeup
+.npmrc
 .tfswitch.toml
 .tgswitch.toml
 .sdirs
@@ -17,7 +18,8 @@ Documents/
 .config/iterm2/ # FIXME: Move this maybe?
 .ssh/keys/
 .config/op/
-.local/state/asciinema/install-id
+.local/state/asciinema/
+.local/bin/worktree
 {{ end }}
 
 {{ if ne .machine "personal" }}
@@ -25,6 +27,11 @@ Documents/
 .config/tvnamer
 .local/bin/wakenas
 .local/bin/sleepnas
+{{ end }}
+
+{{ if eq .machine "server" }}
+.config/git/work
+.config/gh
 {{ end }}
 
 .config/fish/fish_variables
