@@ -1,3 +1,4 @@
+# Used with direnv to set environment variables for 1password and AWS Vault
 function terragrunt --wraps=terragrunt
     set -l cmd terragrunt $argv
 
