@@ -107,16 +107,16 @@ disabled = true # Disabled by default
 style = "bg:dir fg:light"
 format = "[ $path ]($style)"
 truncation_length = 3
-truncation_symbol = "…/"
+# truncation_symbol = "…/"
 
 # Here is how you can shorten some long paths by text replacement
 # similar to mapped_locations in Oh My Posh:
-[directory.substitutions]
-"Documents" = "󰈙 "
-"Downloads" = " "
-"Music" = " "
-"Pictures" = " "
-"Workspace" = "󰈮 "
+# [directory.substitutions]
+# "Documents" = "󰈙 "
+# "Downloads" = " "
+# "Music" = " "
+# "Pictures" = " "
+# "Workspace" = "󰈮 "
 # Keep in mind that the order matters. For example:
 # "Important Documents" = " 󰈙 "
 # will not be replaced, because "Documents" was already substituted before.
