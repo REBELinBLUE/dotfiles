@@ -10,10 +10,6 @@ No secrets found in tracked files or git history.
   Executable, and first real action is `ykman openpgp reset -f` (line 10). `KEYID` never set (line 53 commented) so `gpg --edit-key $KEYID` runs empty. `no-greating` typo (line 36) makes gpg error. `unset $GNUPGHOME` (line 133) should be `unset GNUPGHOME`. `sudo cp -avi $GNUPGHOME ~/Scratch` (line 95) misses the `.asc` exports written to cwd, so line 136 finds nothing.
   Fix: `chmod -x`, add a confirmation or `exit 1` guard before the reset, fix typo/unset/KEYID.
 
-- [ ] **Fresh Mac can't bootstrap: 1Password needed before Homebrew** (`install.sh:25`, `README.md:15`, composer/ngrok/asciinema/dropshare templates)
-  `onepasswordRead` runs at template render time, before any script, and `op` comes from the Brewfile.
-  Options: have `install.sh` install `1password` + `1password-cli` and wait for sign-in before `chezmoi init`; or gate secret templates behind a flag / `lookPath "op"`. Document it in the README.
-
 - [ ] **Two GnuPG installs; wakeup restarts the wrong one** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_gpg.sh.tmpl`)
   `gpg` on PATH is Homebrew 2.5, but wakeup and `pinentry-program` use MacGPG2 2.2. Neither GPG Suite nor `pinentry-mac` is in the Brewfile (only curses `pinentry`), so a fresh Mac has no working PIN entry.
   Fix: pick one. For brew: add `pinentry-mac`, set `pinentry-program /opt/homebrew/bin/pinentry-mac`, wakeup uses `/opt/homebrew/bin/gpgconf --kill gpg-agent` then `--launch gpg-agent`, and update the gpg onchange script path.

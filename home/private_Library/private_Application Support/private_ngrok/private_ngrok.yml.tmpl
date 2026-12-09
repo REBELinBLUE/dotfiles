@@ -1,3 +1,5 @@
+{{- if .secrets.onePasswordInstalled -}}
 version: "3"
 agent:
-    authtoken: {{ onepasswordRead .secrets.ngrokAuthtoken .secrets.onepasswordAccount }}
+    authtoken: {{ onepasswordRead .secrets.ngrokAuthtoken .secrets.onePasswordAccount }}
+{{- end -}}
