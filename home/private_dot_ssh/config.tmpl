@@ -35,7 +35,7 @@ Host homeassistant homeassistant.lan
 Host remarkable remarkable.lan
     HostName remarkable.lan
     User root
-{{- end }}
+{{ end }}
 
 {{- if eq .chezmoi.os "darwin" }}
 Host linode
@@ -46,7 +46,7 @@ Host dropshare
     HostName rebelinblue.com
     User dropshare
     IdentityFile ~/.ssh/keys/dropshare_key
-{{- end }}
+{{ end }}
 
 {{- if eq .machine "personal" }}
 # Kubernetes Cluster - Master
