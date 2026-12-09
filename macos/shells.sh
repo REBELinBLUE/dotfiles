@@ -7,7 +7,7 @@ set -euo pipefail
 # Ask for the administrator password upfront
 sudo -v
 
-BREW_PREFIX="$(brew --prefix)"
+BREW_PREFIX="/opt/homebrew"
 SHELLS=("bash" "fish" "zsh")
 
 for sh in "${SHELLS[@]}"; do
