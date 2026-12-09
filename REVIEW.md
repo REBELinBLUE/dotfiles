@@ -46,10 +46,6 @@ No secrets found in tracked files or git history.
   - No check for a bare `.bare` setup (lines 170-180), so in a normal clone it creates worktrees inside the working tree. Require `basename "$common_dir"` = `.bare`.
   - Completion declares `--from=` style but script only accepts `--from <ref>`. Stale comment at `completions/worktree.fish:1`.
 
-- [ ] **`macos/shells.sh` can never work**
-  `sudo echo X >> /etc/shells` (lines 25-27) redirects as the user. SIP check (line 17) is wrong: `/etc/shells` isn't SIP-protected. Appends duplicates. Not called from `install.sh` or documented.
-  Fix: drop the SIP check, `grep -qxF "$p" /etc/shells || echo "$p" | sudo tee -a /etc/shells`, then `chsh -s "$FISHPATH"`.
-
 - [ ] **`macos/defaults.sh` stops partway on a fresh Mac** (lines 162-165, 283)
   `PlistBuddy Set` fails when the key or plist doesn't exist yet; `set -e` skips the rest. `killall Dock Finder SystemUIServer` fails if one isn't running.
   Fix: `Set ... || Add ...`, `killall ... || true`.
