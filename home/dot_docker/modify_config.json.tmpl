@@ -1,3 +1,4 @@
+{{- if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
 # Colima and docker CLI also write to this file (currentContext and auths)
 # so only merge in the keys we manage
@@ -12,7 +13,9 @@ plugin_dir="/opt/homebrew/lib/docker/cli-plugins"
 
 # Match Docker's own formatting (tab indent, no trailing newline) so the file
 # doesn't flip-flop between chezmoi and docker/colima rewrites
-out="$(jq -e --tab --arg plugin_dir "$plugin_dir" \
-  '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]')"
+# Empty stdin (no config.json yet, e.g. a fresh machine) starts from {}
+out="$(jq -n -e --tab --arg plugin_dir "$plugin_dir" \
+  '(try input catch {}) // {} | .credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]')"
 
 printf '%s' "$out"
+{{ end -}}
