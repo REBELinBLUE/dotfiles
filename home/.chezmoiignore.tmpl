@@ -1,4 +1,5 @@
 # Templated: paths here are target paths (relative to $HOME), not source names.
+# Files only created on macOS machines
 {{ if ne .chezmoi.os "darwin" }}
 .brewfile
 .krewfile
@@ -16,23 +17,21 @@
 Library/
 Documents/
 .config/iterm2/ # FIXME: Move this maybe?
-.ssh/keys/
+.config/git/
+.config/gh/
 .config/op/
+.ssh/keys/
 .local/state/asciinema/
 .local/bin/worktree
 {{ end }}
 
+# Files only created on personal machine
 {{ if ne .machine "personal" }}
 .get_iplayer
 .config/tvnamer
-.local/bin/wakenas
-.local/bin/sleepnas
 {{ end }}
 
-{{ if eq .machine "server" }}
-.config/git/work
-.config/gh
-{{ end }}
+# Files below are ignored everywhere, to prevent them from accidentally being added
 
 .config/fish/fish_variables
 
