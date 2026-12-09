@@ -3,17 +3,19 @@
     email = stephen@rebelinblue.com
     signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO97E4/hIR8khtqgkwpvzGhAdHYPx2vsodThUQxFM2XT
 
-[url "git@github.com:work-org"]
-    insteadOf = https://github.com/work-org
-
 [url "git@github.com:REBELinBLUE"]
     insteadOf = https://github.com/REBELinBLUE
+
+{{ if eq .machine "server" }}
+[url "git@github.com:work-org"]
+    insteadOf = https://github.com/work-org
 
 [includeIf "hasconfig:remote.*.url:git@github.com:work-org/**"]
     path = ~/.config/git/work
 
 [includeIf "hasconfig:remote.*.url:https://github.com/work-org/**"]
     path = ~/.config/git/work
+{{ end }}
 
 [apply]
     # Detect whitespace errors when applying a patch
