@@ -1,6 +1,4 @@
-{{- if and (eq .chezmoi.os "darwin") (secrets.onePasswordInstalled) -}}
-
-
+{{- if and (eq .chezmoi.os "darwin") (.secrets.onePasswordInstalled) -}}
 #!/bin/bash
 # Log in to Docker Hub only when the keychain has no credential for it,
 # so normal applies don't pay for 1Password lookups
