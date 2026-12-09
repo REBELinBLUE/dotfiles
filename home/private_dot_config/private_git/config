@@ -84,7 +84,7 @@
 
     # Prevent showing files whose names contain non-ASCII symbols as unversioned.
     # http://michael-kuehnel.de/git/2014/11/21/git-mac-osx-and-german-umlaute.html
-    precomposeunicode = false
+    precomposeunicode = true
 
 [pager]
     diff = diff-so-fancy | less --tabs=4 -RFX --pattern='^(Date|added|deleted|modified): '
@@ -144,8 +144,8 @@
 #    required = true
 
 [help]
-    # Automatically correct and execute mistyped commands
-    autocorrect = 1
+    # Prompt to suggest fixes to typos
+    autocorrect = prompt
 
 [tag]
     forceSignAnnotated = true
