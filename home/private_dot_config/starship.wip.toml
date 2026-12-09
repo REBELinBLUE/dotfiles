@@ -1,7 +1,9 @@
 # Work in progress alternative Starship prompt configuration
-#export STARSHIP_CONFIG=~/.config/starship.wip.toml
-#https://www.nerdfonts.com/cheat-sheet
+#set -xg STARSHIP_CONFIG ~/.config/starship.wip.toml
 "$schema" = 'https://starship.rs/config-schema.json'
+
+command_timeout = 5000
+scan_timeout = 60
 
 format = """
 [](#9A348E)\
@@ -18,6 +20,7 @@ $git_status\
 [](fg:#FCA17D bg:#86BBD8)\
 $c\
 $elixir\
+$php\
 $elm\
 $golang\
 $gradle\
@@ -36,11 +39,25 @@ $docker_context\
 $fill\
 [ ](fg:#33658A)\
 $time\
-[](fg:#33658A)
+[](fg:#33658A)\
+$line_break\
+$jobs\
+$battery\ 
+$status\
+$character
 """
+
+# FIXME: Move battery next to time
 
 # Disable the blank line at the start of the prompt
 # add_newline = false
+
+[shell]
+disabled = false
+
+[status]
+disabled = false
+
 
 [fill]
 symbol = ' '
@@ -91,12 +108,18 @@ style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
 [docker_context]
+disabled = true # FIXME: Remove
 symbol = " "
 style = "bg:#06969A"
 format = '[ $symbol $context ]($style)'
 
 [elixir]
 symbol = " "
+style = "bg:#86BBD8"
+format = '[ $symbol ($version) ]($style)'
+
+[php]
+symbol = " "
 style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
 
@@ -132,15 +155,6 @@ format = '[ $symbol ($version) ]($style)'
 symbol = " "
 style = "bg:#86BBD8"
 format = '[ $symbol ($version) ]($style)'
-
-[jj_bookmark]
-symbol = ""
-style = "bg:#FCA17D"
-format = '[ $symbol $bookmark(@$remote)$diverged( \\(+$overflow_count others\\)) ]($style)'
-
-[jj_status]
-style = "bg:#FCA17D"
-format = '[$all ]($style)'
 
 [julia]
 symbol = " "
@@ -178,7 +192,26 @@ format = '[ $symbol ($version) ]($style)'
 
 [time]
 disabled = false
-time_format = "%R" # Hour:Minute Format
+#time_format = "%R" # Hour:Minute Format
 style = "bg:#33658A"
 format = '[  $time ]($style)'
     
+
+#     [fill]
+# symbol = ' '
+
+# [kubernetes]
+# disabled = false
+
+# [aws]
+# disabled = false
+
+# [time]
+# disabled = false
+# format = '[ $time]($style)'
+
+# [direnv]
+# disabled = false
+
+# [docker_context]
+# disabled = false
