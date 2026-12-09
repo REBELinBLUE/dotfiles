@@ -1,4 +1,6 @@
-{{- if eq .chezmoi.os "darwin" -}}
+{{- if and (eq .chezmoi.os "darwin") (secrets.onePasswordInstalled) -}}
+
+
 #!/bin/bash
 # Log in to Docker Hub only when the keychain has no credential for it,
 # so normal applies don't pay for 1Password lookups
@@ -9,6 +11,6 @@ if docker-credential-osxkeychain list 2>/dev/null | jq -e 'has("https://index.do
   exit 0
 fi
 
-op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onepasswordAccount }}" | \
-  docker login -u "$(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onepasswordAccount }}")" --password-stdin > /dev/null 2>&1 || true
+op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onePasswordAccount }}" | \
+  docker login -u "$(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onePasswordAccount }}")" --password-stdin > /dev/null 2>&1 || true
 {{ end -}}

@@ -12,9 +12,11 @@
     machine = {{ $machine | quote }}
     adminUser = {{ $adminUser | quote }}
 
-{{- if eq .chezmoi.os "darwin" }}
+{{ if eq .chezmoi.os "darwin" -}}
 [data.secrets]
     # 1Password vault references 
+    onePasswordInstalled = {{ lookPath "op" | ne "" }}
+    onePasswordAccount = "my.1password.com"
     composerGithubToken = "op://Private/Github/OTHER TOKENS/Composer"
     dropsharePrivateKey = "op://Private/Dropshare Auth Key/private key"
     dropsharePublicKey = "op://Private/Dropshare Auth Key/public key"
@@ -22,6 +24,5 @@
     dockerToken = "op://Private/Docker/access tokens/cli"
     asciinemaInstallId = "op://Private/Asciinema/uuid"
     ngrokAuthtoken = "op://Private/ngrok/authtoken"
-    onepasswordAccount = "my.1password.com"
-{{- end -}}
-{{- end -}}
+{{ end -}}
+{{ end }}

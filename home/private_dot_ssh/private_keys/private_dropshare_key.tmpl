@@ -1,1 +1,3 @@
-{{ onepasswordRead .secrets.dropsharePrivateKey .secrets.onepasswordAccount -}}
+{{- if .secrets.onePasswordInstalled -}}
+{{ onepasswordRead .secrets.dropsharePrivateKey .secrets.onePasswordAccount -}}
+{{- end -}}

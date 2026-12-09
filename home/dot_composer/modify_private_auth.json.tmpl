@@ -1,11 +1,13 @@
+{{- if .secrets.onePasswordInstalled -}}
 #!/bin/bash
 
 set -euo pipefail
 
-github_token={{ onepasswordRead .secrets.composerGithubToken .secrets.onepasswordAccount | squote }}
+github_token={{ onepasswordRead .secrets.composerGithubToken .secrets.onePasswordAccount | squote }}
 
 # Match JSON formatting (tab indent, no trailing newline)
 out="$(jq -n -e --tab --arg token "$github_token" \
   '(try input catch {}) // {} | .["github-oauth"]["github.com"] = $token')"
 
 printf '%s' "$out"
+{{- end -}}

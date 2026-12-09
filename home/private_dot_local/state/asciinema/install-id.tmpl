@@ -1,1 +1,3 @@
-{{ onepasswordRead .secrets.asciinemaInstallId .secrets.onepasswordAccount -}}
+{{- if .secrets.onePasswordInstalled -}}
+{{ onepasswordRead .secrets.asciinemaInstallId .secrets.onePasswordAccount -}}
+{{- end -}}
