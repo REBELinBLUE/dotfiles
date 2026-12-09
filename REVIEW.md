@@ -1,6 +1,6 @@
 # Repo review: open items
 
-Review done 2026-12-09. Already fixed: Docker modify script on fresh machines and its darwin guard, docker-login darwin guard.
+Review done 2026-12-09 by Opus 5.5
 
 No secrets found in tracked files or git history.
 
@@ -13,10 +13,6 @@ No secrets found in tracked files or git history.
 - [ ] **Colima `Include` inside `Host node-3`** (`home/private_dot_ssh/config.tmpl:78-80`)
   An `Include` inside a Host block is conditional, so colima's entries are only seen when connecting to node-3.
   Fix: put `Include ~/.colima/ssh_config` at the top of the file, before any `Host`.
-
-- [ ] **`authorized_keys` applied on macOS** (`home/private_dot_ssh/modify_private_authorized_keys`)
-  Meant for Linux servers, but not ignored on darwin. Grants login to the Mac if Remote Login is ever turned on.
-  Fix: add `.ssh/authorized_keys` to a darwin block in `home/.chezmoiignore.tmpl`.
 
 - [ ] **`macos/key.sh` wipes the YubiKey with no prompt, and is broken**
   Executable, and first real action is `ykman openpgp reset -f` (line 10). `KEYID` never set (line 53 commented) so `gpg --edit-key $KEYID` runs empty. `no-greating` typo (line 36) makes gpg error. `unset $GNUPGHOME` (line 133) should be `unset GNUPGHOME`. `sudo cp -avi $GNUPGHOME ~/Scratch` (line 95) misses the `.asc` exports written to cwd, so line 136 finds nothing.

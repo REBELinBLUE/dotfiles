@@ -30,6 +30,10 @@ Documents/
 .config/tvnamer/
 {{ end }}
 
+{{ if ne .chezmoi.os "server" }}
+.ssh/authorized_keys
+{{ end }}
+
 # Files below are ignored everywhere, to prevent them from accidentally being added
 
 .config/fish/fish_variables
