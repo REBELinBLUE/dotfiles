@@ -4,20 +4,15 @@
 
 # cliPluginsExtraDirs: so that `docker compose` & `docker buildx` find brew's plugins
 # credsStore: so that Docker uses the macOS keychain for credentials
+# Docker Hub login is handled by run_after_docker-login.sh
 
 set -euo pipefail
 
-plugin_dir="$(brew --prefix)/lib/docker/cli-plugins"
-config_file="${HOME}/.docker/config.json"
-
-# Docker login first (modifies the file on disk)
-op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onepasswordAccount }}" | \
-  docker login -u $(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onepasswordAccount }}") --password-stdin > /dev/null 2>&1 || true
+plugin_dir="/opt/homebrew/lib/docker/cli-plugins"
 
 # Match Docker's own formatting (tab indent, no trailing newline) so the file
 # doesn't flip-flop between chezmoi and docker/colima rewrites
-# Read the file (which now has docker's changes), then merge in our managed keys
 out="$(jq -e --tab --arg plugin_dir "$plugin_dir" \
-  '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]' "$config_file")"
+  '.credsStore = "osxkeychain" | .cliPluginsExtraDirs = [$plugin_dir]')"
 
 printf '%s' "$out"
