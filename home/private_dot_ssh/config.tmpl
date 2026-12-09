@@ -1,13 +1,14 @@
-{{ if eq .chezmoi.os "darwin" -}}
+{{- if eq .chezmoi.os "darwin" -}}
 Include {{ .chezmoi.homeDir }}/.colima/ssh_config
-{{ end }}
-# TODO: Migrate to https://www.1password.dev/ssh/bookmarks
-Host *
-    # Forward ssh agent to the remote machine.
-    ForwardAgent yes
 
-    # Automatically add all common hosts to the host file as they are connected to.
-    StrictHostKeyChecking no
+{{ end -}}
+
+Host *
+    # Forward ssh agent to the remote machine. 
+    # ForwardAgent yes
+
+    # Automatically accept new host keys but warn if they change.
+    StrictHostKeyChecking accept-new
 
 {{- if eq .chezmoi.os "darwin" }}
     IdentityAgent ~/Library/Group\ Containers/2BUA8C4S2C.com.1password/t/agent.sock
@@ -40,36 +41,34 @@ Host remarkable remarkable.lan
 
 {{- if eq .chezmoi.os "darwin" }}
 Host linode
-    User stephen
     HostName rebelinblue.com
+    User stephen
 
-Host dropshare
+Host dropshare dropshare.rebelinblue.com
     HostName rebelinblue.com
     User dropshare
     IdentityFile ~/.ssh/keys/dropshare_key
 {{ end }}
 
 {{- if eq .machine "personal" }}
-# Kubernetes Cluster - Master
+# Raspberry Pi Kubernetes Cluster
 Host master
     Hostname cluster.lan
+    ForwardAgent yes
     User ubuntu
 
-# Kubernetes Cluster - Node 1
 Host node-1
     Hostname 10.0.0.2
     ForwardAgent yes
     User ubuntu
     ProxyJump master
 
-# Kubernetes Cluster - Node 2
 Host node-2
     Hostname 10.0.0.3
     ForwardAgent yes
     User ubuntu
     ProxyJump master
 
-# Kubernetes Cluster - Node 3
 Host node-3
     Hostname 10.0.0.4
     ForwardAgent yes
