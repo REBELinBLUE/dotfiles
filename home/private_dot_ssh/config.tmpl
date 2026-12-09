@@ -1,6 +1,7 @@
 {{ if eq .chezmoi.os "darwin" -}}
 Include {{ .chezmoi.homeDir }}/.colima/ssh_config
 {{ end }}
+# TODO: Migrate to https://www.1password.dev/ssh/bookmarks
 Host *
     # Forward ssh agent to the remote machine.
     ForwardAgent yes
