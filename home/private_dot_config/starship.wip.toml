@@ -4,20 +4,21 @@
 
 command_timeout = 5000
 scan_timeout = 60
+palette = "afterglow"
 
 format = """
-[](#9A348E)\
+[](user)\
 $os\
 $username\
-[](bg:#DA627D fg:#9A348E)\
+[](bg:dir fg:user)\
 $directory\
-[](fg:#DA627D bg:#FCA17D)\
+[](fg:dir bg:git)\
 $git_branch\
 $git_commit\
 $git_state\
 $git_metrics\
 $git_status\
-[](fg:#FCA17D bg:#86BBD8)\
+[](fg:git bg:lang)\
 $c\
 $elixir\
 $php\
@@ -33,13 +34,13 @@ $bun\
 $nim\
 $rust\
 $scala\
-[](fg:#86BBD8 bg:#06969A)\
+[](fg:lang bg:docker)\
 $docker_context\
-[](fg:#06969A)\
+[](fg:docker)\
 $fill\
-[ ](fg:#33658A)\
+[ ](fg:clock)\
 $time\
-[](fg:#33658A)\
+[](fg:clock)\
 $line_break\
 $jobs\
 $battery\ 
@@ -51,6 +52,31 @@ $character
 
 # Disable the blank line at the start of the prompt
 # add_newline = false
+
+# Afterglow (YabataDesign iTerm theme) colours darkened to 75% brightness
+# (keeps their saturation) with bright white text
+[palettes.afterglow]
+user   = "#773a64" # magenta
+dir    = "#813132" # red
+git    = "#ac884d" # yellow
+lang   = "#51738c" # blue
+docker = "#5ea09b" # cyan
+clock  = "#505050" # bright black
+dark   = "#151515" # black
+light  = "#f5f5f5" # bright white
+fg     = "#d0d0d0" # foreground
+
+# The original pastel colours; text was the terminal's default foreground
+[palettes.pastel]
+user   = "#9A348E"
+dir    = "#DA627D"
+git    = "#FCA17D"
+lang   = "#86BBD8"
+docker = "#06969A"
+clock  = "#33658A"
+dark   = "#151515"
+light  = "#d0d0d0"
+fg     = "#d0d0d0"
 
 [shell]
 disabled = false
@@ -66,19 +92,19 @@ symbol = ' '
 # and use the os module below
 [username]
 show_always = true
-style_user = "bg:#9A348E"
-style_root = "bg:#9A348E"
+style_user = "bg:user fg:light"
+style_root = "bg:user fg:light"
 format = '[$user ]($style)'
 disabled = false
 
 # An alternative to the username module which displays a symbol that
 # represents the current operating system
 [os]
-style = "bg:#9A348E"
+style = "bg:user fg:light"
 disabled = true # Disabled by default
 
 [directory]
-style = "bg:#DA627D"
+style = "bg:dir fg:light"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -99,101 +125,101 @@ truncation_symbol = "…/"
 
 [c]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [cpp]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [docker_context]
 disabled = true # FIXME: Remove
 symbol = " "
-style = "bg:#06969A"
+style = "bg:docker fg:light"
 format = '[ $symbol $context ]($style)'
 
 [elixir]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [php]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [elm]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [git_branch]
 symbol = ""
-style = "bg:#FCA17D"
+style = "bg:git fg:light"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:#FCA17D"
+style = "bg:git fg:light"
 format = '[$all_status$ahead_behind ]($style)'
 
 [golang]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [gradle]
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [haskell]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [java]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [julia]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [maven]
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [bun]
 symbol = ""
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [nim]
 symbol = "󰆥 "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
 symbol = ""
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [scala]
 symbol = " "
-style = "bg:#86BBD8"
+style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
 [time]
 disabled = false
 #time_format = "%R" # Hour:Minute Format
-style = "bg:#33658A"
+style = "bg:clock fg:light"
 format = '[  $time ]($style)'
     
 
