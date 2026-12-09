@@ -10,10 +10,6 @@ No secrets found in tracked files or git history.
   `ForwardAgent yes` forwards the 1Password agent to every host (root there can use your keys while connected). `StrictHostKeyChecking no` accepts changed host keys silently (no MITM protection). Being first, nothing can override it (first match wins), so per-host `ForwardAgent` lines do nothing. Also applied on the Linux server profile.
   Fix: move `Host *` to the end, use `StrictHostKeyChecking accept-new`, set `ForwardAgent yes` only on the hosts that need it (node-*, master).
 
-- [ ] **Colima `Include` inside `Host node-3`** (`home/private_dot_ssh/config.tmpl:78-80`)
-  An `Include` inside a Host block is conditional, so colima's entries are only seen when connecting to node-3.
-  Fix: put `Include ~/.colima/ssh_config` at the top of the file, before any `Host`.
-
 - [ ] **`macos/key.sh` wipes the YubiKey with no prompt, and is broken**
   Executable, and first real action is `ykman openpgp reset -f` (line 10). `KEYID` never set (line 53 commented) so `gpg --edit-key $KEYID` runs empty. `no-greating` typo (line 36) makes gpg error. `unset $GNUPGHOME` (line 133) should be `unset GNUPGHOME`. `sudo cp -avi $GNUPGHOME ~/Scratch` (line 95) misses the `.asc` exports written to cwd, so line 136 finds nothing.
   Fix: `chmod -x`, add a confirmation or `exit 1` guard before the reset, fix typo/unset/KEYID.
