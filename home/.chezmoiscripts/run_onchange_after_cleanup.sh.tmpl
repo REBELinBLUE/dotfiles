@@ -25,16 +25,6 @@ helm_plugins_to_remove=(
     "diff"
 )
 
-# Krew plugins to remove
-krew_plugins_to_remove=(
-    # "tree"
-)
-
-# Fisher plugins to remove
-fisher_plugins_to_remove=(
-    # "decors/fish-colored-man"
-)
-
 # HTTPie plugins to remove
 httpie_plugins_to_remove=(
     # "httpie-oauth"
@@ -55,28 +45,6 @@ if command -v helm >/dev/null 2>&1; then
         if grep -qx "$plugin" <<<"$installed"; then
             e_arrow "Removing helm plugin $plugin..."
             helm plugin uninstall "$plugin"
-        fi
-    done
-fi
-
-# Remove krew plugins
-if command -v kubectl-krew >/dev/null 2>&1; then
-    installed=$(kubectl krew list | awk '{ print $1 }')
-    for plugin in ${krew_plugins_to_remove[@]+"${krew_plugins_to_remove[@]}"}; do
-        if grep -qx "$plugin" <<<"$installed"; then
-            e_arrow "Removing krew plugin $plugin..."
-            kubectl krew uninstall "$plugin"
-        fi
-    done
-fi
-
-# Remove fisher plugins
-if command -v fisher >/dev/null 2>&1; then
-    installed=$(fisher list)
-    for plugin in ${fisher_plugins_to_remove[@]+"${fisher_plugins_to_remove[@]}"}; do
-        if grep -q "^${plugin}" <<<"$installed"; then
-            e_arrow "Removing fisher plugin $plugin..."
-            fisher remove "$plugin"
         fi
     done
 fi

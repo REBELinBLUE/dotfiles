@@ -1,0 +1,12 @@
+#!/bin/bash
+# Log in to Docker Hub only when the keychain has no credential for it,
+# so normal applies don't pay for 1Password lookups
+
+set -euo pipefail
+
+if docker-credential-osxkeychain list 2>/dev/null | jq -e 'has("https://index.docker.io/v1/")' > /dev/null; then
+  exit 0
+fi
+
+op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onepasswordAccount }}" | \
+  docker login -u "$(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onepasswordAccount }}")" --password-stdin > /dev/null 2>&1 || true
