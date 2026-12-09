@@ -22,15 +22,12 @@ Documents/
 .config/op/
 .ssh/keys/
 .local/state/asciinema/
-.local/bin/worktree
 {{ end }}
 
 # Files only created on personal machine
 {{ if ne .machine "personal" }}
-.get_iplayer
-.config/tvnamer
-.local/bin/wakenas
-.local/bin/sleepnas
+.get_iplayer/
+.config/tvnamer/
 {{ end }}
 
 # Files below are ignored everywhere, to prevent them from accidentally being added
