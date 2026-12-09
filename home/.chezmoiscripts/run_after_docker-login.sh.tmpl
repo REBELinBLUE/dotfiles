@@ -1,3 +1,4 @@
+{{- if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
 # Log in to Docker Hub only when the keychain has no credential for it,
 # so normal applies don't pay for 1Password lookups
@@ -10,3 +11,4 @@ fi
 
 op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onepasswordAccount }}" | \
   docker login -u "$(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onepasswordAccount }}")" --password-stdin > /dev/null 2>&1 || true
+{{ end -}}
