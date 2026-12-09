@@ -70,7 +70,7 @@ No secrets found in tracked files or git history.
   Fix: wrap macOS parts in `if test (uname) = Darwin`, or make it a `.tmpl`.
 
 - [ ] **`SSH_AUTH_SOCK` overrides a forwarded agent** (`00-exports.fish:24-26`)
-  Add `and not set -q SSH_CONNECTION`.
+  Add `and not set -q SSH_CONNECTION`. Might need to add the launch service again? https://www.1password.dev/ssh/agent/compatibility#configure-ssh_auth_sock-for-the-terminal
 
 - [ ] **`dot_dircolors` has no modern TERM entries** (lines 30-69)
   tmux, Ghostty, kitty, alacritty, wezterm get empty `LS_COLORS`. Add `TERM *color*`, `TERM tmux*`, `TERM xterm*`, `TERM alacritty`, `TERM wezterm`, `COLORTERM ?*`.
