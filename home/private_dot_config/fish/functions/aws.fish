@@ -1,3 +1,4 @@
+# Used with direnv to set environment variables for 1password and AWS Vault
 function aws --wraps=aws
     if not set -q AWS_VAULT
         if type -q aws-vault; and set -q AWS_VAULT_PROFILE
