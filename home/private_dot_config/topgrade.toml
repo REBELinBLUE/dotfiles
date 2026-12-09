@@ -130,8 +130,10 @@ notify_end = "on_failure"
 
 # Custom commands
 [commands]
-"Colima Runtime" = "colima status >/dev/null 2>&1 && colima update || true"
-"Node LTS" = "~/.local/share/chezmoi/macos/node-lts.sh"
+"Colima Runtime" = "~/.local/share/chezmoi/macos/updates/colima.sh"
+"Helm Plugins" = "~/.local/share/chezmoi/macos/updates/helm-plugins.sh"
+"HTTPie Plugins" = "~/.local/share/chezmoi/macos/updates/httpie-plugins.sh"
+"Node LTS" = "~/.local/share/chezmoi/macos/updates/node-lts.sh"
 
 [python]
 # enable_pip_review = true                         ###disabled by default

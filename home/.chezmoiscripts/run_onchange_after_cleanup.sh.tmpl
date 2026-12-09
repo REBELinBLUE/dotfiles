@@ -14,12 +14,15 @@ packages_to_remove=(
 
 # Paths to remove
 paths_to_remove=(
+    # Left over config from brew install
     # "$HOME/.gist"
+    # Left over repo from helm plugins
+    # "$HOME/Library/caches/helm/plugins/https-github.com-databus23-helm-diff/"
 )
 
 # Helm plugins to remove
 helm_plugins_to_remove=(
-    # "diff"
+    "diff"
 )
 
 # Krew plugins to remove
