@@ -62,7 +62,6 @@ palette = "afterglow75"
 | `afterglow55_white`   | As `afterglow55` with bright white text; yellow and cyan blended 45%      |
 | `afterglow65`         | Colours darkened to 65% brightness, bright white text                     |
 | `afterglow75`         | Colours darkened to 75% brightness, bright white text (**active**)        |
-| `pastel`              | The original WIP pastel colours, terminal-foreground text                 |
 
 Segment backgrounds in each:
 
@@ -74,7 +73,6 @@ Segment backgrounds in each:
 | `afterglow55_white`   | `#663a58` | `#6d3333` | `#796440` | `#4a6376` | `#4a726f` | `#303030` |
 | `afterglow65`         | `#673356` | `#702a2b` | `#957643` | `#46637a` | `#518b87` | `#505050` |
 | `afterglow75`         | `#773a64` | `#813132` | `#ac884d` | `#51738c` | `#5ea09b` | `#505050` |
-| `pastel`              | `#9a348e` | `#da627d` | `#fca17d` | `#86bbd8` | `#06969a` | `#33658a` |
 
 ### Names each palette defines
 
@@ -84,7 +82,7 @@ Segment backgrounds in each:
 - **Segment text:** `user_text`, `dir_text`, `git_text`, `lang_text`,
   `docker_text`, `clock_text`. Text colour varies between schemes, so each
   segment has its own.
-- **Afterglow colours** (all palettes except `pastel`): `ag_black`, `ag_red`,
+- **Afterglow colours:** `ag_black`, `ag_red`,
   `ag_green`, `ag_yellow`, `ag_blue`, `ag_magenta`, `ag_cyan`, `ag_white`,
   `ag_bright_black` ... `ag_bright_white`, `ag_background`, `ag_foreground`,
   `ag_selection`. These are each palette's version of the theme: the six hues
@@ -96,27 +94,26 @@ The `ag_` prefix matters: palette names override Starship's built-in colour
 names, so a plain `red` in a darkened palette would also darken the modules
 that use `red` by default (the `❯` character, status, battery).
 
-`pastel` has only the segment and text names. Anything styled with an `ag_`
-colour (the Claude Code status line's usage colours) is drawn uncoloured with
-it.
-
 ### Other prompt settings
 
 - **`git_metrics`** is enabled and shows lines added and removed in the working
   tree (`+12 -3`) inside the git segment, in the git colours. It hides when
   there are no changes.
-- **Spacing:** neighbouring modules are one space apart. A segment's first
-  module starts with a space and every module ends with one. The git segment
-  always starts with `git_branch`, so only that has a leading space, and
-  `git_status` sits in a conditional group so it adds no stray space in a
-  clean repo. The language and environment segments can start with any of
-  their modules, so those have a trailing space only and the main `format`
-  adds the leading one, `[ ](bg:lang)` and `[ ](bg:docker)`. Each is wrapped
-  with the segment's modules in a conditional group, `([ ](bg:lang)$bun…)`, so
-  an empty segment collapses to touching arrows rather than a coloured gap. A
-  symbol variable such as `$ssh_symbol` doesn't count as content in a
-  conditional group, which is why `hostname` keeps its space inside
-  `ssh_symbol` instead.
+- **Spacing:** neighbouring modules are one space apart, and every pill has
+  a space inside its rounded ends.
+  - User: `os` has a leading space (its default format has none), so the icon
+    doesn't touch the opening cap.
+  - Git: `git_branch` always comes first, so only it has a leading space.
+    `git_status` sits in a conditional group so it adds no stray space in a
+    clean repo.
+  - Language and environment: any module can come first, so each has a
+    trailing space only and the main `format` adds the leading one,
+    `[ ](bg:lang)` and `[ ](bg:docker)`. Each is wrapped with its segment's
+    modules in a conditional group, `([ ](bg:lang)$bun…)`, so an empty segment
+    collapses to touching arrows rather than a coloured gap.
+  - Time: `time` always comes first, so `battery` has a trailing space only.
+  - Hostname: a symbol variable such as `$ssh_symbol` doesn't count as content
+    in a conditional group, so `hostname` keeps its space inside `ssh_symbol`.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
   prompt: when the one after the docker segment was lost, `$fill` and the time
@@ -192,15 +189,22 @@ marked with `*`.
 
 Because it is the real prompt, only the segments that apply in the directory
 it runs from appear: a language segment needs a project in that language, and
-git needs a repository. Use `--dir` to render from somewhere else.
+git needs a repository. Use `--dir` to render from somewhere else, or
+`--sample` to render from a throwaway demo project where everything shows: git
+with uncommitted changes and an untracked file, Node with a `package.json`
+`engines` range the running Node doesn't meet (the bold `! <1` marker),
+Terraform and Terragrunt. `--sample` also shows the battery, which otherwise
+only appears below its threshold, by raising the threshold to 100% in the
+temporary config copy.
 
 Run it in a normal iTerm tab. Claude Code's `!` prefix captures the output as
 text and shows the colour codes instead of colours.
 
 ```fish
-python3 ~/.local/share/chezmoi/starship-preview.py                  # reads ~/.config/starship.wip.toml
+python3 ~/.local/share/chezmoi/starship-preview.py                  # reads the chezmoi source of starship.wip.toml
 python3 ~/.local/share/chezmoi/starship-preview.py path/to/starship.toml
 python3 ~/.local/share/chezmoi/starship-preview.py --dir ~/some/project  # render from this directory
+python3 ~/.local/share/chezmoi/starship-preview.py --sample         # from a demo project, every segment showing
 python3 ~/.local/share/chezmoi/starship-preview.py --full           # every line, not just the first
 python3 ~/.local/share/chezmoi/starship-preview.py --width 120      # line width, label included; default is the window
 ```
@@ -213,7 +217,8 @@ at eight context and cost levels (12% to 92% context, $0.20 to $12.85), so
 each row shows a different combination of the usage colours: context turns
 yellow from 60% and red from 80%, cost yellow from $1 and red from $5. Each
 row is labelled with its scenario. The directory and git segments come from
-the directory it runs in (`--dir`), as in the real status line.
+the directory it runs in (`--dir`, or the demo project with `--sample`), as in
+the real status line.
 
 ```fish
 python3 ~/.local/share/chezmoi/starship-preview.py --claude                        # active palette
@@ -221,14 +226,11 @@ python3 ~/.local/share/chezmoi/starship-preview.py --claude --palette afterglow6
 python3 ~/.local/share/chezmoi/starship-preview.py --claude --all                  # every palette
 ```
 
-The default path, `~/.config/starship.wip.toml`, only has the latest changes
-after `chezmoi apply`; with `--claude` the script stops if that copy has no
-`claude-code` profile. To preview edits before applying them, pass the source
-file:
-
-```fish
-python3 ~/.local/share/chezmoi/starship-preview.py ~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml
-```
+The default is the chezmoi source,
+`~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml`, so it shows
+edits before `chezmoi apply`. Pass a path to preview another file, such as the
+applied `~/.config/starship.wip.toml`; with `--claude` the script stops if that
+file has no `claude-code` profile.
 
 Each line starts with the palette name, so the prompt gets the width minus
 the label: the time sits a little further left than in the real prompt.
