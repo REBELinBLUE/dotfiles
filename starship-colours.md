@@ -105,6 +105,18 @@ it.
 - **`git_metrics`** is enabled and shows lines added and removed in the working
   tree (`+12 -3`) inside the git segment, in the git colours. It hides when
   there are no changes.
+- **Spacing:** neighbouring modules are one space apart. A segment's first
+  module starts with a space and every module ends with one. The git segment
+  always starts with `git_branch`, so only that has a leading space, and
+  `git_status` sits in a conditional group so it adds no stray space in a
+  clean repo. The language and environment segments can start with any of
+  their modules, so those have a trailing space only and the main `format`
+  adds the leading one, `[ ](bg:lang)` and `[ ](bg:docker)`. Each is wrapped
+  with the segment's modules in a conditional group, `([ ](bg:lang)$bun…)`, so
+  an empty segment collapses to touching arrows rather than a coloured gap. A
+  symbol variable such as `$ssh_symbol` doesn't count as content in a
+  conditional group, which is why `hostname` keeps its space inside
+  `ssh_symbol` instead.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
   prompt: when the one after the docker segment was lost, `$fill` and the time
@@ -157,8 +169,11 @@ How it is put together, and why:
   effort setting).
 - **Directory** is the folder the status line runs in, which is Claude Code's
   working folder, not the `cwd` in the session data.
-- **Gauge** uses thin lines (`━`, `╸`, `─`): block characters fill the cell
-  and look like a solid slab on a coloured background.
+- **Gauge** uses thin lines (`━`, `╸`) and a faint middle dot `·` for the
+  empty part: block characters fill the cell and look like a solid slab on a
+  coloured background. The dot is wrapped in the terminal escapes for faint
+  text (`\u001b[2m` … `\u001b[22m`) because the gauge has no separate style
+  for its empty part.
 
 Other variables the Claude modules offer, not used yet: `claude_model`
 `$model_id` and `model_aliases` (to shorten names); `claude_context`
