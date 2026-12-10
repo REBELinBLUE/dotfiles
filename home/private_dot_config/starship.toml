@@ -455,7 +455,10 @@ aliases = { "rebelinblue" = "linode", "unifi-controller" = "controller" }
 ##########
 [directory]
 style = "bg:dir fg:dir_text"
-format = "[ $path ]($style)"
+format = "[ $path ]($style)" 
+# FOXME '[$path]($style)[$read_only]($read_only_style) '
+# read_only = "" 
+# read_only_style = "bg:dir fg:dir_text"
 home_symbol = " ~"
 truncation_symbol = " …/"
 truncation_length = 4
