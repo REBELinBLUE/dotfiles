@@ -8,10 +8,19 @@ scan_timeout = 60
 
 palette = "afterglow75"
 
+# Spacing: a segment's first module starts with a space and every module ends
+# with one, so neighbouring modules are one space apart. The language and
+# environment segments can start with any of their modules, so those modules
+# have only a trailing space and the segment supplies the leading one,
+# `[ ](bg:lang)` / `[ ](bg:docker)`. That space sits in a conditional group
+# `(...)` with the segment's modules, so an empty segment collapses to touching
+# arrows instead of showing a coloured gap. Comments can't go inside the
+# format string, hence this note up here.
 format = """
 [](fg:user)\
 $os\
 $username\
+$hostname\
 [](fg:user bg:dir)\
 $directory\
 [](fg:dir bg:git)\
@@ -21,6 +30,7 @@ $git_state\
 $git_metrics\
 $git_status\
 [](fg:git bg:lang)\
+([ ](bg:lang)\
 $bun\
 $c\
 $cpp\
@@ -38,10 +48,11 @@ $nim\
 $rust\
 $scala\
 $terraform\
-${custom.terragrunt}\
+${custom.terragrunt})\
 [](fg:lang bg:docker)\
+([ ](bg:docker)\
 $docker_context\
-$kubernetes\
+$kubernetes)\
 [](fg:docker)\
 $fill\
 [](fg:clock)\
@@ -52,7 +63,7 @@ $line_break\
 $direnv\
 $jobs\
 $status\
-$character"""
+$character""" # $shlv?
 
 # FIXME: Move battery next to time
 
@@ -315,70 +326,71 @@ clock_text       = "#d0d0d0"
 # represents the current operating system
 [os]
 style = "bg:user fg:user_text"
-disabled = true # Disabled by default
+disabled = false # Disabled by default
 
 [os.symbols]
-AIX = " "
-AlmaLinux = " "
-Alpaquita = " "
-Alpine = " "
-ALTLinux = " "
-Amazon = " "
-Android = " "
-AOSC = " "
-Arch = " "
-Artix = " "
-Bazzite = " "
-Bluefin = " "
-CachyOS = " "
-CentOS = " "
-Debian = " "
-DragonFly = " "
-Elementary = " "
-Emscripten = " "
-EndeavourOS = " "
-Fedora = " "
-FreeBSD = " "
-Garuda = " "
-Gentoo = " "
-HardenedBSD = "󰞌 "
-Hurd = " "
-Illumos = " "
-InstantOS = " "
-Ios = "󰀷 "
-Kali = " "
-KDENeon = " "
-Linux = " "
-Mabox = " "
-Macos = " "
-Manjaro = " "
-Mariner = " "
-MidnightBSD = " "
-Mint = " "
-NetBSD = " "
-NixOS = " "
-Nobara = " "
-OpenBSD = " "
-OpenCloudOS = " "
-openEuler = " "
-openSUSE = " "
-OracleLinux = "󰺡 "
-PikaOS = " "
-Pop = " "
-Raspbian = " "
-Redhat = "󱄛 "
-RedHatEnterprise = "󱄛 "
-Redox = "󰀘 "
-RockyLinux = " "
-Solus = " "
-SUSE = " "
-Ubuntu = " "
-Ultramarine = " "
-Unknown = " "
-Uos = " "
-Void = " "
-Windows = "󰍲 "
-Zorin = " "
+Macos = ""
+Linux = ""
+Raspbian = ""
+Ubuntu = ""
+Unknown = ""
+
+#AIX = ""
+#AlmaLinux = ""
+#Alpine = ""
+#Alpaquita = ""
+#ALTLinux = ""
+#Amazon = ""
+#Android = ""
+#AOSC = ""
+#Arch = ""
+#Artix = ""
+#Bazzite = ""
+#Bluefin = ""
+#CachyOS = ""
+#CentOS = ""
+#DragonFly = ""
+#Debian = ""
+#Elementary = ""
+#EndeavourOS = ""
+#Emscripten = ""
+#Fedora = ""
+#FreeBSD = ""
+#Garuda = ""
+#Gentoo = ""
+#HardenedBSD = "󰞌"
+#Hurd = ""
+#InstantOS = ""
+#Illumos = ""
+#Ios = "󰀷"
+#Kali = ""
+#KDENeon = ""
+#Mabox = ""
+#Manjaro = ""
+#Mariner = ""
+#MidnightBSD = ""
+#NetBSD = ""
+#Mint = ""
+#NixOS = ""
+#Nobara = ""
+#OpenBSD = ""
+#OpenCloudOS = ""
+#openEuler = ""
+#openSUSE = ""
+#OracleLinux = "󰺡"
+#PikaOS = ""
+#Pop = ""
+#Redhat = "󱄛"
+#RedHatEnterprise = "󱄛"
+#Redox = "󰀘"
+#RockyLinux = ""
+#Solus = ""
+#SUSE = ""
+#Ultramarine = ""
+#Uos = ""
+#Void = ""
+#Windows = "󰍲"
+#Zorin = ""
 
 # You can also replace your username with a neat symbol like   or disable this
 # and use the os module below
@@ -386,8 +398,16 @@ Zorin = " "
 show_always = true
 style_user = "bg:user fg:user_text"
 style_root = "bg:user fg:user_text"
-format = '[  $user ]($style)'
+format = '[ $user ]($style)' #  
 disabled = false
+
+[hostname]
+ssh_only = true
+disabled = false
+ssh_symbol = "on  "
+style = "bg:user fg:user_text"
+format = '[$ssh_symbol$hostname ]($style)' #  
+aliases = { "rebelinblue" = "linode" }
 
 ##########
 # Segment 2 - Directory
@@ -403,6 +423,7 @@ repo_root_format = '[  $repo_root$path ]($style)'
 repo_root_style = 'bg:dir fg:dir_text'
 
 substitutions = [
+  { from = "^/Volumes/Workspace", to = " Workspace", regex = true },
   { from = "^/Volumes", to = " /Volumes", regex = true },
   { from = "^ ~/Library/Mobile Documents", to = "󰀸 iCloud", regex = true },
   { from = "^/", to = " /", regex = true },
@@ -439,93 +460,95 @@ format = '([+$added ]($added_style))([-$deleted ]($deleted_style))'
 
 [git_status]
 style = "bg:git fg:git_text"
-format = '[$all_status$ahead_behind ]($style)'
+format = '([$all_status$ahead_behind ]($style))'
 
 ##########
 # Segment 4 - Programming languages
 ##########
+# Trailing space only: the leading one comes from the format string (see the
+# spacing note at the top)
 [c]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [cpp]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [elixir]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [elm]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [golang]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [gradle]
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [haskell]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [java]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [julia]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [maven]
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [nodejs]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [bun]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [nim]
 symbol = "󰆥"
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [php]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [rust]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [scala]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
+format = '[$symbol ($version) ]($style)'
 
 [terraform]
 symbol = "󱁢"
 style = "bg:lang fg:lang_text"
-format = '[ $symbol $version $workspace ]($style)'
+format = '[$symbol $version $workspace ]($style)'
 
 # Terragrunt version, in directories with a terragrunt.hcl, root.hcl or a
 # .tfvars file
@@ -539,22 +562,23 @@ command = "terragrunt --version | awk '{print $3}'"
 shell = ["sh"]
 symbol = "tg"
 style = "bg:lang fg:lang_text"
-format = '[ $symbol $output ]($style)'
+format = '[$symbol $output ]($style)'
 
 ##########
 # Segment 5 - Environments
 ##########
+# Trailing space only, as in segment 4
 
 [docker_context]
 symbol = ""
 disabled = false # FIXME: Remove
 style = "bg:docker fg:docker_text"
-format = '[ $symbol $context ]($style)'
+format = '[$symbol $context ]($style)'
 
 [kubernetes]
 symbol = "󱃾"
 style = "bg:docker fg:docker_text"
-format = '[ $symbol $context ]($style)'
+format = '[$symbol $context ]($style)'
 disabled = false
 
 ##########
