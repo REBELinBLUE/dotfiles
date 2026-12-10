@@ -19,10 +19,12 @@ $git_state\
 $git_metrics\
 $git_status\
 [](fg:git bg:lang)\
+$bun\
 $c\
+$cpp\
 $elixir\
-$php\
 $elm\
+$php\
 $golang\
 $gradle\
 $haskell\
@@ -30,12 +32,12 @@ $java\
 $julia\
 $maven\
 $nodejs\
-$bun\
 $nim\
 $rust\
 $scala\
 [](fg:lang bg:docker)\
 $docker_context\
+$kubernetes\
 [](fg:docker)\
 $fill\
 [](fg:clock)\
@@ -300,15 +302,17 @@ lang_text        = "#d0d0d0"
 docker_text      = "#d0d0d0"
 clock_text       = "#d0d0d0"
 
-[shell]
-disabled = false
-
-[status]
-disabled = false
 
 ##########
 # Segment 1 - User and OS
 ##########
+
+# An alternative to the username module which displays a symbol that
+# represents the current operating system
+[os]
+style = "bg:user fg:user_text"
+disabled = true # Disabled by default
+
 # You can also replace your username with a neat symbol like   or disable this
 # and use the os module below
 [username]
@@ -318,23 +322,16 @@ style_root = "bg:user fg:user_text"
 format = '[$user ]($style)'
 disabled = false
 
-# An alternative to the username module which displays a symbol that
-# represents the current operating system
-[os]
-style = "bg:user fg:user_text"
-disabled = true # Disabled by default
-
 ##########
 # Segment 2 - Directory
 ##########
 [directory]
 style = "bg:dir fg:dir_text"
-format = "[ $path ]($style)"
+format = "[  $path ]($style)"
 truncation_length = 3
 # truncation_symbol = "…/"
 
 # Here is how you can shorten some long paths by text replacement
-# similar to mapped_locations in Oh My Posh:
 # [directory.substitutions]
 # "Documents" = "󰈙 "
 # "Downloads" = " "
@@ -351,7 +348,7 @@ truncation_length = 3
 # Segment 3 - Git
 ##########
 [git_branch]
-symbol = ""
+#symbol = ""
 style = "bg:git fg:git_text"
 format = '[ $symbol $branch ]($style)'
 
@@ -363,32 +360,27 @@ format = '[$all_status$ahead_behind ]($style)'
 # Segment 4 - Programming languages
 ##########
 [c]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [cpp]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [elixir]
-symbol = " "
-style = "bg:lang fg:lang_text"
-format = '[ $symbol ($version) ]($style)'
-
-[php]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [elm]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [golang]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
@@ -397,17 +389,17 @@ style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [haskell]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [java]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [julia]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
@@ -416,27 +408,32 @@ style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [nodejs]
-symbol = ""
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [bun]
-symbol = ""
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [nim]
-symbol = "󰆥 "
+#symbol = "󰆥"
+style = "bg:lang fg:lang_text"
+format = '[ $symbol ($version) ]($style)'
+
+[php]
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
-symbol = ""
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [scala]
-symbol = " "
+#symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
@@ -445,10 +442,16 @@ format = '[ $symbol ($version) ]($style)'
 ##########
 
 [docker_context]
+#symbol = ""
 disabled = true # FIXME: Remove
-symbol = " "
 style = "bg:docker fg:docker_text"
 format = '[ $symbol $context ]($style)'
+
+[kubernetes]
+symbol = ""
+style = "bg:docker fg:docker_text"
+format = '[ $symbol $context ]($style)'
+disabled = false
 
 ##########
 # Right Hand Side
@@ -457,17 +460,14 @@ format = '[ $symbol $context ]($style)'
 symbol = ' '
 
 [time]
-disabled = false
-#time_format = "%R" # Hour:Minute Format
 style = "bg:clock fg:clock_text"
 format = '[  $time ]($style)'
+disabled = false
     
 ##########
 # Second Line
 ##########
 
-# [kubernetes]
-# disabled = false
 
 # [aws]
 # disabled = false
@@ -481,3 +481,9 @@ format = '[  $time ]($style)'
 
 # [docker_context]
 # disabled = false
+
+[shell]
+disabled = false
+
+[status]
+disabled = false
