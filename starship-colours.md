@@ -7,7 +7,7 @@ iTerm [Afterglow theme](https://github.com/YabataDesign/afterglow-itermcolors)
 To try the WIP prompt:
 
 ```fish
-set -xg STARSHIP_CONFIG ~/.config/starship.wip.toml
+set -xg STARSHIP_CONFIG ~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml
 ```
 
 ## Afterglow palette
