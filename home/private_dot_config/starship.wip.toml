@@ -1,5 +1,4 @@
 # Work in progress alternative Starship prompt configuration
-#set -xg STARSHIP_CONFIG ~/.config/starship.wip.toml
 "$schema" = 'https://starship.rs/config-schema.json'
 
 command_timeout = 5000
@@ -39,7 +38,7 @@ $scala\
 $docker_context\
 [](fg:docker)\
 $fill\
-[ ](fg:clock)\
+[](fg:clock)\
 $time\
 [](fg:clock)\
 $line_break\

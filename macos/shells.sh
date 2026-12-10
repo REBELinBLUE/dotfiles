@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-source $HOME/.local/share/chezmoi/old-stuff/scripts/utils/utils.sh
-
 set -euo pipefail
 
 # Ask for the administrator password upfront
