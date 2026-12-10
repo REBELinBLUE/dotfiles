@@ -33,6 +33,8 @@ set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
 set -xg QUOTING_STYLE literal
 
 # Reuse the Composer GitHub OAuth token
+# This is needed on work machine but not personal machine
+# FIXME and what about HOMEBREW_GITHUB_API_TOKEN
 # if test -e ~/.composer/auth.json; and type -q jq
 #     set -l token (jq -r '."github-oauth"."github.com" // empty' < ~/.composer/auth.json)
 #     if test -n "$token"

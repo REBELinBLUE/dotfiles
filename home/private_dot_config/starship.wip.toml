@@ -9,13 +9,14 @@ scan_timeout = 60
 palette = "afterglow75"
 
 # Spacing: a segment's first module starts with a space and every module ends
-# with one, so neighbouring modules are one space apart. The language and
-# environment segments can start with any of their modules, so those modules
-# have only a trailing space and the segment supplies the leading one,
-# `[ ](bg:lang)` / `[ ](bg:docker)`. That space sits in a conditional group
-# `(...)` with the segment's modules, so an empty segment collapses to touching
-# arrows instead of showing a coloured gap. Comments can't go inside the
-# format string, hence this note up here.
+# with one, so neighbouring modules are one space apart. The language segment
+# can start with any of its modules, so those modules have only a trailing
+# space and the segment supplies the leading one, `[ ](bg:lang)`. That space
+# sits in a conditional group `(...)` with the segment's modules, so an empty
+# segment collapses to touching arrows instead of showing a coloured gap. The
+# environment segment works the same way with `[ ](bg:docker)`. Every pill
+# has a space inside its rounded ends. Comments can't go inside the format
+# string, hence this note up here.
 format = """
 [](fg:user)\
 $os\
@@ -300,24 +301,6 @@ ag_background    = "#212121"
 ag_foreground    = "#d0d0d0"
 ag_selection     = "#303030"
 
-# The original WIP pastel colours with the terminal foreground as text
-[palettes.pastel]
-# Segment backgrounds
-user             = "#9a348e"
-dir              = "#da627d"
-git              = "#fca17d"
-lang             = "#86bbd8"
-docker           = "#06969a"
-clock            = "#33658a"
-# Segment text
-user_text        = "#d0d0d0"
-dir_text         = "#d0d0d0"
-git_text         = "#d0d0d0"
-lang_text        = "#d0d0d0"
-docker_text      = "#d0d0d0"
-clock_text       = "#d0d0d0"
-
-
 ##########
 # Segment 1 - User and OS
 ##########
@@ -326,6 +309,8 @@ clock_text       = "#d0d0d0"
 # represents the current operating system
 [os]
 style = "bg:user fg:user_text"
+# A space after the opening cap, like every other pill (the default has none)
+format = '[ $symbol]($style)'
 disabled = false # Disabled by default
 
 [os.symbols]
@@ -518,7 +503,11 @@ format = '[$symbol ($version) ]($style)'
 [nodejs]
 symbol = ""
 style = "bg:lang fg:lang_text"
-format = '[$symbol ($version) ]($style)'
+# When package.json "engines" rules out the running Node version: bold text in
+# the segment colours (the default is bold red with no background, which breaks
+# out of the segment), plus `! <range>`. $engines_version is only set then.
+not_capable_style = "bold bg:lang fg:lang_text"
+format = '[$symbol ($version)( ! $engines_version) ]($style)'
 
 [bun]
 symbol = ""
@@ -593,7 +582,8 @@ format = '[  $time ]($style)'
 disabled = false
 
 [battery]
-format = '[ $symbol $percentage ]($style)'
+# Trailing space only: it always follows $time, which supplies the leading one
+format = '[$symbol $percentage ]($style)'
 full_symbol = "󰁹"
 charging_symbol = "󰂄"
 discharging_symbol = "󰂃"
