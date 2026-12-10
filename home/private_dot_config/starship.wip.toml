@@ -37,7 +37,6 @@ $c\
 $cpp\
 $elixir\
 $elm\
-$php\
 $golang\
 $gradle\
 $haskell\
@@ -46,6 +45,7 @@ $julia\
 $maven\
 $nodejs\
 $nim\
+$php\
 $rust\
 $scala\
 $terraform\
@@ -54,12 +54,12 @@ ${custom.terragrunt})\
 ([ ](bg:docker)\
 $docker_context\
 $kubernetes)\
-[](fg:docker)\
+[](fg:docker bg:clock)\
+([ ](bg:clock)\
 $fill\
-[](fg:clock)\
 $time\
 $battery\
-[](fg:clock)\
+[](fg:clock))\
 $line_break\
 $direnv\
 $jobs\
@@ -305,8 +305,6 @@ ag_selection     = "#303030"
 # Segment 1 - User and OS
 ##########
 
-# An alternative to the username module which displays a symbol that
-# represents the current operating system
 [os]
 style = "bg:user fg:user_text"
 # A space after the opening cap, like every other pill (the default has none)
@@ -404,30 +402,18 @@ home_symbol = " ~"
 truncation_symbol = " …/"
 truncation_length = 4
 truncate_to_repo = true
-repo_root_format = '[  $repo_root$path ]($style)'
+repo_root_format = '[  $repo_root$path ]($style)'
 repo_root_style = 'bg:dir fg:dir_text'
-
 substitutions = [
   { from = "^/Volumes/Workspace", to = " Workspace", regex = true },
   { from = "^/Volumes", to = " /Volumes", regex = true },
   { from = "^ ~/Library/Mobile Documents", to = "󰀸 iCloud", regex = true },
+  { from = "^ ~/Music", to = " ~/Music", regex = true },
+  { from = "^ ~/Downloads", to = " ~/Downloads", regex = true },
+  { from = "^ ~/Documents", to = "󰈙 ~/Documents", regex = true },
+  { from = "^ ~/Pictures", to = " ~/Pictures", regex = true },
   { from = "^/", to = " /", regex = true },
 ]
-
-# Here is how you can shorten some long paths by text replacement
-# [directory.substitutions]
-# "~/Library/Mobile Documents/com~apple~CloudDocs" = "󰀸 iCloud"
-# "/" = " /"
-# "Documents" = "󰈙 "
-# "Downloads" = " "
-# "Music" = " "
-# "Pictures" = " "
-# "Workspace" = "󰈮 "
-# Keep in mind that the order matters. For example:
-# "Important Documents" = " 󰈙 "
-# will not be replaced, because "Documents" was already substituted before.
-# So either put "Important Documents" before "Documents" or use the substituted version:
-# "Important 󰈙 " = " 󰈙 "
 
 ##########
 # Segment 3 - Git
@@ -452,6 +438,12 @@ format = '([$all_status$ahead_behind ]($style))'
 ##########
 # Trailing space only: the leading one comes from the format string (see the
 # spacing note at the top)
+
+[bun]
+symbol = ""
+style = "bg:lang fg:lang_text"
+format = '[$symbol ($version) ]($style)'
+
 [c]
 symbol = ""
 style = "bg:lang fg:lang_text"
@@ -497,6 +489,7 @@ style = "bg:lang fg:lang_text"
 format = '[$symbol ($version) ]($style)'
 
 [maven]
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[$symbol ($version) ]($style)'
 
@@ -508,11 +501,6 @@ style = "bg:lang fg:lang_text"
 # out of the segment), plus `! <range>`. $engines_version is only set then.
 not_capable_style = "bold bg:lang fg:lang_text"
 format = '[$symbol ($version)( ! $engines_version) ]($style)'
-
-[bun]
-symbol = ""
-style = "bg:lang fg:lang_text"
-format = '[$symbol ($version) ]($style)'
 
 [nim]
 symbol = "󰆥"
@@ -574,6 +562,7 @@ disabled = false
 # Right Hand Side
 ##########
 [fill]
+style = "bg:clock fg:clock_text"
 symbol = ' '
 
 [time]
@@ -599,19 +588,6 @@ threshold = 30
 ##########
 # Second Line
 ##########
-
-[jobs]
-style = "blue"
-format = '[ $symbol$number ]($style)'
-symbol_threshold = 1
-number_threshold = 2
-symbol = "✦"
-
-[status]
-style = "red"
-format = '[ $symbol$status ]($style)'
-symbol = " "
-disabled = false
 
 
 [direnv]
@@ -644,6 +620,20 @@ format ='[$symbol$loaded$allowed]($style)'
 # pipestatus_segment_format		When specified, replaces format when formatting pipestatus segments
 # disabled	true
 
+
+[jobs]
+style = "blue"
+format = '[ $symbol$number ]($style)'
+symbol_threshold = 1
+number_threshold = 2
+symbol = "✦"
+
+[status]
+style = "red"
+format = '[ $symbol$status ]($style)'
+symbol = " "
+disabled = false
+
 [character]
 # success_symbol = '[➜](bold green) '
 # error_symbol = '[✗](bold red) '
@@ -671,13 +661,10 @@ format ='[$symbol$loaded$allowed]($style)'
 # [docker_context]
 # disabled = false
 
-[shell]
-disabled = false
-
 
 [profiles]
 
-# Claude Code status line (`starship statusline claude-code`),
+# Claude Code status line
 # Powerline chain:
 #   model + effort -> directory -> git -> tokens -> context -> duration -> cost
 
