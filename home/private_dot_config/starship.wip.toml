@@ -37,6 +37,8 @@ $nodejs\
 $nim\
 $rust\
 $scala\
+$terraform\
+${custom.terragrunt}\
 [](fg:lang bg:docker)\
 $docker_context\
 $kubernetes\
@@ -519,6 +521,25 @@ format = '[ $symbol ($version) ]($style)'
 symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
+
+[terraform]
+symbol = "󱁢"
+style = "bg:lang fg:lang_text"
+format = '[ $symbol $version $workspace ]($style)'
+
+# Terragrunt version, in directories with a terragrunt.hcl, root.hcl or a
+# .tfvars file
+# Starship only looks in the current directory, not parents or children. The
+# terraform module can't parse `terragrunt --version`, hence a custom module
+[custom.terragrunt]
+disabled = true
+detect_files = ["terragrunt.hcl", "root.hcl"]
+detect_extensions = ["tfvars"] # Not sure this is correct
+command = "terragrunt --version | awk '{print $3}'"
+shell = ["sh"]
+symbol = "tg"
+style = "bg:lang fg:lang_text"
+format = '[ $symbol $output ]($style)'
 
 ##########
 # Segment 5 - Environments
