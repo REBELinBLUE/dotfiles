@@ -1,14 +1,10 @@
-# Starship WIP prompt: matching the Afterglow terminal theme
+# Starship prompt: matching the Afterglow terminal theme
 
-Notes on recolouring `home/private_dot_config/starship.wip.toml` to match the
+Notes on recolouring `home/private_dot_config/starship.toml` to match the
 iTerm [Afterglow theme](https://github.com/YabataDesign/afterglow-itermcolors)
-(a copy is in `old-stuff/prefs/Afterglow.itermcolors`).
-
-To try the WIP prompt:
-
-```fish
-set -xg STARSHIP_CONFIG ~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml
-```
+(a copy is in `old-stuff/prefs/Afterglow.itermcolors`). chezmoi installs it as
+`~/.config/starship.toml`, Starship's default config, so edits show after
+`chezmoi apply`.
 
 ## Afterglow palette
 
@@ -45,8 +41,8 @@ The bright colours 9 to 14 are the same as 1 to 6.
 ## How the config is set up
 
 Colours are defined once as named Starship palettes, and every separator and
-module style refers to them by name, for example `style = "bg:git fg:git_text"`
-and `[](fg:dir bg:git)`. Switch palette with the top-level key:
+module style refers to them by name, for example `style = "bg:vcs fg:vcs_text"`
+and `[](fg:dir bg:vcs)`. Switch palette with the top-level key:
 
 ```toml
 palette = "afterglow75"
@@ -65,7 +61,7 @@ palette = "afterglow75"
 
 Segment backgrounds in each:
 
-| Palette               | `user`    | `dir`     | `git`     | `lang`    | `docker`  | `clock`   |
+| Palette               | `user`    | `dir`     | `vcs`     | `tooling` | `context` | `sysinfo` |
 |-----------------------|-----------|-----------|-----------|-----------|-----------|-----------|
 | `afterglow`           | `#9f4e85` | `#ac4142` | `#e5b567` | `#6c99bb` | `#7dd6cf` | `#505050` |
 | `afterglow_dark_text` | `#9f4e85` | `#ac4142` | `#e5b567` | `#6c99bb` | `#7dd6cf` | `#505050` |
@@ -76,11 +72,12 @@ Segment backgrounds in each:
 
 ### Names each palette defines
 
-- **Segment backgrounds:** `user` (username / os), `dir` (directory), `git`
-  (git branch, status and metrics), `lang` (language versions), `docker`
-  (docker and kubernetes context), `clock` (time).
-- **Segment text:** `user_text`, `dir_text`, `git_text`, `lang_text`,
-  `docker_text`, `clock_text`. Text colour varies between schemes, so each
+- **Segment backgrounds:** `user` (username / os), `dir` (directory), `vcs`
+  (git branch, status, metrics and package version), `tooling` (language
+  and tool versions), `context` (AWS, container, docker and kubernetes
+  context), `sysinfo` (battery and time).
+- **Segment text:** `user_text`, `dir_text`, `vcs_text`, `tooling_text`,
+  `context_text`, `sysinfo_text`. Text colour varies between schemes, so each
   segment has its own.
 - **Afterglow colours:** `ag_black`, `ag_red`,
   `ag_green`, `ag_yellow`, `ag_blue`, `ag_magenta`, `ag_cyan`, `ag_white`,
@@ -97,50 +94,173 @@ that use `red` by default (the `❯` character, status, battery).
 ### Other prompt settings
 
 - **`git_metrics`** is enabled and shows lines added and removed in the working
-  tree (`+12 -3`) inside the git segment, in the git colours. It hides when
+  tree (`+12 -3`) inside the vcs segment, in the vcs colours. It hides when
   there are no changes.
 - **Spacing:** neighbouring modules are one space apart, and every pill has
   a space inside its rounded ends.
   - User: `os` has a leading space (its default format has none), so the icon
-    doesn't touch the opening cap.
-  - Git: `git_branch` always comes first, so only it has a leading space.
+    doesn't touch the opening cap. `shell` (the running shell as an icon,
+    e.g. 󰈺 for fish) also has a leading space only, because `username`
+    follows it and starts with one. It is currently disabled.
+  - VCS: `git_branch` always comes first, so only it has a leading space.
     `git_status` sits in a conditional group so it adds no stray space in a
     clean repo.
-  - Language and environment: any module can come first, so each has a
+  - Tooling and context: any module can come first, so each has a
     trailing space only and the main `format` adds the leading one,
-    `[ ](bg:lang)` and `[ ](bg:docker)`. Each is wrapped with its segment's
-    modules in a conditional group, `([ ](bg:lang)$bun…)`, so an empty segment
-    collapses to touching arrows rather than a coloured gap.
-  - Time: `time` always comes first, so `battery` has a trailing space only.
+    `[ ](bg:tooling)` and `[ ](bg:context)`. Each is wrapped with its
+    segment's modules in a conditional group, `([ ](bg:tooling)$buf…)`, so an
+    empty segment collapses to touching arrows rather than a coloured gap.
+  - Sysinfo: `$fill` (or the pill's opening space) always comes first, so
+    `battery` and `time` both have a trailing space only. `battery` comes
+    before `time`, so the clock stays at the right edge.
   - Hostname: a symbol variable such as `$ssh_symbol` doesn't count as content
     in a conditional group, so `hostname` keeps its space inside `ssh_symbol`.
+- **VCS segment:** ends with `package`, the project version from
+  package.json, Cargo.toml and similar, as it describes the project rather
+  than a tool.
+- **Tooling segment:** the language and tool modules (`conda`, `helm`, `mise`,
+  `opa`, `terraform` and so on) in alphabetical order, then
+  `custom.terragrunt` (disabled).
+- **Context segment:** `aws` (profile and region; an `aws-vault exec` session
+  counts), `container` (the container the shell runs in, Linux only),
+  `docker_context` and `kubernetes`, in the context colours. `aws` only shows
+  when a profile, credentials or an aws-vault session is active.
+- **Second line:** `direnv`, `jobs`, `shlvl`, `sudo`, `status`, then the
+  prompt character. `shlvl` shows the nested shell depth from 2 levels deep
+  (the default threshold). `sudo` would show while sudo credentials are
+  cached, but is disabled.
+- **Right prompt:** `right_format = "$cmd_duration"`, shown at the right of the
+  input line when the last command took 2s or longer. `cmd_duration` has no
+  `symbol` option, so its icon is written into its `format`. The format ends
+  with two spaces so the duration lines up with the time above, which ends
+  with a space and the pill's closing cap.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
-  prompt: when the one after the docker segment was lost, `$fill` and the time
+  prompt: when the one after the context segment was lost, `$fill` and the time
   moved to the second line.
+
+## Modules not used yet
+
+The Starship modules the main prompt doesn't use (as of starship 1.28):
+
+- **Cloud and infrastructure** (would go in the context segment):
+  `gcloud`, `azure`, `openstack`, `scaleway`, `pulumi`, `vagrant`, `nats`.
+- **Environments and package managers:** `pixi`, `spack`, `nix_shell`,
+  `guix_shell`, `singularity`, `netns`.
+- **Shell and system:** `memory_usage`, `localip`.
+- **Other version control:** `fossil_branch`, `fossil_metrics`, `hg_branch`,
+  `hg_state`, `jj_bookmark`, `jj_change`, `jj_metrics`, `jj_status`,
+  `pijul_channel`, `vcs`, `vcsh`.
+
+`shell` and `sudo` are configured but disabled.
+
+`claude_model`, `claude_context` and `claude_cost` only work in the Claude Code
+status line, where they are used.
+
+The tooling modules, and `package`, `aws`, `container`, `shlvl` and `sudo`, use
+the icons from the Nerd Font symbols preset (`starship preset
+nerd-font-symbols`). The preset has none for `daml`, `quarto` or `mise`, so
+they use `nf-md-lambda` (after Daml's default `Λ`), `nf-md-chart_pie` (like
+Quarto's quartered logo) and `nf-md-chef_hat` (mise en place).
+
+## Options worth trying
+
+Starship options not set yet that look useful, most useful first:
+
+- **`aws.expiration_symbol` and `$duration`:** time left on an `aws-vault`
+  session, for example
+  `format = '[$symbol $profile( \($region\))( $duration) ]($style)'`. The
+  expiration symbol shows once it runs out.
+- **`kubernetes.contexts`:** per-context styles and aliases, such as a red
+  background for any context matching `prod`. At the moment `sandbox` looks
+  the same as production would.
+- **`kubernetes.detect_files` / `detect_folders`:** show the kubernetes
+  context only in kube projects (`k8s/`, `helmfile.yaml`) rather than
+  everywhere.
+- **`cmd_duration.show_notifications` and `min_time_to_notify`:** a macOS
+  notification when a long command (`terraform apply`, a build) finishes.
+- **Transient prompt (`enable_transience` in fish):** collapses previous
+  prompts to just `❯` once a command runs, for cleaner scrollback. It also
+  stops the segment arrows showing when selecting terminal text.
+- **`continuation_prompt`:** what shows on the second line of a multi-line
+  command (default `[∙](bright-black) `).
+- **`status.pipestatus = true`:** the exit code of each command in a pipeline,
+  for example `[0|1|0]`.
+- **`git_commit.tag_disabled = false`:** shows the tag when on a tagged
+  commit. The preset tag icon is there, but tags are off by default.
+- **`git_status` symbols:** for example `ahead = "⇡${count}"`,
+  `behind = "⇣${count}"`, `stashed = "≡"`, to show counts and stashes.
+- **`git_branch.truncation_length`:** shortens long branch names such as
+  `feat/DEVOPS-3128-some-long-description`.
+- **`directory.read_only`:** a lock icon (` 󰌾` in the preset) when the
+  current folder isn't writable.
+- **`time.time_range`:** shows the clock only during set hours.
+- **`env_var` module:** shows any environment variable as its own module, for
+  example `AWS_VAULT` or `TF_WORKSPACE`.
+- **`starship timings`:** a command, not an option. It lists how long each
+  module took for the current prompt, for when the prompt feels slow.
+
+`starship explain` only covers the main prompt. It has no option for a
+profile, and pointing it at the status line format leaves the Claude modules
+empty because it doesn't read the session data. Use
+`starship-preview.py --claude` to check the status line instead.
+
+## Suggested improvements
+
+Not done yet:
+
+- **Trim the copied docs.** The `status` options table, the commented-out
+  `os.symbols` list and the `character` options are about 100 lines copied
+  from starship.rs.
+- **Palette colours on the second line.** `direnv` (`bold bright-yellow`),
+  `jobs` (`blue`), `sudo` (`purple`) and `status` (`red`) use plain colour
+  names, which come from the full-strength iTerm colours. `ag_yellow`,
+  `ag_blue`, `ag_magenta` and `ag_red` would match the rest of the prompt.
+  `character` can stay as it is so `❯` stays bright.
+- **Terraform's `default` workspace.** It always shows. Starship can't hide
+  one value, so either drop `$workspace` from the format or keep it.
+- **`custom.terragrunt`.** Disabled, and `detect_extensions = ["tfvars"]` is
+  marked as unsure. Starship only checks the current directory, which is why
+  it missed `…/clusters/deploy/prod`. A `when` command could look for
+  `root.hcl` in parent directories instead. Otherwise remove it.
+- **`command_timeout = 5000`.** A hanging command (`terragrunt --version`,
+  `mise`) can stall the prompt for up to 5 seconds. The default is 500ms;
+  1000 is a safer middle ground.
+- **mise shows `unhealthy`** wherever there's a `mise.toml` and mise isn't
+  set up. Disable it again if mise isn't used.
+- **Kubernetes shows `sandbox` everywhere.** Per-context styles or
+  `detect_files` (see the options above) would make it more useful.
+- **Separate sysinfo pill.** `$fill` sits inside the sysinfo segment, so the
+  grey bar runs from the context segment to the right edge. Closing the
+  context segment, using a plain `$fill` and putting `battery` and `time` in
+  their own rounded pill would leave a gap in the middle, as in most
+  two-sided prompts.
+
+Timings (`starship timings`) in this repo: `git_status` and `git_metrics`
+about 30ms each, `python` about 23ms (it shows here because of
+`starship-preview.py`). No module is slow.
 
 ## Claude Code status line
 
 Claude Code's status line runs `starship statusline claude-code`
 (`statusLine` in `~/.claude/settings.json`), which renders the
-`[profiles] claude-code` entry at the bottom of `starship.wip.toml`. It reads
-the config from `STARSHIP_CONFIG`, so it uses the chezmoi source file
-directly, without `chezmoi apply`.
+`[profiles] claude-code` entry at the bottom of `starship.toml`. It reads the
+installed `~/.config/starship.toml`, so changes show after `chezmoi apply`.
 
 It is one rounded Powerline chain:
 
 ```
- 󰚩 Opus 5.5 󰧑 high   chezmoi   main +368 -106  ↑ 90k ↓ 7k  󰭻 ━━━━━━╸─── 68%  󱎫 1m0s   $2.00 
+ 󰚩 Opus 5.5 󰧑 high   chezmoi   main +368 -106  ↑ 90k ↓ 7k  󰭻 ━━━━━━╸··· 68%  󱎫 1m0s   $2.00 
 ```
 
 | Segment                         | Source                                   | Colour                       |
 |---------------------------------|------------------------------------------|------------------------------|
 | Model 󰚩 and effort 󰧑            | `claude_model` (`$model`, `$effort`)     | `user`                       |
 | Directory                       | `directory` (same settings as the prompt) | `dir`                        |
-| Git branch and `+/-` lines      | `git_branch`, `git_metrics`              | `git`                        |
-| Tokens in and out `↑ ↓`         | `claude_context` (`$input_tokens`, `$output_tokens`) | `docker`         |
+| Git branch and `+/-` lines      | `git_branch`, `git_metrics`              | `vcs`                        |
+| Tokens in and out `↑ ↓`         | `claude_context` (`$input_tokens`, `$output_tokens`) | `context`        |
 | Context 󰭻 gauge and percentage  | `claude_context` (`$gauge`, `$percentage`) | usage: green, yellow from 60%, red from 80% |
-| Duration 󱎫                      | `claude_cost` (`$duration`)              | `clock`                      |
+| Duration 󱎫                      | `claude_cost` (`$duration`)              | `sysinfo`                    |
 | Cost  (money bill wave)        | `claude_cost` (`$cost`)                  | usage: green, yellow from $1, red from $5 |
 
 The usage colours are the active palette's `ag_green`, `ag_yellow` and
@@ -148,7 +268,7 @@ The usage colours are the active palette's `ag_green`, `ag_yellow` and
 
 How it is put together, and why:
 
-- **Every arrow is always drawn.** Outside a git repository the git segment is
+- **Every arrow is always drawn.** Outside a git repository the vcs segment is
   empty but stays in the chain, as in a Powerline prompt.
 - **Usage colours and arrows.** An arrow needs the colours on both sides. The
   arrows next to context and cost take the usage colour from `prev_bg`, the
@@ -160,7 +280,7 @@ How it is put together, and why:
   fixed colour.
 - **One module, one place.** A module's output can't be split, so the effort
   level stays next to the model, and Claude's own session `$lines_added` and
-  `$lines_removed` (from `claude_cost`) can't go in the git segment; the git
+  `$lines_removed` (from `claude_cost`) can't go in the vcs segment; the vcs
   segment uses `git_metrics` (uncommitted changes) instead.
 - **Effort** is hidden when Claude Code doesn't send one (models without the
   effort setting).
@@ -188,12 +308,12 @@ styles and colours are exactly what the prompt draws. The active palette is
 marked with `*`.
 
 Because it is the real prompt, only the segments that apply in the directory
-it runs from appear: a language segment needs a project in that language, and
-git needs a repository. Use `--dir` to render from somewhere else, or
+it runs from appear: a tooling module needs a project in that language or
+tool, and the vcs segment needs a repository. Use `--dir` to render from somewhere else, or
 `--sample` to render from a throwaway demo project where everything shows: git
-with uncommitted changes and an untracked file, Node with a `package.json`
-`engines` range the running Node doesn't meet (the bold `! <1` marker),
-Terraform and Terragrunt. `--sample` also shows the battery, which otherwise
+with uncommitted changes and an untracked file, the package version, Node with
+a `package.json` `engines` range the running Node doesn't meet (the bold
+`! <1` marker), Terraform and Terragrunt. `--sample` also shows the battery, which otherwise
 only appears below its threshold, by raising the threshold to 100% in the
 temporary config copy.
 
@@ -201,7 +321,7 @@ Run it in a normal iTerm tab. Claude Code's `!` prefix captures the output as
 text and shows the colour codes instead of colours.
 
 ```fish
-python3 ~/.local/share/chezmoi/starship-preview.py                  # reads the chezmoi source of starship.wip.toml
+python3 ~/.local/share/chezmoi/starship-preview.py                  # reads the chezmoi source of starship.toml
 python3 ~/.local/share/chezmoi/starship-preview.py path/to/starship.toml
 python3 ~/.local/share/chezmoi/starship-preview.py --dir ~/some/project  # render from this directory
 python3 ~/.local/share/chezmoi/starship-preview.py --sample         # from a demo project, every segment showing
@@ -216,7 +336,7 @@ claude-code`) instead of the prompt. The script feeds it sample session data
 at eight context and cost levels (12% to 92% context, $0.20 to $12.85), so
 each row shows a different combination of the usage colours: context turns
 yellow from 60% and red from 80%, cost yellow from $1 and red from $5. Each
-row is labelled with its scenario. The directory and git segments come from
+row is labelled with its scenario. The directory and vcs segments come from
 the directory it runs in (`--dir`, or the demo project with `--sample`), as in
 the real status line.
 
@@ -227,9 +347,9 @@ python3 ~/.local/share/chezmoi/starship-preview.py --claude --all               
 ```
 
 The default is the chezmoi source,
-`~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml`, so it shows
+`~/.local/share/chezmoi/home/private_dot_config/starship.toml`, so it shows
 edits before `chezmoi apply`. Pass a path to preview another file, such as the
-applied `~/.config/starship.wip.toml`; with `--claude` the script stops if that
+applied `~/.config/starship.toml`; with `--claude` the script stops if that
 file has no `claude-code` profile.
 
 Each line starts with the palette name, so the prompt gets the width minus
@@ -246,9 +366,9 @@ The `afterglow75` palette (first called `afterglow`) took several rounds:
 1. **Full-strength Afterglow colours, dark text on yellow, blue and cyan.**
    Too bold: every segment was a high-contrast block.
 2. **Colours blended 55% toward the background `#212121`, grey `#d0d0d0` text.**
-   The text looked washed out. Git and docker were the worst, at 2.9:1 and
+   The text looked washed out. VCS and context were the worst, at 2.9:1 and
    2.7:1 contrast.
-3. **Same blend, bright white text, git and docker blended to 45%.**
+3. **Same blend, bright white text, vcs and context blended to 45%.**
    Contrast was fine (at least 4.9:1) but the colours still looked washed
    out. Blending toward a grey background removes saturation as well as
    brightness.
@@ -259,6 +379,6 @@ The `afterglow75` palette (first called `afterglow`) took several rounds:
 5. **Time segment** started on the selection grey `#303030`, which was too
    faint, so it moved to Afterglow's bright black `#505050`.
 
-White text has the lowest contrast on the docker (2.8:1) and git (3.0:1)
+White text has the lowest contrast on the context (2.8:1) and vcs (3.0:1)
 segments. Darkening those two to 65% and making segment text bold was tried
 and undone.
