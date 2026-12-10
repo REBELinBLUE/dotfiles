@@ -1,4 +1,6 @@
 # Work in progress alternative Starship prompt configuration
+# nerdfonts from https://starship.rs/presets/nerd-font and https://www.nerdfonts.com/cheat-sheet
+
 "$schema" = 'https://starship.rs/config-schema.json'
 
 command_timeout = 5000
@@ -7,10 +9,10 @@ scan_timeout = 60
 palette = "afterglow75"
 
 format = """
-[](user)\
+[](fg:user)\
 $os\
 $username\
-[](bg:dir fg:user)\
+[](fg:user bg:dir)\
 $directory\
 [](fg:dir bg:git)\
 $git_branch\
@@ -38,17 +40,17 @@ $scala\
 [](fg:lang bg:docker)\
 $docker_context\
 $kubernetes\
-[](fg:docker)\
+[](fg:docker)\
 $fill\
 [](fg:clock)\
 $time\
+$battery\
 [](fg:clock)\
 $line_break\
+$direnv\
 $jobs\
-$battery\ 
 $status\
-$character
-"""
+$character"""
 
 # FIXME: Move battery next to time
 
@@ -313,13 +315,76 @@ clock_text       = "#d0d0d0"
 style = "bg:user fg:user_text"
 disabled = true # Disabled by default
 
+[os.symbols]
+AIX = " "
+AlmaLinux = " "
+Alpaquita = " "
+Alpine = " "
+ALTLinux = " "
+Amazon = " "
+Android = " "
+AOSC = " "
+Arch = " "
+Artix = " "
+Bazzite = " "
+Bluefin = " "
+CachyOS = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Elementary = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = " "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Hurd = " "
+Illumos = " "
+InstantOS = " "
+Ios = "󰀷 "
+Kali = " "
+KDENeon = " "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+Nobara = " "
+OpenBSD = " "
+OpenCloudOS = " "
+openEuler = " "
+openSUSE = " "
+OracleLinux = "󰺡 "
+PikaOS = " "
+Pop = " "
+Raspbian = " "
+Redhat = "󱄛 "
+RedHatEnterprise = "󱄛 "
+Redox = "󰀘 "
+RockyLinux = " "
+Solus = " "
+SUSE = " "
+Ubuntu = " "
+Ultramarine = " "
+Unknown = " "
+Uos = " "
+Void = " "
+Windows = "󰍲 "
+Zorin = " "
+
 # You can also replace your username with a neat symbol like   or disable this
 # and use the os module below
 [username]
 show_always = true
 style_user = "bg:user fg:user_text"
 style_root = "bg:user fg:user_text"
-format = '[$user ]($style)'
+format = '[  $user ]($style)'
 disabled = false
 
 ##########
@@ -327,12 +392,24 @@ disabled = false
 ##########
 [directory]
 style = "bg:dir fg:dir_text"
-format = "[  $path ]($style)"
-truncation_length = 3
-# truncation_symbol = "…/"
+format = "[ $path ]($style)"
+home_symbol = " ~"
+truncation_symbol = " …/"
+truncation_length = 4
+truncate_to_repo = true
+repo_root_format = '[  $repo_root$path ]($style)'
+repo_root_style = 'bg:dir fg:dir_text'
+
+substitutions = [
+  { from = "^/Volumes", to = " /Volumes", regex = true },
+  { from = "^ ~/Library/Mobile Documents", to = "󰀸 iCloud", regex = true },
+  { from = "^/", to = " /", regex = true },
+]
 
 # Here is how you can shorten some long paths by text replacement
 # [directory.substitutions]
+# "~/Library/Mobile Documents/com~apple~CloudDocs" = "󰀸 iCloud"
+# "/" = " /"
 # "Documents" = "󰈙 "
 # "Downloads" = " "
 # "Music" = " "
@@ -348,9 +425,15 @@ truncation_length = 3
 # Segment 3 - Git
 ##########
 [git_branch]
-#symbol = ""
+symbol = ""
 style = "bg:git fg:git_text"
 format = '[ $symbol $branch ]($style)'
+
+[git_metrics]
+disabled = false
+added_style = "bg:git fg:git_text"
+deleted_style = "bg:git fg:git_text"
+format = '([+$added ]($added_style))([-$deleted ]($deleted_style))'
 
 [git_status]
 style = "bg:git fg:git_text"
@@ -360,27 +443,27 @@ format = '[$all_status$ahead_behind ]($style)'
 # Segment 4 - Programming languages
 ##########
 [c]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [cpp]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [elixir]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [elm]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [golang]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
@@ -389,17 +472,17 @@ style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [haskell]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [java]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [julia]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
@@ -408,47 +491,47 @@ style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [nodejs]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [bun]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [nim]
-#symbol = "󰆥"
+symbol = "󰆥"
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [php]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [scala]
-#symbol = ""
+symbol = ""
 style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 ##########
-# Segment 5 - Docker & Kubernetes
+# Segment 5 - Environments
 ##########
 
 [docker_context]
-#symbol = ""
-disabled = true # FIXME: Remove
+symbol = ""
+disabled = false # FIXME: Remove
 style = "bg:docker fg:docker_text"
 format = '[ $symbol $context ]($style)'
 
 [kubernetes]
-symbol = ""
+symbol = "󱃾"
 style = "bg:docker fg:docker_text"
 format = '[ $symbol $context ]($style)'
 disabled = false
@@ -463,11 +546,82 @@ symbol = ' '
 style = "bg:clock fg:clock_text"
 format = '[  $time ]($style)'
 disabled = false
+
+[battery]
+format = '[ $symbol $percentage ]($style)'
+full_symbol = "󰁹"
+charging_symbol = "󰂄"
+discharging_symbol = "󰂃"
+unknown_symbol = "󰂑"
+empty_symbol = "󰂎"
+paused_symbol = "󱞜"
+
+# FIXME: Do I want different styles for different battery states?
+[[battery.display]]
+style = "bg:clock fg:clock_text"
+threshold = 30
     
 ##########
 # Second Line
 ##########
 
+[jobs]
+style = "blue"
+format = '[ $symbol$number ]($style)'
+symbol_threshold = 1
+number_threshold = 2
+symbol = "✦"
+
+[status]
+style = "red"
+format = '[ $symbol$status ]($style)'
+symbol = " "
+disabled = false
+
+
+[direnv]
+symbol = ""
+style="bold bright-yellow"
+disabled = false
+allowed_msg = ''
+loaded_msg = ''
+#unloaded_msg = 'direnv not loaded'
+unloaded_msg = '' # FIXME: When should this be shown
+denied_msg = ' direnv denied '
+not_allowed_msg = ' direnv not allowed '
+format ='[$symbol$loaded$allowed]($style)'
+
+# format	'[$symbol$status]($style) '	The format of the module
+# symbol	'❌'	The symbol displayed on program error
+# success_symbol	''	The symbol displayed on program success
+# not_executable_symbol	'🚫'	The symbol displayed when file isn't executable
+# not_found_symbol	'🔍'	The symbol displayed when the command can't be found
+# sigint_symbol	'🧱'	The symbol displayed on SIGINT (Ctrl + c)
+# signal_symbol	'⚡'	The symbol displayed on any signal
+# style	'bold red'	The style for the module.
+# success_style		The style used on program success (defaults to style if unset).
+# failure_style		The style used on program failure (defaults to style if unset).
+# recognize_signal_code	true	Enable signal mapping from exit code
+# map_symbol	false	Enable symbols mapping from exit code
+# pipestatus	false	Enable pipestatus reporting
+# pipestatus_separator	|	The symbol used to separate pipestatus segments (supports formatting)
+# pipestatus_format	'\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '	The format of the module when the command is a pipeline
+# pipestatus_segment_format		When specified, replaces format when formatting pipestatus segments
+# disabled	true
+
+[character]
+# success_symbol = '[➜](bold green) '
+# error_symbol = '[✗](bold red) '
+
+
+# format	'$symbol '	The format string used before the text input.
+# success_symbol	'[❯](bold green)'	The format string used before the text input if the previous command succeeded.
+# error_symbol	'[❯](bold red)'	The format string used before the text input if the previous command failed.
+# vimcmd_symbol	'[❮](bold green)'	The format string used before the text input if the shell is in vim normal mode.
+# vimcmd_replace_one_symbol	'[❮](bold purple)'	The format string used before the text input if the shell is in vim replace_one mode.
+# vimcmd_replace_symbol	'[❮](bold purple)'	The format string used before the text input if the shell is in vim replace mode.
+# vimcmd_visual_symbol	'[❮](bold yellow)'	The format string used before the text input if the shell is in vim visual mode.
+# disabled
 
 # [aws]
 # disabled = false
@@ -485,5 +639,71 @@ disabled = false
 [shell]
 disabled = false
 
-[status]
-disabled = false
+
+[profiles]
+
+# Claude Code status line (`starship statusline claude-code`),
+# Powerline chain:
+#   model + effort -> directory -> git -> tokens -> context -> duration -> cost
+
+claude-code = """
+[](fg:user)\
+$claude_model\
+[](fg:user bg:dir)\
+$directory\
+[](fg:dir bg:git)\
+$git_branch\
+$git_commit\
+$git_state\
+$git_metrics\
+$git_status\
+[](fg:git bg:docker)\
+$claude_context\
+$claude_cost
+"""
+
+[claude_model]
+# The model and the effort level, then the arrow
+# into the directory segment
+symbol = "󰚩"
+style = "bg:user fg:user_text"
+format = "[ $symbol $model( 󰧑 $effort) ]($style)"
+
+# The tokens in and out in the docker colour, then context in its usage colour (green, yellow from 60%, red from 80%) 
+# and the arrow into the duration.
+[claude_context]
+gauge_width = 10
+gauge_full_symbol = "━"
+gauge_partial_symbol = "╸"
+gauge_empty_symbol = "\u001b[2m·\u001b[22m"  # · drawn faint (SGR 2 on, 22 off)  #"─"
+format = "[ ↑ $input_tokens ↓ $output_tokens ](bg:docker fg:docker_text)[]($style)[](fg:docker bg:prev_bg)[ 󰭻 $gauge $percentage ]($style)[](fg:prev_bg bg:clock)"
+
+[[claude_context.display]]
+threshold = 0.0
+style = "bg:ag_green fg:ag_bright_white"
+
+[[claude_context.display]]
+threshold = 60.0
+style = "bg:ag_yellow fg:ag_bright_white"
+
+[[claude_context.display]]
+threshold = 80.0
+style = "bg:ag_red fg:ag_bright_white"
+
+# The session duration in the time grey, then cost in its usage colour (green, yellow from $1, red from $5).
+# Duration sits between context and cost because an arrow can only pick up a usage colour on one side
+[claude_cost]
+symbol = ""
+format = '[ 󱎫 $duration ](bg:clock fg:clock_text)[]($style)[](fg:clock bg:prev_bg)[ $symbol \$$cost ]($style)[](fg:prev_bg)'
+
+[[claude_cost.display]]
+threshold = 0.0
+style = "bg:ag_green fg:ag_bright_white"
+
+[[claude_cost.display]]
+threshold = 1.0
+style = "bg:ag_yellow fg:ag_bright_white"
+
+[[claude_cost.display]]
+threshold = 5.0
+style = "bg:ag_red fg:ag_bright_white"

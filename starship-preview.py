@@ -1,98 +1,217 @@
 #!/usr/bin/env python3
-"""Preview every palette in a Starship config as a mock prompt line.
+"""Preview a Starship config's palettes by rendering the real prompt.
 
-Reads the [palettes.*] tables, so it always shows the config's current
-colours. Run it in a real terminal (iTerm), not through Claude Code's `!`,
-which shows the colour codes as text.
+For each [palettes.*] table, runs Starship with a copy of the config that has
+that palette active, so glyphs, spacing, styles and colours all come from the
+config itself. Only the segments that apply in the chosen directory appear (a
+language segment needs a project in that language, for example).
 
-    python3 starship-preview.py                    # ~/.config/starship.wip.toml
+With --claude it renders the Claude Code status line instead
+(`starship statusline claude-code`), fed sample session data at several
+context and cost levels, to show how the usage colours change.
+
+Run it in a real terminal (iTerm), not through Claude Code's `!`, which shows
+the colour codes as text.
+
+    python3 starship-preview.py                     # the chezmoi source config
     python3 starship-preview.py path/to/starship.toml
-    python3 starship-preview.py --bold             # bold segment text
-    python3 starship-preview.py --width 100        # line width (default: window)
+    python3 starship-preview.py --dir ~/some/project  # render from this directory
+    python3 starship-preview.py --full              # every line, not just the first
+    python3 starship-preview.py --width 120         # line width (default: window)
+    python3 starship-preview.py --claude            # status line, active palette
+    python3 starship-preview.py --claude --palette afterglow65
+    python3 starship-preview.py --claude --all      # status line, every palette
 """
 
 import argparse
+import json
 import os
+import re
 import shutil
+import subprocess
+import tempfile
 import tomllib
 
-# The prompt's segments, with sample text, in the order the config draws them
-SEGMENTS = [
-    ("user", "stephen.ball "),
-    ("dir", " …/chezmoi "),
-    ("git", "  main ! "),
-    ("lang", "  v22.1 "),
-    ("docker", "  default "),
-]
-CLOCK = " 14:01:26 "
-
-LEFT_CAP = ""     # rounded start of the first line
-ARROW = ""        # between segments and after the last one
-CLOCK_START = ""  # before the time
-CLOCK_END = ""    # rounded end of the time
-
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 RESET = "\x1b[0m"
 
+# The chezmoi source of the WIP config, next to this script: the file being
+# edited. The installed ~/.config copy only updates on `chezmoi apply`.
+DEFAULT_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                              "home", "private_dot_config", "starship.wip.toml")
 
-def rgb(value):
-    value = value.lstrip("#")
-    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
+# (label, context used %, session cost in USD): one of each usage colour for
+# context (below 60%, 60%, 80%) and cost (below $1, $1, $5), plus mixes
+SCENARIOS = [
+    ("low", 12, 0.20),
+    ("context 45%", 45, 0.80),
+    ("cost $1+", 45, 2.50),
+    ("context 60%+", 68, 0.80),
+    ("both mid", 68, 3.10),
+    ("context 80%+", 86, 3.10),
+    ("cost $5+", 45, 7.40),
+    ("both high", 92, 12.85),
+]
 
 
-def fg(value):
-    return "\x1b[38;2;%d;%d;%dm" % rgb(value)
+def visible(text):
+    return ANSI.sub("", text)
 
 
-def bg(value):
-    return "\x1b[48;2;%d;%d;%dm" % rgb(value)
+def with_palette(config_text, name):
+    """The config with `name` as the active palette."""
+    line = f'palette = "{name}"'
+    if re.search(r"^palette\s*=", config_text, flags=re.M):
+        return re.sub(r"^palette\s*=.*$", line, config_text, count=1, flags=re.M)
+    # No palette key yet: top-level keys must come before the first table
+    return line + "\n" + config_text
 
 
-def line(palette, width, bold):
-    """Return the mock prompt line and its visible width."""
-    on, off = ("\x1b[1m", "\x1b[22m") if bold else ("", "")
-    out = fg(palette["user"]) + LEFT_CAP
-    visible = 1
-    for i, (name, text) in enumerate(SEGMENTS):
-        out += bg(palette[name]) + fg(palette[f"{name}_text"]) + on + text + off
-        visible += len(text)
-        after = bg(palette[SEGMENTS[i + 1][0]]) if i + 1 < len(SEGMENTS) else "\x1b[49m"
-        out += after + fg(palette[name]) + ARROW
-        visible += 1
+def env_for(config_path, directory):
+    # Starship reads the directory to show from PWD and --path, not from the
+    # process's working directory, so set all three
+    return {**os.environ, "STARSHIP_CONFIG": config_path, "STARSHIP_SHELL": "",
+            "PWD": directory}
 
-    clock = (fg(palette["clock"]) + " " + CLOCK_START
-             + bg(palette["clock"]) + fg(palette["clock_text"]) + on + " " + CLOCK + off
-             + "\x1b[49m" + fg(palette["clock"]) + CLOCK_END)
-    clock_width = 2 + 1 + len(CLOCK) + 1
 
-    gap = width - visible - clock_width
-    if gap >= 1:
-        out += RESET + " " * gap + clock
-    return out + RESET
+def render_prompt(config_path, width, directory):
+    result = subprocess.run(
+        ["starship", "prompt", f"--terminal-width={width}", f"--path={directory}"],
+        cwd=directory, env=env_for(config_path, directory),
+        capture_output=True, text=True, check=True,
+    )
+    # Drop blank lines, such as the one add_newline puts first
+    return [line for line in result.stdout.split("\n") if visible(line).strip()]
+
+
+def session_data(directory, context, cost):
+    """Sample stdin for the status line, shaped like Claude Code's."""
+    window = 200_000
+    used = window * context // 100
+    return {
+        "model": {"id": "claude-opus-5-5", "display_name": "Opus 5.5"},
+        "effort": {"level": "high"},
+        "cwd": directory,
+        "workspace": {"current_dir": directory, "project_dir": directory},
+        "cost": {
+            "total_cost_usd": cost,
+            "total_duration_ms": int(cost * 20 * 60_000) + 90_000,
+            "total_api_duration_ms": int(cost * 8 * 60_000),
+            "total_lines_added": int(cost * 300),
+            "total_lines_removed": int(cost * 80),
+        },
+        "context_window": {
+            "context_window_size": window,
+            "used_percentage": context,
+            "total_input_tokens": used,
+            "total_output_tokens": used // 12,
+            "current_usage": {"input_tokens": used, "output_tokens": 1_500},
+        },
+    }
+
+
+def render_statusline(config_path, width, directory, context, cost):
+    result = subprocess.run(
+        ["starship", "statusline", "claude-code", f"--terminal-width={width}",
+         f"--path={directory}"],
+        input=json.dumps(session_data(directory, context, cost)),
+        cwd=directory, env=env_for(config_path, directory),
+        capture_output=True, text=True, check=True,
+    )
+    return [line for line in result.stdout.split("\n") if visible(line).strip()]
+
+
+def write_config(tmp, config_text, name):
+    path = os.path.join(tmp, f"{name}.toml")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(with_palette(config_text, name))
+    return path
+
+
+def preview_prompt(args, config_text, palettes, active, tmp):
+    label_width = max(len(name) for name in palettes) + 4
+    width = args.width - label_width - 1
+    print()
+    for name in palettes:
+        lines = render_prompt(write_config(tmp, config_text, name), width, args.dir)
+        if not args.full:
+            lines = lines[:1]
+        marker = "*" if name == active else " "
+        for i, line in enumerate(lines):
+            label = f"{marker} {name}" if i == 0 else ""
+            print(label.ljust(label_width) + line + RESET)
+        # One line per palette sits tight; with --full, space each prompt out
+        if args.full:
+            print()
+    if active:
+        if not args.full:
+            print()
+        print(f"* active palette: {active}")
+
+
+def preview_statusline(args, config_text, palettes, active, tmp):
+    if args.all:
+        chosen = palettes
+    else:
+        chosen = [args.palette or active or palettes[0]]
+        if chosen[0] not in palettes:
+            raise SystemExit(f"no palette {chosen[0]!r}; have: {', '.join(palettes)}")
+
+    label_width = max(len(label) for label, _, _ in SCENARIOS) + 2
+    width = args.width - label_width - 1
+    for name in chosen:
+        path = write_config(tmp, config_text, name)
+        print(f"\n{name}{' (active)' if name == active else ''}\n")
+        for label, context, cost in SCENARIOS:
+            for line in render_statusline(path, width, args.dir, context, cost):
+                print(label.ljust(label_width) + line + RESET)
+    print()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("config", nargs="?",
-                        default=os.path.expanduser("~/.config/starship.wip.toml"))
-    parser.add_argument("--bold", action="store_true", help="bold segment text")
+    parser.add_argument("config", nargs="?", default=DEFAULT_CONFIG,
+                        help="Starship config (default: the chezmoi source of "
+                             "starship.wip.toml)")
+    parser.add_argument("--dir", default=os.getcwd(),
+                        help="directory to render from (default: here)")
+    parser.add_argument("--full", action="store_true",
+                        help="show every line of the prompt, not just the first")
     parser.add_argument("--width", type=int,
-                        default=min(shutil.get_terminal_size().columns, 100) - 1)
+                        default=shutil.get_terminal_size().columns)
+    parser.add_argument("--claude", action="store_true",
+                        help="preview the Claude Code status line at several "
+                             "context and cost levels")
+    parser.add_argument("--palette",
+                        help="with --claude: the palette to use (default: active)")
+    parser.add_argument("--all", action="store_true",
+                        help="with --claude: every palette")
     args = parser.parse_args()
+    args.dir = os.path.abspath(os.path.expanduser(args.dir))
+    if not os.path.isdir(args.dir):
+        raise SystemExit(f"not a directory: {args.dir}")
 
-    with open(args.config, "rb") as f:
-        config = tomllib.load(f)
-    palettes = config.get("palettes", {})
+    if not shutil.which("starship"):
+        raise SystemExit("starship is not on PATH")
+
+    with open(args.config, encoding="utf-8") as f:
+        config_text = f.read()
+    config = tomllib.loads(config_text)
+    palettes = list(config.get("palettes", {}))
+    if not palettes:
+        raise SystemExit(f"no [palettes.*] tables in {args.config}")
     active = config.get("palette")
 
-    label_width = max(len(name) for name in palettes) + 4
-    print()
-    for name, palette in palettes.items():
-        marker = "*" if name == active else " "
-        label = f"{marker} {name}".ljust(label_width)
-        print(label + line(palette, args.width - label_width, args.bold))
-        print()
-    if active:
-        print(f"* active palette: {active}")
+    if args.claude and "claude-code" not in config.get("profiles", {}):
+        raise SystemExit(
+            f"{args.config} has no [profiles] claude-code entry, so Starship would "
+            "fall back to its plain built-in status line.")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        if args.claude:
+            preview_statusline(args, config_text, palettes, active, tmp)
+        else:
+            preview_prompt(args, config_text, palettes, active, tmp)
 
 
 if __name__ == "__main__":

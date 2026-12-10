@@ -3,10 +3,8 @@
 set -g fish_greeting
 
 if status is-interactive
-    if not set -q __INTELLIJ_COMMAND_HISTFILE__
-        if type -q starship
-            starship init fish | source
-        end
+    if type -q starship
+        starship init fish | source
     end
 
     # if type -q gpgconf
