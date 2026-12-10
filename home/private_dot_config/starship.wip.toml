@@ -84,10 +84,9 @@ disabled = false
 [status]
 disabled = false
 
-
-[fill]
-symbol = ' '
-
+##########
+# Segment 1 - User and OS
+##########
 # You can also replace your username with a neat symbol like   or disable this
 # and use the os module below
 [username]
@@ -103,6 +102,9 @@ disabled = false
 style = "bg:user fg:light"
 disabled = true # Disabled by default
 
+##########
+# Segment 2 - Directory
+##########
 [directory]
 style = "bg:dir fg:light"
 format = "[ $path ]($style)"
@@ -123,6 +125,21 @@ truncation_length = 3
 # So either put "Important Documents" before "Documents" or use the substituted version:
 # "Important 󰈙 " = " 󰈙 "
 
+##########
+# Segment 3 - Git
+##########
+[git_branch]
+symbol = ""
+style = "bg:git fg:light"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:git fg:light"
+format = '[$all_status$ahead_behind ]($style)'
+
+##########
+# Segment 4 - Programming languages
+##########
 [c]
 symbol = " "
 style = "bg:lang fg:light"
@@ -132,12 +149,6 @@ format = '[ $symbol ($version) ]($style)'
 symbol = " "
 style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
-
-[docker_context]
-disabled = true # FIXME: Remove
-symbol = " "
-style = "bg:docker fg:light"
-format = '[ $symbol $context ]($style)'
 
 [elixir]
 symbol = " "
@@ -153,15 +164,6 @@ format = '[ $symbol ($version) ]($style)'
 symbol = " "
 style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
-
-[git_branch]
-symbol = ""
-style = "bg:git fg:light"
-format = '[ $symbol $branch ]($style)'
-
-[git_status]
-style = "bg:git fg:light"
-format = '[$all_status$ahead_behind ]($style)'
 
 [golang]
 symbol = " "
@@ -216,15 +218,31 @@ symbol = " "
 style = "bg:lang fg:light"
 format = '[ $symbol ($version) ]($style)'
 
+##########
+# Segment 5 - Docker & Kubernetes
+##########
+
+[docker_context]
+disabled = true # FIXME: Remove
+symbol = " "
+style = "bg:docker fg:light"
+format = '[ $symbol $context ]($style)'
+
+##########
+# Right Hand Side
+##########
+[fill]
+symbol = ' '
+
 [time]
 disabled = false
 #time_format = "%R" # Hour:Minute Format
 style = "bg:clock fg:light"
 format = '[  $time ]($style)'
     
-
-#     [fill]
-# symbol = ' '
+##########
+# Second Line
+##########
 
 # [kubernetes]
 # disabled = false

@@ -1,6 +1,8 @@
 command_timeout = 5000
 scan_timeout = 60
 
+# git_metrics is not actually enabled
+# terraform is not enabled
 format = """
 $username\
 $hostname\
