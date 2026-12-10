@@ -45,62 +45,186 @@ The bright colours 9 to 14 are the same as 1 to 6.
 ## How the config is set up
 
 Colours are defined once as named Starship palettes, and every separator and
-module style refers to them by name, for example `style = "bg:git fg:light"`
+module style refers to them by name, for example `style = "bg:git fg:git_text"`
 and `[](fg:dir bg:git)`. Switch palette with the top-level key:
 
 ```toml
-palette = "afterglow"   # or "pastel"
+palette = "afterglow75"
 ```
 
-Both palettes define the same names:
+### Palettes
 
-| Name     | Used for                  | `afterglow` | `pastel`  |
-|----------|---------------------------|-------------|-----------|
-| `user`   | username / os             | `#773a64`   | `#9A348E` |
-| `dir`    | directory                 | `#813132`   | `#DA627D` |
-| `git`    | git branch and status     | `#ac884d`   | `#FCA17D` |
-| `lang`   | language versions         | `#51738c`   | `#86BBD8` |
-| `docker` | docker context            | `#5ea09b`   | `#06969A` |
-| `clock`  | time                      | `#505050`   | `#33658A` |
-| `light`  | segment text              | `#f5f5f5`   | `#d0d0d0` |
-| `dark`   | spare dark text colour    | `#151515`   | `#151515` |
-| `fg`     | terminal foreground       | `#d0d0d0`   | `#d0d0d0` |
+| Palette               | What it is                                                                 |
+|-----------------------|----------------------------------------------------------------------------|
+| `afterglow`           | Full-strength Afterglow colours; light text on magenta and red, dark text on yellow, blue and cyan |
+| `afterglow_dark_text` | Full-strength colours, dark text on every colour segment                  |
+| `afterglow55`         | Colours blended 55% toward the background, grey `#d0d0d0` text            |
+| `afterglow55_white`   | As `afterglow55` with bright white text; yellow and cyan blended 45%      |
+| `afterglow65`         | Colours darkened to 65% brightness, bright white text                     |
+| `afterglow75`         | Colours darkened to 75% brightness, bright white text (**active**)        |
+| `pastel`              | The original WIP pastel colours, terminal-foreground text                 |
 
-`pastel` is the original WIP colour scheme. Its text colour matches the
-terminal's default foreground, which is what the original config used.
+Segment backgrounds in each:
+
+| Palette               | `user`    | `dir`     | `git`     | `lang`    | `docker`  | `clock`   |
+|-----------------------|-----------|-----------|-----------|-----------|-----------|-----------|
+| `afterglow`           | `#9f4e85` | `#ac4142` | `#e5b567` | `#6c99bb` | `#7dd6cf` | `#505050` |
+| `afterglow_dark_text` | `#9f4e85` | `#ac4142` | `#e5b567` | `#6c99bb` | `#7dd6cf` | `#505050` |
+| `afterglow55`         | `#663a58` | `#6d3333` | `#8d7248` | `#4a6376` | `#548581` | `#303030` |
+| `afterglow55_white`   | `#663a58` | `#6d3333` | `#796440` | `#4a6376` | `#4a726f` | `#303030` |
+| `afterglow65`         | `#673356` | `#702a2b` | `#957643` | `#46637a` | `#518b87` | `#505050` |
+| `afterglow75`         | `#773a64` | `#813132` | `#ac884d` | `#51738c` | `#5ea09b` | `#505050` |
+| `pastel`              | `#9a348e` | `#da627d` | `#fca17d` | `#86bbd8` | `#06969a` | `#33658a` |
+
+### Names each palette defines
+
+- **Segment backgrounds:** `user` (username / os), `dir` (directory), `git`
+  (git branch, status and metrics), `lang` (language versions), `docker`
+  (docker and kubernetes context), `clock` (time).
+- **Segment text:** `user_text`, `dir_text`, `git_text`, `lang_text`,
+  `docker_text`, `clock_text`. Text colour varies between schemes, so each
+  segment has its own.
+- **Afterglow colours** (all palettes except `pastel`): `ag_black`, `ag_red`,
+  `ag_green`, `ag_yellow`, `ag_blue`, `ag_magenta`, `ag_cyan`, `ag_white`,
+  `ag_bright_black` ... `ag_bright_white`, `ag_background`, `ag_foreground`,
+  `ag_selection`. These are each palette's version of the theme: the six hues
+  and their bright twins get the same treatment as that palette's segments
+  (darkened or blended), while black, white, the greys, background,
+  foreground and selection stay as in the theme. Use them for new sections.
+
+The `ag_` prefix matters: palette names override Starship's built-in colour
+names, so a plain `red` in a darkened palette would also darken the modules
+that use `red` by default (the `❯` character, status, battery).
+
+`pastel` has only the segment and text names. Anything styled with an `ag_`
+colour (the Claude Code status line's usage colours) is drawn uncoloured with
+it.
+
+### Other prompt settings
+
+- **`git_metrics`** is enabled and shows lines added and removed in the working
+  tree (`+12 -3`) inside the git segment, in the git colours. It hides when
+  there are no changes.
+- **Line continuations:** every line of the multi-line `format` string except
+  the last ends with `\`. A missing backslash puts a line break into the
+  prompt: when the one after the docker segment was lost, `$fill` and the time
+  moved to the second line.
+
+## Claude Code status line
+
+Claude Code's status line runs `starship statusline claude-code`
+(`statusLine` in `~/.claude/settings.json`), which renders the
+`[profiles] claude-code` entry at the bottom of `starship.wip.toml`. It reads
+the config from `STARSHIP_CONFIG`, so it uses the chezmoi source file
+directly, without `chezmoi apply`.
+
+It is one rounded Powerline chain:
+
+```
+ 󰚩 Opus 5.5 󰧑 high   chezmoi   main +368 -106  ↑ 90k ↓ 7k  󰭻 ━━━━━━╸─── 68%  󱎫 1m0s   $2.00 
+```
+
+| Segment                         | Source                                   | Colour                       |
+|---------------------------------|------------------------------------------|------------------------------|
+| Model 󰚩 and effort 󰧑            | `claude_model` (`$model`, `$effort`)     | `user`                       |
+| Directory                       | `directory` (same settings as the prompt) | `dir`                        |
+| Git branch and `+/-` lines      | `git_branch`, `git_metrics`              | `git`                        |
+| Tokens in and out `↑ ↓`         | `claude_context` (`$input_tokens`, `$output_tokens`) | `docker`         |
+| Context 󰭻 gauge and percentage  | `claude_context` (`$gauge`, `$percentage`) | usage: green, yellow from 60%, red from 80% |
+| Duration 󱎫                      | `claude_cost` (`$duration`)              | `clock`                      |
+| Cost  (money bill wave)        | `claude_cost` (`$cost`)                  | usage: green, yellow from $1, red from $5 |
+
+The usage colours are the active palette's `ag_green`, `ag_yellow` and
+`ag_red`, with `ag_bright_white` text.
+
+How it is put together, and why:
+
+- **Every arrow is always drawn.** Outside a git repository the git segment is
+  empty but stays in the chain, as in a Powerline prompt.
+- **Usage colours and arrows.** An arrow needs the colours on both sides. The
+  arrows next to context and cost take the usage colour from `prev_bg`, the
+  previous part's background. `prev_bg` only works inside one module's format,
+  so those modules draw their own joins, and an empty `[]($style)` at the
+  start lets the first join pick it up.
+- **Order.** Context and cost can't be adjacent: an arrow between two usage
+  colours would need both from `prev_bg`. Duration sits between them, in a
+  fixed colour.
+- **One module, one place.** A module's output can't be split, so the effort
+  level stays next to the model, and Claude's own session `$lines_added` and
+  `$lines_removed` (from `claude_cost`) can't go in the git segment; the git
+  segment uses `git_metrics` (uncommitted changes) instead.
+- **Effort** is hidden when Claude Code doesn't send one (models without the
+  effort setting).
+- **Directory** is the folder the status line runs in, which is Claude Code's
+  working folder, not the `cwd` in the session data.
+- **Gauge** uses thin lines (`━`, `╸`, `─`): block characters fill the cell
+  and look like a solid slab on a coloured background.
+
+Other variables the Claude modules offer, not used yet: `claude_model`
+`$model_id` and `model_aliases` (to shorten names); `claude_context`
+`$curr_input_tokens`, `$curr_output_tokens`, `$curr_cache_read_tokens`,
+`$curr_cache_creation_tokens`, `$total_tokens` (window size); `claude_cost`
+`$api_duration`, `$lines_added`, `$lines_removed`. See
+<https://starship.rs/advanced-config/#statusline-for-claude-code>.
 
 ## Previewing the palettes
 
 `starship-preview.py` (in the repo root, so `chezmoi apply` leaves it alone)
-draws every palette in a config as a mock first line of the prompt: the five
-segments, then the time at the right. It reads the `[palettes.*]` tables, so
-it always shows the config's current colours, including palettes added later.
-The active palette is marked with `*`.
+shows every palette in a config side by side. For each `[palettes.*]` table it
+runs `starship prompt` with that palette made active, so the glyphs, spacing,
+styles and colours are exactly what the prompt draws. The active palette is
+marked with `*`.
+
+Because it is the real prompt, only the segments that apply in the directory
+it runs from appear: a language segment needs a project in that language, and
+git needs a repository. Use `--dir` to render from somewhere else.
 
 Run it in a normal iTerm tab. Claude Code's `!` prefix captures the output as
 text and shows the colour codes instead of colours.
 
 ```fish
-python3 ~/.local/share/chezmoi/starship-preview.py                 # reads ~/.config/starship.wip.toml
+python3 ~/.local/share/chezmoi/starship-preview.py                  # reads ~/.config/starship.wip.toml
 python3 ~/.local/share/chezmoi/starship-preview.py path/to/starship.toml
-python3 ~/.local/share/chezmoi/starship-preview.py --bold          # bold segment text
-python3 ~/.local/share/chezmoi/starship-preview.py --width 120     # line width; default is the window, capped at 100
+python3 ~/.local/share/chezmoi/starship-preview.py --dir ~/some/project  # render from this directory
+python3 ~/.local/share/chezmoi/starship-preview.py --full           # every line, not just the first
+python3 ~/.local/share/chezmoi/starship-preview.py --width 120      # line width, label included; default is the window
 ```
 
-The default path only has the latest palettes after `chezmoi apply`. To
-preview edits before applying them, pass the source file:
+### Claude Code status line
+
+`--claude` renders the Claude Code status line (`starship statusline
+claude-code`) instead of the prompt. The script feeds it sample session data
+at eight context and cost levels (12% to 92% context, $0.20 to $12.85), so
+each row shows a different combination of the usage colours: context turns
+yellow from 60% and red from 80%, cost yellow from $1 and red from $5. Each
+row is labelled with its scenario. The directory and git segments come from
+the directory it runs in (`--dir`), as in the real status line.
+
+```fish
+python3 ~/.local/share/chezmoi/starship-preview.py --claude                        # active palette
+python3 ~/.local/share/chezmoi/starship-preview.py --claude --palette afterglow65  # one palette
+python3 ~/.local/share/chezmoi/starship-preview.py --claude --all                  # every palette
+```
+
+The default path, `~/.config/starship.wip.toml`, only has the latest changes
+after `chezmoi apply`; with `--claude` the script stops if that copy has no
+`claude-code` profile. To preview edits before applying them, pass the source
+file:
 
 ```fish
 python3 ~/.local/share/chezmoi/starship-preview.py ~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml
 ```
 
-Each palette needs `user`, `dir`, `git`, `lang`, `docker` and `clock`, plus a
-`_text` colour for each (`user_text`, `dir_text`, ...), or the script stops
-with a `KeyError` naming the missing colour.
+Each line starts with the palette name, so the prompt gets the width minus
+the label: the time sits a little further left than in the real prompt.
+
+If a palette is missing a colour that a style uses, Starship drops that whole
+style without a warning, so the part is drawn with no colours at all, even the
+ones that do exist. The real prompt does the same.
 
 ## What was tried
 
-The `afterglow` palette took several rounds:
+The `afterglow75` palette (first called `afterglow`) took several rounds:
 
 1. **Full-strength Afterglow colours, dark text on yellow, blue and cyan.**
    Too bold: every segment was a high-contrast block.
@@ -118,5 +242,6 @@ The `afterglow` palette took several rounds:
 5. **Time segment** started on the selection grey `#303030`, which was too
    faint, so it moved to Afterglow's bright black `#505050`.
 
-If the git segment's white text is ever hard to read, darken just that
-colour a little: it has the lowest contrast of the set.
+White text has the lowest contrast on the docker (2.8:1) and git (3.0:1)
+segments. Darkening those two to 65% and making segment text bold was tried
+and undone.
