@@ -3,12 +3,12 @@
 
 For each [palettes.*] table, runs Starship with a copy of the config that has
 that palette active, so glyphs, spacing, styles and colours all come from the
-config itself. Only the segments that apply in the chosen directory appear (a
-language segment needs a project in that language, for example).
+config itself. Only the modules that apply in the chosen directory appear (a
+tooling module needs a project in that language or tool, for example).
 
 With --sample it renders from a throwaway demo project instead, so the
 segments that depend on the directory all show: git with uncommitted changes,
-Node (with a package.json "engines" range the running Node doesn't meet, to
+the package version, Node (with a package.json "engines" range the running Node doesn't meet, to
 show the mismatch marker), Terraform and Terragrunt, plus the battery, which
 otherwise only shows below its threshold.
 
@@ -42,10 +42,10 @@ import tomllib
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 RESET = "\x1b[0m"
 
-# The chezmoi source of the WIP config, next to this script: the file being
+# The chezmoi source of the Starship config, next to this script: the file being
 # edited. The installed ~/.config copy only updates on `chezmoi apply`.
 DEFAULT_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              "home", "private_dot_config", "starship.wip.toml")
+                              "home", "private_dot_config", "starship.toml")
 
 # (label, context used %, session cost in USD): one of each usage colour for
 # context (below 60%, 60%, 80%) and cost (below $1, $1, $5), plus mixes
@@ -128,22 +128,16 @@ def render_statusline(config_path, width, directory, context, cost):
     return [line for line in result.stdout.split("\n") if visible(line).strip()]
 
 
-def always_show_battery(config_text):
-    """The config with every [[battery.display]] threshold at 100%, so the
-    battery shows whatever the charge."""
-    return re.sub(r"(\[\[battery\.display\]\][^\[]*?^threshold\s*=\s*)\d+",
-                  r"\g<1>100", config_text, flags=re.M | re.S)
-
-
 def make_sample(tmp):
     """A demo project: a git repo with uncommitted changes, an untracked file,
-    Node with an unmet engines range, Terraform and Terragrunt."""
+    a package version, Node with an unmet engines range, Terraform and
+    Terragrunt."""
     root = os.path.join(tmp, "sample-project")
     os.mkdir(root)
     git = ["git", "-c", "user.name=preview", "-c", "user.email=preview@localhost",
            "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false"]
     files = {
-        "package.json": '{"engines": {"node": "<1"}}\n',
+        "package.json": '{"version": "1.0.0", "engines": {"node": "<1"}}\n',
         "main.tf": "",
         "terragrunt.hcl": "",
         "README.md": "one\ntwo\n",
@@ -157,6 +151,13 @@ def make_sample(tmp):
         f.write("one\n2\nthree\n")
     open(os.path.join(root, "notes.txt"), "w").close()
     return root
+
+
+def always_show_battery(config_text):
+    """The config with every [[battery.display]] threshold at 100%, so the
+    battery shows whatever the charge."""
+    return re.sub(r"(\[\[battery\.display\]\][^\[]*?^threshold\s*=\s*)\d+",
+                  r"\g<1>100", config_text, flags=re.M | re.S)
 
 
 def write_config(tmp, config_text, name, sample=False):
@@ -214,12 +215,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("config", nargs="?", default=DEFAULT_CONFIG,
                         help="Starship config (default: the chezmoi source of "
-                             "starship.wip.toml)")
+                             "starship.toml)")
     parser.add_argument("--dir", default=os.getcwd(),
                         help="directory to render from (default: here)")
     parser.add_argument("--sample", action="store_true",
-                        help="render from a demo project (git changes, Node with "
-                             "an unmet engines range, Terraform, Terragrunt) with "
+                        help="render from a demo project (git changes, package "
+                             "version, Node with an unmet engines range, Terraform, Terragrunt) with "
                              "the battery always shown; overrides --dir")
     parser.add_argument("--full", action="store_true",
                         help="show every line of the prompt, not just the first")
