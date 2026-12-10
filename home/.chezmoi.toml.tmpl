@@ -1,13 +1,17 @@
 {{- if eq .chezmoi.os "windows" -}}
-{{- warnf "These dotfiles are only supported on macOS or Linux. Exiting, run chezmoi purge to cleanup." .chezmoi.os -}}
+{{- warnf "These dotfiles are only supported on macOS or Linux. Exiting, run chezmoi purge to cleanup." -}}
 {{- else -}}
 {{- $machine := "server" -}}
 {{- $adminUser := "" -}}
+{{- $onePasswordInstalled := false -}}
 {{- if eq .chezmoi.os "darwin" -}}
 {{-   $machine = promptChoiceOnce . "machine" "Machine type" (list "work" "personal") "personal" -}}
 {{-   $adminUser = promptStringOnce . "adminUser" "Admin username for sudo tasks (blank if your own user is an admin)" -}}
+{{- /* This does mean chezmoi init will need to be run again when the op CLI is installed */ -}}
+{{-   $onePasswordInstalled = lookPath "op" | ne "" -}}
 {{- end -}}
 
+{{- if ne .chezmoi.os "windows" -}}
 [data]
     machine = {{ $machine | quote }}
     adminUser = {{ $adminUser | quote }}
@@ -15,7 +19,7 @@
 {{ if eq .chezmoi.os "darwin" -}}
 [data.secrets]
     # 1Password vault references 
-    onePasswordInstalled = {{ lookPath "op" | ne "" }}
+    onePasswordInstalled = {{ $onePasswordInstalled }}
     onePasswordAccount = "my.1password.com"
     composerGithubToken = "op://Private/Github/OTHER TOKENS/Composer"
     dropsharePrivateKey = "op://Private/Dropshare Auth Key/private key"
@@ -26,3 +30,4 @@
     ngrokAuthtoken = "op://Private/ngrok/authtoken"
 {{ end -}}
 {{ end }}
+{{- end -}}

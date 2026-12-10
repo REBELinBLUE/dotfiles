@@ -48,6 +48,7 @@ Host dropshare dropshare.rebelinblue.com
     HostName rebelinblue.com
     User dropshare
     IdentityFile ~/.ssh/keys/dropshare_key
+    IdentitiesOnly yes
 {{ end }}
 
 {{- if eq .machine "personal" }}
