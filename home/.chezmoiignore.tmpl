@@ -30,7 +30,7 @@ Documents/
 .config/tvnamer/
 {{ end }}
 
-{{ if ne .chezmoi.os "server" }}
+{{ if ne .machine "server" }}
 .ssh/authorized_keys
 {{ end }}
 

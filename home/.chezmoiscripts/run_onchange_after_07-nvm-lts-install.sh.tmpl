@@ -4,19 +4,26 @@
 # 'lts/*' always resolves to the newest installed LTS; topgrade installs new LTS releases.
 # FIXME: Should this really be an onchange_after script? could it not be better as once_
 
+# No -e: nvm.sh isn't safe under it, so failures are checked explicitly.
+# Exiting non-zero means chezmoi doesn't record the script as run, so the next apply retries.
 set -uo pipefail
 
+fail() { echo "nvm-lts-install: $1, will retry on next chezmoi apply" >&2; exit 1; }
+
 nvm_sh=/opt/homebrew/opt/nvm/nvm.sh
-[ -s "$nvm_sh" ] || exit 0
+[ -s "$nvm_sh" ] || fail "nvm is not installed (expected from the Brewfile)"
 
 export NVM_DIR="$HOME/.nvm"
 mkdir -p "$NVM_DIR"
 # shellcheck source=/dev/null
 . "$nvm_sh" --no-use
 
-nvm install --lts --latest-npm
-nvm alias default 'lts/*'
+nvm install --lts --latest-npm || fail "installing the latest Node LTS failed"
+nvm alias default 'lts/*' || fail "setting the default alias failed"
+
+default_version="$(nvm version default)"
+[ "$default_version" != "N/A" ] || fail "no default Node version found"
 
 # Stable path to the default version's bin for PATH (see fish 00-exports)
-ln -sfn "$NVM_DIR/versions/node/$(nvm version default)" "$NVM_DIR/default"
+ln -sfn "$NVM_DIR/versions/node/$default_version" "$NVM_DIR/default"
 {{ end -}}

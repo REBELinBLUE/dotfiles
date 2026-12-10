@@ -1,16 +1,24 @@
-{{- if and (eq .chezmoi.os "darwin") (.secrets.onePasswordInstalled) -}}
+{{- /* Rendered only when the keychain has no Docker Hub credential; an empty script is skipped by apply and diff */ -}}
+{{- if and (eq .chezmoi.os "darwin") .secrets.onePasswordInstalled (lookPath "docker-credential-osxkeychain") -}}
+{{- if not (hasKey (output "docker-credential-osxkeychain" "list" | fromJson) "https://index.docker.io/v1/") -}}
 #!/bin/bash
-# Log in to Docker Hub only when the keychain has no credential for it,
-# so normal applies don't pay for 1Password lookups
-
-# FIXME: This always shows up in diffs
+# Log in to Docker Hub with credentials from 1Password
 
 set -euo pipefail
 
-if docker-credential-osxkeychain list 2>/dev/null | jq -e 'has("https://index.docker.io/v1/")' > /dev/null; then
-  exit 0
-fi
+export PATH="/opt/homebrew/bin:$PATH"
 
-op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onePasswordAccount }}" | \
-  docker login -u "$(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onePasswordAccount }}")" --password-stdin > /dev/null 2>&1 || true
+# Warn but don't fail the apply: while there's no credential this script renders again on the next apply, so it retries
+warn() { echo "docker-login: $1, will retry on next chezmoi apply" >&2; exit 0; }
+
+command -v docker > /dev/null || warn "docker is not installed"
+
+username="$(op read "{{ .secrets.dockerUsername }}" --account="{{ .secrets.onePasswordAccount }}")" ||
+  warn "could not read the Docker username from 1Password"
+
+if ! output="$(op read "{{ .secrets.dockerToken }}" --account="{{ .secrets.onePasswordAccount }}" |
+  docker login -u "$username" --password-stdin 2>&1)"; then
+  warn "login failed: $output"
+fi
 {{ end -}}
+{{- end -}}

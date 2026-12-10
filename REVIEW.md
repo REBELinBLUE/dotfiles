@@ -10,7 +10,7 @@ No secrets found in tracked files or git history.
   Executable, and first real action is `ykman openpgp reset -f` (line 10). `KEYID` never set (line 53 commented) so `gpg --edit-key $KEYID` runs empty. `no-greating` typo (line 36) makes gpg error. `unset $GNUPGHOME` (line 133) should be `unset GNUPGHOME`. `sudo cp -avi $GNUPGHOME ~/Scratch` (line 95) misses the `.asc` exports written to cwd, so line 136 finds nothing.
   Fix: `chmod -x`, add a confirmation or `exit 1` guard before the reset, fix typo/unset/KEYID.
 
-- [ ] **Two GnuPG installs; wakeup restarts the wrong one** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_gpg.sh.tmpl`)
+- [ ] **Two GnuPG installs; wakeup restarts the wrong one** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_99-gpgconf-restart.sh.tmpl`)
   `gpg` on PATH is Homebrew 2.5, but wakeup and `pinentry-program` use MacGPG2 2.2. Neither GPG Suite nor `pinentry-mac` is in the Brewfile (only curses `pinentry`), so a fresh Mac has no working PIN entry.
   Fix: pick one. For brew: add `pinentry-mac`, set `pinentry-program /opt/homebrew/bin/pinentry-mac`, wakeup uses `/opt/homebrew/bin/gpgconf --kill gpg-agent` then `--launch gpg-agent`, and update the gpg onchange script path.
 
@@ -49,10 +49,6 @@ No secrets found in tracked files or git history.
 - [ ] **Global git ignore hides real files** (`home/private_dot_config/private_git/ignore:15-30`)
   `*.sql`, `*.jar` (incl. `gradle-wrapper.jar`), `*.zip`, `*.gz`, `*.phar`, `*.log`. Keep only OS/editor junk globally.
 
-- [ ] **nvm-lts records success after a failed install** (`run_onchange_after_nvm-lts.sh.tmpl:6-20`)
-  No `-e`; a failed `nvm install` still creates `~/.nvm/default -> versions/node/N/A` and is never retried.
-  Fix: `nvm install --lts --latest-npm || exit 1`, check `nvm version default` isn't `N/A` before `ln`. Consider the same for `brew-bundle` and `krewfile` which swallow failures with `|| echo`.
-
 - [ ] **`00-exports.fish` not templated but deployed on Linux** (`conf.d/00-exports.fish:9-11, 15-18, 31`)
   Sets `HOMEBREW_PREFIX`, `nvm_prefix`, `en_GB.UTF-8` locale (may not exist on server), `EDITOR=code -w` on console logins.
   Fix: wrap macOS parts in `if test (uname) = Darwin`, or make it a `.tmpl`.
@@ -60,22 +56,22 @@ No secrets found in tracked files or git history.
 - [ ] **`SSH_AUTH_SOCK` overrides a forwarded agent** (`00-exports.fish:24-26`)
   Add `and not set -q SSH_CONNECTION`. Might need to add the launch service again? https://www.1password.dev/ssh/agent/compatibility#configure-ssh_auth_sock-for-the-terminal
 
+- [ ] **`onePasswordInstalled` is fixed at `chezmoi init` time** (`home/.chezmoi.toml.tmpl:18`)
+  `lookPath "op"` runs when the config is generated and the result is stored in the chezmoi config file. On a fresh Mac `op` isn't installed at init, so it's stored as `false` and stays `false` after `01-brew-install` installs `op`: the secret files never appear until `chezmoi init` is re-run.
+  Fix: call `lookPath "op"` in the templates themselves (e.g. a `.chezmoitemplates` partial), or document "sign in to 1Password, then run `chezmoi init`".
+
 - [ ] **`dot_dircolors` has no modern TERM entries** (lines 30-69)
   tmux, Ghostty, kitty, alacritty, wezterm get empty `LS_COLORS`. Add `TERM *color*`, `TERM tmux*`, `TERM xterm*`, `TERM alacritty`, `TERM wezterm`, `COLORTERM ?*`.
 
 ## Low
 
-- [ ] **brew-bundle hash uses raw template** (`run_onchange_after_brew-bundle.sh.tmpl:3`): switching `machine` doesn't re-run. Use `{{ includeTemplate "dot_brewfile.tmpl" . | sha256sum }}`.
-- [ ] **composer-install has no darwin guard** (`run_onchange_after_composer-install.sh.tmpl`): `cd ~/.composer` fails on Linux if composer is installed there.
-- [ ] **Cleanup depends on `old-stuff/`** (`run_onchange_after_cleanup.sh.tmpl:4`, also `macos/shells.sh:3`): hardcoded path; inline `e_arrow`/`e_success` instead.
-- [ ] **Cleanup `rm -I` doesn't prompt for a single file** (`run_onchange_after_cleanup.sh.tmpl:67`), contrary to README. Use `rm -ri` or an explicit prompt.
+- [ ] **brew-install and krewfile-install swallow failures** (`run_onchange_after_01-brew-install.sh.tmpl`, `run_onchange_after_06-krewfile-install.sh.tmpl`): `|| echo` means a partial failure (e.g. `mas` before App Store sign-in) is recorded as done and not retried until the file changes. Exit 1 after the message, as `07-nvm-lts-install` now does.
+- [ ] **brew-bundle hash uses raw template** (`run_onchange_after_01-brew-install.sh.tmpl:3`): switching `machine` doesn't re-run. Use `{{ includeTemplate "dot_brewfile.tmpl" . | sha256sum }}`.
+- [ ] **Cleanup depends on `old-stuff/`** (`run_onchange_before_01-cleanup.sh.tmpl:4`, also `macos/shells.sh:3`): hardcoded path; inline `e_arrow`/`e_success` instead. `shells.sh` no longer uses anything from it, so its `source` line can just go.
+- [ ] **Cleanup `rm -I` doesn't prompt for a single file** (`run_onchange_before_01-cleanup.sh.tmpl:67`), contrary to README. Use `rm -ri` or an explicit prompt.
 - [ ] **run_after link scripts skipped on first apply of a fresh Mac**: their `stat` checks run at render time, before `brew bundle`. Needs a second apply; document or move checks into shell.
-- [ ] **docker-login hides failures** (`run_after_docker-login.sh.tmpl`): no `/opt/homebrew/bin` on PATH; `>/dev/null 2>&1 || true` hides why it failed and it retries `op read` every apply. Add PATH, print a warning on failure.
 - [ ] **Composer token visible in `ps`** (`dot_composer/modify_private_auth.json.tmpl:8`): pass via env and use `env.TOKEN` in jq.
 - [ ] **`topgrade.toml` not ignored on Linux**: its `[commands]` run `macos/updates/*.sh`. Add `.config/topgrade.toml` to the non-darwin ignore list.
-- [ ] **asciinema install-id deployed 0644**: add `private_` if wanted.
-- [ ] **Dropshare `IdentityFile` without `IdentitiesOnly yes`** (`private_dot_ssh/config.tmpl:46-49`): may hit "Too many authentication failures" with many agent keys.
-- [ ] **`WarnWeakCrypto`** breaks older OpenSSH; `IgnoreUnknown WarnWeakCrypto` guards against it.
 - [ ] **Git config**:
   - `core.precomposeunicode = false` (line 87) contradicts its comment; set `true` or drop.
   - SSH signing without `gpg.ssh.allowedSignersFile` (lines 58-65): `verify-commit` fails.
