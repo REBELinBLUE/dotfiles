@@ -353,7 +353,7 @@ ag_selection     = "#303030"
 [os]
 style = "bg:user fg:user_text"
 # A space after the opening cap, like every other pill (the default has none)
-format = '[ $symbol]($style)'
+format = '[ $symbol ]($style)'
 disabled = false # Disabled by default
 
 [os.symbols]
@@ -424,7 +424,7 @@ Unknown = ""
 # follows, starts with one
 [shell]
 style = "bg:user fg:user_text"
-format = '[ $indicator]($style)'
+format = '[$indicator ]($style)'
 fish_indicator = "󰈺"
 bash_indicator = ""
 zsh_indicator = ""
@@ -439,7 +439,7 @@ disabled = true
 show_always = true
 style_user = "bg:user fg:user_text"
 style_root = "bg:user fg:user_text"
-format = '[ $user ]($style)' #  
+format = '[$user ]($style)' #  
 disabled = false
 
 [hostname]
@@ -448,7 +448,7 @@ disabled = false
 ssh_symbol = "on  "
 style = "bg:user fg:user_text"
 format = '[$ssh_symbol$hostname ]($style)' #  
-aliases = { "rebelinblue" = "linode" }
+aliases = { "rebelinblue" = "linode", "unifi-controller" = "controller" }
 
 ##########
 # Segment 2 - Directory
@@ -882,7 +882,7 @@ symbol = "✦"
 symbol = "󰹍"
 style = "ag_cyan"
 format = '[ $symbol$shlvl ]($style)'
-disabled = false
+disabled = true # Disabled right now as this shows 3 in VS Code terminals
 
 # Shown while sudo credentials are cached
 [sudo]
