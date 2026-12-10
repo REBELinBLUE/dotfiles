@@ -4,7 +4,8 @@
 
 command_timeout = 5000
 scan_timeout = 60
-palette = "afterglow"
+
+palette = "afterglow75"
 
 format = """
 [](user)\
@@ -53,30 +54,252 @@ $character
 # Disable the blank line at the start of the prompt
 # add_newline = false
 
-# Afterglow (YabataDesign iTerm theme) colours darkened to 75% brightness
-# (keeps their saturation) with bright white text
-[palettes.afterglow]
-user   = "#773a64" # magenta
-dir    = "#813132" # red
-git    = "#ac884d" # yellow
-lang   = "#51738c" # blue
-docker = "#5ea09b" # cyan
-clock  = "#505050" # bright black
-dark   = "#151515" # black
-light  = "#f5f5f5" # bright white
-fg     = "#d0d0d0" # foreground
+# Colour palettes: pick one with the palette key at the top. They all define
+# the same names, so styles work with any of them. The ag_ prefix keeps them
+# from overriding Starship's built-in colour names (red, green, ...), which
+# the second-line modules use.
 
-# The original pastel colours; text was the terminal's default foreground
+# The Afterglow (YabataDesign iTerm theme) colours at full strength,
+# light text on magenta and red, dark text on yellow, blue and cyan
+[palettes.afterglow]
+# Segment backgrounds
+user             = "#9f4e85"
+dir              = "#ac4142"
+git              = "#e5b567"
+lang             = "#6c99bb"
+docker           = "#7dd6cf"
+clock            = "#505050"
+# Segment text
+user_text        = "#f5f5f5"
+dir_text         = "#f5f5f5"
+git_text         = "#151515"
+lang_text        = "#151515"
+docker_text      = "#151515"
+clock_text       = "#d0d0d0"
+# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+ag_black         = "#151515"
+ag_red           = "#ac4142"
+ag_green         = "#7e8e50"
+ag_yellow        = "#e5b567"
+ag_blue          = "#6c99bb"
+ag_magenta       = "#9f4e85"
+ag_cyan          = "#7dd6cf"
+ag_white         = "#d0d0d0"
+ag_bright_black  = "#505050"
+ag_bright_red    = "#ac4142"
+ag_bright_green  = "#7e8e50"
+ag_bright_yellow = "#e5b567"
+ag_bright_blue   = "#6c99bb"
+ag_bright_magenta= "#9f4e85"
+ag_bright_cyan   = "#7dd6cf"
+ag_bright_white  = "#f5f5f5"
+ag_background    = "#212121"
+ag_foreground    = "#d0d0d0"
+ag_selection     = "#303030"
+
+# Afterglow at full strength with dark text on every colour segment
+[palettes.afterglow_dark_text]
+# Segment backgrounds
+user             = "#9f4e85"
+dir              = "#ac4142"
+git              = "#e5b567"
+lang             = "#6c99bb"
+docker           = "#7dd6cf"
+clock            = "#505050"
+# Segment text
+user_text        = "#151515"
+dir_text         = "#151515"
+git_text         = "#151515"
+lang_text        = "#151515"
+docker_text      = "#151515"
+clock_text       = "#f5f5f5"
+# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+ag_black         = "#151515"
+ag_red           = "#ac4142"
+ag_green         = "#7e8e50"
+ag_yellow        = "#e5b567"
+ag_blue          = "#6c99bb"
+ag_magenta       = "#9f4e85"
+ag_cyan          = "#7dd6cf"
+ag_white         = "#d0d0d0"
+ag_bright_black  = "#505050"
+ag_bright_red    = "#ac4142"
+ag_bright_green  = "#7e8e50"
+ag_bright_yellow = "#e5b567"
+ag_bright_blue   = "#6c99bb"
+ag_bright_magenta= "#9f4e85"
+ag_bright_cyan   = "#7dd6cf"
+ag_bright_white  = "#f5f5f5"
+ag_background    = "#212121"
+ag_foreground    = "#d0d0d0"
+ag_selection     = "#303030"
+
+# Afterglow blended 55% toward the background (#212121), foreground text.
+# Blending greys the colours out as well as darkening them
+[palettes.afterglow55]
+# Segment backgrounds
+user             = "#663a58"
+dir              = "#6d3333"
+git              = "#8d7248"
+lang             = "#4a6376"
+docker           = "#548581"
+clock            = "#303030"
+# Segment text
+user_text        = "#d0d0d0"
+dir_text         = "#d0d0d0"
+git_text         = "#d0d0d0"
+lang_text        = "#d0d0d0"
+docker_text      = "#d0d0d0"
+clock_text       = "#d0d0d0"
+# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+ag_black         = "#151515"
+ag_red           = "#6d3333"
+ag_green         = "#545d3b"
+ag_yellow        = "#8d7248"
+ag_blue          = "#4a6376"
+ag_magenta       = "#663a58"
+ag_cyan          = "#548581"
+ag_white         = "#d0d0d0"
+ag_bright_black  = "#505050"
+ag_bright_red    = "#6d3333"
+ag_bright_green  = "#545d3b"
+ag_bright_yellow = "#8d7248"
+ag_bright_blue   = "#4a6376"
+ag_bright_magenta= "#663a58"
+ag_bright_cyan   = "#548581"
+ag_bright_white  = "#f5f5f5"
+ag_background    = "#212121"
+ag_foreground    = "#d0d0d0"
+ag_selection     = "#303030"
+
+# As afterglow55 with bright white text; yellow and cyan blended 45%
+# instead so the text has at least 4.9:1 contrast
+[palettes.afterglow55_white]
+# Segment backgrounds
+user             = "#663a58"
+dir              = "#6d3333"
+git              = "#796440"
+lang             = "#4a6376"
+docker           = "#4a726f"
+clock            = "#303030"
+# Segment text
+user_text        = "#f5f5f5"
+dir_text         = "#f5f5f5"
+git_text         = "#f5f5f5"
+lang_text        = "#f5f5f5"
+docker_text      = "#f5f5f5"
+clock_text       = "#f5f5f5"
+# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+ag_black         = "#151515"
+ag_red           = "#6d3333"
+ag_green         = "#545d3b"
+ag_yellow        = "#796440"
+ag_blue          = "#4a6376"
+ag_magenta       = "#663a58"
+ag_cyan          = "#4a726f"
+ag_white         = "#d0d0d0"
+ag_bright_black  = "#505050"
+ag_bright_red    = "#6d3333"
+ag_bright_green  = "#545d3b"
+ag_bright_yellow = "#796440"
+ag_bright_blue   = "#4a6376"
+ag_bright_magenta= "#663a58"
+ag_bright_cyan   = "#4a726f"
+ag_bright_white  = "#f5f5f5"
+ag_background    = "#212121"
+ag_foreground    = "#d0d0d0"
+ag_selection     = "#303030"
+
+# Afterglow darkened to 65% brightness (keeps saturation), bright white text
+[palettes.afterglow65]
+# Segment backgrounds
+user             = "#673356"
+dir              = "#702a2b"
+git              = "#957643"
+lang             = "#46637a"
+docker           = "#518b87"
+clock            = "#505050"
+# Segment text
+user_text        = "#f5f5f5"
+dir_text         = "#f5f5f5"
+git_text         = "#f5f5f5"
+lang_text        = "#f5f5f5"
+docker_text      = "#f5f5f5"
+clock_text       = "#f5f5f5"
+# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+ag_black         = "#151515"
+ag_red           = "#702a2b"
+ag_green         = "#525c34"
+ag_yellow        = "#957643"
+ag_blue          = "#46637a"
+ag_magenta       = "#673356"
+ag_cyan          = "#518b87"
+ag_white         = "#d0d0d0"
+ag_bright_black  = "#505050"
+ag_bright_red    = "#702a2b"
+ag_bright_green  = "#525c34"
+ag_bright_yellow = "#957643"
+ag_bright_blue   = "#46637a"
+ag_bright_magenta= "#673356"
+ag_bright_cyan   = "#518b87"
+ag_bright_white  = "#f5f5f5"
+ag_background    = "#212121"
+ag_foreground    = "#d0d0d0"
+ag_selection     = "#303030"
+
+# Afterglow darkened to 75% brightness (keeps saturation), bright white text
+[palettes.afterglow75]
+# Segment backgrounds
+user             = "#773a64"
+dir              = "#813132"
+git              = "#ac884d"
+lang             = "#51738c"
+docker           = "#5ea09b"
+clock            = "#505050"
+# Segment text
+user_text        = "#f5f5f5"
+dir_text         = "#f5f5f5"
+git_text         = "#f5f5f5"
+lang_text        = "#f5f5f5"
+docker_text      = "#f5f5f5"
+clock_text       = "#f5f5f5"
+# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+ag_black         = "#151515"
+ag_red           = "#813132"
+ag_green         = "#5e6a3c"
+ag_yellow        = "#ac884d"
+ag_blue          = "#51738c"
+ag_magenta       = "#773a64"
+ag_cyan          = "#5ea09b"
+ag_white         = "#d0d0d0"
+ag_bright_black  = "#505050"
+ag_bright_red    = "#813132"
+ag_bright_green  = "#5e6a3c"
+ag_bright_yellow = "#ac884d"
+ag_bright_blue   = "#51738c"
+ag_bright_magenta= "#773a64"
+ag_bright_cyan   = "#5ea09b"
+ag_bright_white  = "#f5f5f5"
+ag_background    = "#212121"
+ag_foreground    = "#d0d0d0"
+ag_selection     = "#303030"
+
+# The original WIP pastel colours with the terminal foreground as text
 [palettes.pastel]
-user   = "#9A348E"
-dir    = "#DA627D"
-git    = "#FCA17D"
-lang   = "#86BBD8"
-docker = "#06969A"
-clock  = "#33658A"
-dark   = "#151515"
-light  = "#d0d0d0"
-fg     = "#d0d0d0"
+# Segment backgrounds
+user             = "#9a348e"
+dir              = "#da627d"
+git              = "#fca17d"
+lang             = "#86bbd8"
+docker           = "#06969a"
+clock            = "#33658a"
+# Segment text
+user_text        = "#d0d0d0"
+dir_text         = "#d0d0d0"
+git_text         = "#d0d0d0"
+lang_text        = "#d0d0d0"
+docker_text      = "#d0d0d0"
+clock_text       = "#d0d0d0"
 
 [shell]
 disabled = false
@@ -91,22 +314,22 @@ disabled = false
 # and use the os module below
 [username]
 show_always = true
-style_user = "bg:user fg:light"
-style_root = "bg:user fg:light"
+style_user = "bg:user fg:user_text"
+style_root = "bg:user fg:user_text"
 format = '[$user ]($style)'
 disabled = false
 
 # An alternative to the username module which displays a symbol that
 # represents the current operating system
 [os]
-style = "bg:user fg:light"
+style = "bg:user fg:user_text"
 disabled = true # Disabled by default
 
 ##########
 # Segment 2 - Directory
 ##########
 [directory]
-style = "bg:dir fg:light"
+style = "bg:dir fg:dir_text"
 format = "[ $path ]($style)"
 truncation_length = 3
 # truncation_symbol = "…/"
@@ -130,11 +353,11 @@ truncation_length = 3
 ##########
 [git_branch]
 symbol = ""
-style = "bg:git fg:light"
+style = "bg:git fg:git_text"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:git fg:light"
+style = "bg:git fg:git_text"
 format = '[$all_status$ahead_behind ]($style)'
 
 ##########
@@ -142,80 +365,80 @@ format = '[$all_status$ahead_behind ]($style)'
 ##########
 [c]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [cpp]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [elixir]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [php]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [elm]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [golang]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [gradle]
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [haskell]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [java]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [julia]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [maven]
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [nodejs]
 symbol = ""
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [bun]
 symbol = ""
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [nim]
 symbol = "󰆥 "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [rust]
 symbol = ""
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 [scala]
 symbol = " "
-style = "bg:lang fg:light"
+style = "bg:lang fg:lang_text"
 format = '[ $symbol ($version) ]($style)'
 
 ##########
@@ -225,7 +448,7 @@ format = '[ $symbol ($version) ]($style)'
 [docker_context]
 disabled = true # FIXME: Remove
 symbol = " "
-style = "bg:docker fg:light"
+style = "bg:docker fg:docker_text"
 format = '[ $symbol $context ]($style)'
 
 ##########
@@ -237,7 +460,7 @@ symbol = ' '
 [time]
 disabled = false
 #time_format = "%R" # Hour:Minute Format
-style = "bg:clock fg:light"
+style = "bg:clock fg:clock_text"
 format = '[  $time ]($style)'
     
 ##########

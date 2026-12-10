@@ -12,24 +12,35 @@ set -xg STARSHIP_CONFIG ~/.config/starship.wip.toml
 
 ## Afterglow palette
 
-| Role         | Colour    |
-|--------------|-----------|
-| black        | `#151515` |
-| red          | `#ac4142` |
-| green        | `#7e8e50` |
-| yellow       | `#e5b567` |
-| blue         | `#6c99bb` |
-| magenta      | `#9f4e85` |
-| cyan         | `#7dd6cf` |
-| white        | `#d0d0d0` |
-| bright black | `#505050` |
-| bright white | `#f5f5f5` |
-| background   | `#212121` |
-| foreground   | `#d0d0d0` |
-| selection    | `#303030` |
+All 23 colours in `Afterglow.itermcolors`:
 
-The bright colours 9 to 14 are the same as 1 to 6. Ghostty's built-in
-`Afterglow` theme has identical values.
+| ANSI | Role           | Colour    |
+|------|----------------|-----------|
+| 0    | black          | `#151515` |
+| 1    | red            | `#ac4142` |
+| 2    | green          | `#7e8e50` |
+| 3    | yellow         | `#e5b567` |
+| 4    | blue           | `#6c99bb` |
+| 5    | magenta        | `#9f4e85` |
+| 6    | cyan           | `#7dd6cf` |
+| 7    | white          | `#d0d0d0` |
+| 8    | bright black   | `#505050` |
+| 9    | bright red     | `#ac4142` |
+| 10   | bright green   | `#7e8e50` |
+| 11   | bright yellow  | `#e5b567` |
+| 12   | bright blue    | `#6c99bb` |
+| 13   | bright magenta | `#9f4e85` |
+| 14   | bright cyan    | `#7dd6cf` |
+| 15   | bright white   | `#f5f5f5` |
+|      | background     | `#212121` |
+|      | foreground     | `#d0d0d0` |
+|      | bold           | `#d0d0d0` |
+|      | cursor         | `#d0d0d0` |
+|      | cursor text    | `#151515` |
+|      | selection      | `#303030` |
+|      | selected text  | `#d0d0d0` |
+
+The bright colours 9 to 14 are the same as 1 to 6.
 
 ## How the config is set up
 
@@ -57,6 +68,35 @@ Both palettes define the same names:
 
 `pastel` is the original WIP colour scheme. Its text colour matches the
 terminal's default foreground, which is what the original config used.
+
+## Previewing the palettes
+
+`starship-preview.py` (in the repo root, so `chezmoi apply` leaves it alone)
+draws every palette in a config as a mock first line of the prompt: the five
+segments, then the time at the right. It reads the `[palettes.*]` tables, so
+it always shows the config's current colours, including palettes added later.
+The active palette is marked with `*`.
+
+Run it in a normal iTerm tab. Claude Code's `!` prefix captures the output as
+text and shows the colour codes instead of colours.
+
+```fish
+python3 ~/.local/share/chezmoi/starship-preview.py                 # reads ~/.config/starship.wip.toml
+python3 ~/.local/share/chezmoi/starship-preview.py path/to/starship.toml
+python3 ~/.local/share/chezmoi/starship-preview.py --bold          # bold segment text
+python3 ~/.local/share/chezmoi/starship-preview.py --width 120     # line width; default is the window, capped at 100
+```
+
+The default path only has the latest palettes after `chezmoi apply`. To
+preview edits before applying them, pass the source file:
+
+```fish
+python3 ~/.local/share/chezmoi/starship-preview.py ~/.local/share/chezmoi/home/private_dot_config/starship.wip.toml
+```
+
+Each palette needs `user`, `dir`, `git`, `lang`, `docker` and `clock`, plus a
+`_text` colour for each (`user_text`, `dir_text`, ...), or the script stops
+with a `KeyError` naming the missing colour.
 
 ## What was tried
 
