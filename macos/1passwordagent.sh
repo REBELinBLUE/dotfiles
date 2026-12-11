@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# A script to set up the SSH_AUTH_SOCK for 1password agent
+# See https://www.1password.dev/ssh/agent/compatibility#agent-configuration-with-ssh_auth_sock
+
 install() {
     cat << EOF > com.1password.SSH_AUTH_SOCK.plist
 <?xml version="1.0" encoding="UTF-8"?>
@@ -20,7 +23,6 @@ install() {
 </plist>
 EOF
 
-EOF
     mkdir -p "${HOME}/Library/LaunchAgents"
     cp -f "com.1password.SSH_AUTH_SOCK.plist" "${HOME}/Library/LaunchAgents/"
     rm -f "com.1password.SSH_AUTH_SOCK.plist"

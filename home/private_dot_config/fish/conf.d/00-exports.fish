@@ -21,9 +21,9 @@ set -xg LC_COLLATE C
 set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Set the session ssh-agent socket path
-if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-    set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-end
+#if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+#    set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+#end
 
 # Other config files
 set -xg TG_LOG_FORMAT bare
