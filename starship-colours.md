@@ -132,6 +132,13 @@ names, so a plain `red` in the palette would also darken the modules that use
   `right_format`, but they describe the last command, so they sit better next
   to the prompt character. A reverse powerline pill repeating `aws` and
   `kubernetes` was also tried and removed.
+- **Transient prompt:** `config.fish` defines `starship_transient_prompt_func`
+  and `starship_transient_rprompt_func` and calls `enable_transience`, so once
+  a command runs its prompt collapses to the prompt character (still green or
+  red by exit code), with the time it ran on the right. The right side is the
+  `transient_right` profile in `starship.toml`, a sysinfo pill around `$time`,
+  rendered with `starship prompt --profile transient_right`. Scrollback stays
+  clean, and selecting text no longer picks up the segment arrows.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
   prompt: when the one after the context segment was lost, `$fill` and the time
@@ -177,9 +184,6 @@ Starship options not set yet that look useful, most useful first:
   everywhere.
 - **`cmd_duration.show_notifications` and `min_time_to_notify`:** a macOS
   notification when a long command (`terraform apply`, a build) finishes.
-- **Transient prompt (`enable_transience` in fish):** collapses previous
-  prompts to just `❯` once a command runs, for cleaner scrollback. It also
-  stops the segment arrows showing when selecting terminal text.
 - **`continuation_prompt`:** what shows on the second line of a multi-line
   command (default `[∙](bright-black) `).
 - **`status.pipestatus = true`:** the exit code of each command in a pipeline,
