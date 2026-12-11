@@ -120,15 +120,24 @@ def env_for(config_path, directory, extra=None, sample_home=None):
 
 def render_prompt(config_path, width, directory, extra_env=None, args=(),
                   sample_home=None):
-    result = subprocess.run(
-        ["starship", "prompt", f"--terminal-width={width}", f"--path={directory}",
-         *args],
-        cwd=directory,
-        env=env_for(config_path, directory, extra_env, sample_home),
-        capture_output=True, text=True, check=True,
-    )
+    """The prompt's lines, with the right prompt (right_format) drawn at the
+    right edge of the last one, the input line, as the shell would."""
+    def run(*extra):
+        return subprocess.run(
+            ["starship", "prompt", *extra, f"--terminal-width={width}",
+             f"--path={directory}", *args],
+            cwd=directory,
+            env=env_for(config_path, directory, extra_env, sample_home),
+            capture_output=True, text=True, check=True,
+        ).stdout
+
     # Drop blank lines, such as the one add_newline puts first
-    return [line for line in result.stdout.split("\n") if visible(line).strip()]
+    lines = [line for line in run().split("\n") if visible(line).strip()]
+    right = run("--right").rstrip("\n")
+    if lines and visible(right).strip():
+        gap = max(1, width - len(visible(lines[-1])) - len(visible(right)))
+        lines[-1] = lines[-1] + RESET + " " * gap + right
+    return lines
 
 
 def session_data(directory, context, cost):
