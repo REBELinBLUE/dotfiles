@@ -98,10 +98,10 @@ names, so a plain `red` in the palette would also darken the modules that use
   conditional group, so it adds nothing in a writable directory.
 - **Spacing:** neighbouring modules are one space apart, and every pill has
   a space inside its rounded ends.
-  - User: `os` has a leading space (its default format has none), so the icon
-    doesn't touch the opening cap. `shell` (the running shell as an icon,
-    e.g. 󰈺 for fish) also has a leading space only, because `username`
-    follows it and starts with one. It is currently disabled.
+  - User: `os` has a space either side (its default format has none), so the
+    icon doesn't touch the opening cap. `shell` (the running shell as an icon,
+    e.g. 󰈺 for fish) and `username` have a trailing space only. `shell` is
+    currently disabled.
   - VCS: `git_branch` always comes first, so only it has a leading space.
     `git_status` sits in a conditional group so it adds no stray space in a
     clean repo.
@@ -132,26 +132,27 @@ names, so a plain `red` in the palette would also darken the modules that use
   counts), `container` (the container the shell runs in, Linux only),
   `docker_context` and `kubernetes`, in the context colours. `aws` only shows
   when a profile, credentials or an aws-vault session is active.
-- **Second line:** `direnv` (its icon while an `.envrc` is loaded, or a
-  message when it's denied or not allowed), `jobs`, `shlvl`, `sudo`,
-  `cmd_duration`, `status`, then the prompt character, so the exit code sits right before
-  `❯`. `shlvl` shows the nested shell depth from 2 levels deep (the default
-  threshold). `sudo` would show while sudo credentials are cached, but is
-  disabled. `cmd_duration` shows when the last command took 2s or longer; it
-  has no `symbol` option, so its icon is written into its `format`.
-  Every module on this line has a trailing space only, so neighbours are one
-  space apart and the line starts in the first column.
-- **No right prompt.** `status` and `cmd_duration` were tried in
-  `right_format`, but they describe the last command, so they sit better next
-  to the prompt character. A reverse powerline pill repeating `aws` and
-  `kubernetes` was also tried and removed.
+- **Second line:** `jobs`, `shlvl`, `sudo`, `cmd_duration`, `status`, then
+  the prompt character, so the exit code sits right before `❯`. `shlvl` shows
+  the nested shell depth from 2 levels deep, but is disabled because VS Code
+  terminals report 3. `sudo` would show while sudo credentials are cached, but
+  is disabled. `cmd_duration` shows when the last command took 2s or longer;
+  it has no `symbol` option, so its icon is written into its `format`. Every
+  module on this line has a trailing space only, so neighbours are one space
+  apart and the line starts in the first column.
+- **Right prompt:** `right_format = "$direnv"`, at the right of the input
+  line: direnv's icon while an `.envrc` is loaded, or a message when it's
+  denied or not allowed. The messages end in a space, which leaves a gap at
+  the right edge. Earlier tries: `status` and `cmd_duration` (they describe
+  the last command, so they sit better next to the prompt character) and a
+  reverse powerline pill repeating `aws` and `kubernetes`.
 - **Transient prompt:** `config.fish` defines `starship_transient_prompt_func`
-  and `starship_transient_rprompt_func` and calls `enable_transience`, so once
-  a command runs its prompt collapses to the prompt character (still green or
-  red by exit code), with the time it ran on the right. The right side is the
-  `transient_right` profile in `starship.toml`, a sysinfo pill around `$time`,
-  rendered with `starship prompt --profile transient_right`. Scrollback stays
-  clean, and selecting text no longer picks up the segment arrows.
+  and calls `enable_transience`, so once a command runs its prompt collapses
+  to the prompt character (still green or red by exit code). Scrollback stays
+  clean, and selecting text no longer picks up the segment arrows. A right
+  side showing the time each command ran (`starship_transient_rprompt_func`
+  and the `transient_right` profile, a sysinfo pill around `$time`) is
+  commented out in both files.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
   prompt: when the one after the context segment was lost, `$fill` and the time
@@ -324,7 +325,9 @@ It has two modes:
 - **Live (the default):** the prompt as it draws in the current directory,
   or `--dir`, with your real environment. Only the segments that apply there
   appear: a tooling module needs a project in that language or tool, and the
-  vcs segment needs a repository. `--full` shows both lines.
+  vcs segment needs a repository. `--full` shows both lines. The right
+  prompt is drawn at the right edge of the input line, as the shell would,
+  in both modes.
 - **Samples (`--sample`):** one labelled prompt per made-up state, both lines
   each, like the `--claude` rows. The states: a git repo with changes
   (package version, Node with an unmet `engines` range showing `! <1`,

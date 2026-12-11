@@ -15,7 +15,8 @@ palette = "afterglow"
 # space and the segment supplies the leading one, `[ ](bg:tooling)`. That space
 # sits in a conditional group `(...)` with the segment's modules, so an empty
 # segment collapses to touching arrows instead of showing a coloured gap. The
-# context segment works the same way with `[ ](bg:context)`. Every pill
+# context and sysinfo segments work the same way with `[ ](bg:context)` and
+# `[ ](bg:sysinfo)`. Every pill
 # has a space inside its rounded ends. Comments can't go inside the format
 # string, hence this note up here.
 format = """
@@ -103,7 +104,6 @@ $time\
 $battery\
 [](fg:sysinfo))\
 $line_break\
-$direnv\
 $jobs\
 $shlvl\
 $sudo\
@@ -111,7 +111,8 @@ $cmd_duration\
 $status\
 $character"""
 
-#$right_format = ""
+# Shown at the right of the input line: direnv state (see Right Prompt below)
+right_format = "$direnv"
 
 # Disable the blank line at the start of the prompt
 # add_newline = false
@@ -123,7 +124,8 @@ $character"""
 # full-strength colours, and bright white text reads well on all of them.
 # Black, white, the greys, background, foreground and selection are as in the
 # theme. The ag_ prefix keeps these names from overriding Starship's built-in
-# colour names (red, green, ...), which the second-line modules use.
+# colour names (red, green, ...), which the second-line and right-prompt
+# modules use.
 [palettes.afterglow]
 # Segment backgrounds
 user             = "#773a64"
@@ -166,7 +168,8 @@ ag_selection     = "#303030"
 
 [os]
 style = "bg:user fg:user_text"
-# A space after the opening cap, like every other pill (the default has none)
+# A space either side: after the opening cap, like every other pill (the
+# default has none), and before the next module
 format = '[ $symbol ]($style)'
 disabled = false # Disabled by default
 
@@ -234,8 +237,8 @@ Unknown = ""
 #Windows = "󰍲"
 #Zorin = ""
 
-# The running shell as an icon. Leading space only: $username, which always
-# follows, starts with one
+# The running shell as an icon. Trailing space only, like $username: $os,
+# which always comes first, ends with one
 [shell]
 style = "bg:user fg:user_text"
 format = '[$indicator ]($style)'
@@ -248,7 +251,7 @@ unknown_indicator = ""
 disabled = true
 
 # You can also replace your username with a neat symbol like   or disable this
-# and use the os module below
+# and rely on the os module above
 [username]
 show_always = true
 style_user = "bg:user fg:user_text"
@@ -473,7 +476,7 @@ style = "bg:tooling fg:tooling_text"
 format = '([$symbol $version ]($style))'
 
 # No icon in the Nerd Font preset; nf-md-chef_hat, for "mise en place".
-# Shows mise's health check status. Disabled by default
+# Shows mise's health check status. Starship disables it by default
 [mise]
 symbol = "󰭼"
 style = "bg:tooling fg:tooling_text"
@@ -610,7 +613,8 @@ format = '([$symbol $version ]($style))'
 # Terragrunt version, in directories with a terragrunt.hcl, root.hcl or a
 # .tfvars file
 # Starship only looks in the current directory, not parents or children. The
-# terraform module can't parse `terragrunt --version`, hence a custom module
+# terraform module can't parse `terragrunt --version`, hence a custom module.
+# Disabled for now
 [custom.terragrunt]
 disabled = true
 detect_files = ["terragrunt.hcl", "root.hcl"]
@@ -651,7 +655,7 @@ format = '[$symbol $context ]($style)'
 disabled = false
 
 ##########
-# Right Hand Side
+# Segment 6 - Sysinfo (right end of the first line)
 ##########
 [fill]
 style = "bg:sysinfo fg:sysinfo_text"
@@ -682,19 +686,8 @@ threshold = 30
 ##########
 # Second Line
 ##########
-# Every module has a trailing space only (direnv's messages end in one), so
-# neighbours are one space apart and the line starts in the first column
-
-[direnv]
-symbol = ""
-style="bold bright-yellow"
-disabled = false
-allowed_msg = ''
-loaded_msg = ' ' # the preset's direnv icon, while an .envrc is loaded
-unloaded_msg = '' # FIXME: Figure out when this should be shown, seems to be when direnv is not loaded or the file has an error
-denied_msg = ' direnv denied '
-not_allowed_msg = ' direnv not allowed '
-format ='[$symbol$loaded$allowed]($style)'
+# Every module has a trailing space only, so neighbours are one space apart
+# and the line starts in the first column
 
 [jobs]
 style = "blue"
@@ -767,6 +760,24 @@ disabled = false
 # disabled
 
 ##########
+# Right Prompt
+##########
+
+# direnv on the right of the input line: its icon while an .envrc is loaded,
+# or a message when it is denied or not allowed. The messages end in a space,
+# which leaves a gap at the right edge
+[direnv]
+symbol = " "
+style="bold bright-yellow"
+disabled = false
+allowed_msg = ''
+loaded_msg = 'direnv loaded'
+unloaded_msg = '' # FIXME: Figure out when this should be shown, seems to be when direnv is not loaded or the file has an error
+denied_msg = 'direnv denied '
+not_allowed_msg = 'direnv not allowed '
+format ='[$symbol$loaded$allowed  ]($style)'
+
+##########
 # Claude Code
 ##########
 
@@ -794,7 +805,8 @@ $claude_cost
 
 # Right side of the transient prompt (fish, see config.fish): once a command
 # runs, its line keeps the time it ran, in a sysinfo pill. $time has a trailing
-# space only, so the pill supplies the leading one
+# space only, so the pill supplies the leading one. Not in use: this and
+# starship_transient_rprompt_func in config.fish are commented out
 #transient_right = "[](fg:sysinfo)[ ](bg:sysinfo)$time[](fg:sysinfo)"
 
 [claude_model]
@@ -825,7 +837,7 @@ style = "bg:ag_yellow fg:ag_bright_white"
 threshold = 80.0
 style = "bg:ag_red fg:ag_bright_white"
 
-# The session duration in the time grey, then cost in its usage colour (green, yellow from $1, red from $5).
+# The session duration in the sysinfo grey, then cost in its usage colour (green, yellow from $1, red from $5).
 # Duration sits between context and cost because an arrow can only pick up a usage colour on one side
 [claude_cost]
 symbol = ""
