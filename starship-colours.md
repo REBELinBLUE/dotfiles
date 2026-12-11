@@ -93,6 +93,9 @@ names, so a plain `red` in the palette would also darken the modules that use
 - **`git_metrics`** is enabled and shows lines added and removed in the working
   tree (`+12 -3`) inside the vcs segment, in the vcs colours. It hides when
   there are no changes.
+- **Read-only directories** get a lock `󰌾` (`nf-md-lock`) after the path, in
+  the directory colours, in both `format` and `repo_root_format`. It sits in a
+  conditional group, so it adds nothing in a writable directory.
 - **Spacing:** neighbouring modules are one space apart, and every pill has
   a space inside its rounded ends.
   - User: `os` has a leading space (its default format has none), so the icon
@@ -129,12 +132,15 @@ names, so a plain `red` in the palette would also darken the modules that use
   counts), `container` (the container the shell runs in, Linux only),
   `docker_context` and `kubernetes`, in the context colours. `aws` only shows
   when a profile, credentials or an aws-vault session is active.
-- **Second line:** `direnv`, `jobs`, `shlvl`, `sudo`, `cmd_duration`,
-  `status`, then the prompt character, so the exit code sits right before
+- **Second line:** `direnv` (its icon while an `.envrc` is loaded, or a
+  message when it's denied or not allowed), `jobs`, `shlvl`, `sudo`,
+  `cmd_duration`, `status`, then the prompt character, so the exit code sits right before
   `❯`. `shlvl` shows the nested shell depth from 2 levels deep (the default
   threshold). `sudo` would show while sudo credentials are cached, but is
   disabled. `cmd_duration` shows when the last command took 2s or longer; it
   has no `symbol` option, so its icon is written into its `format`.
+  Every module on this line has a trailing space only, so neighbours are one
+  space apart and the line starts in the first column.
 - **No right prompt.** `status` and `cmd_duration` were tried in
   `right_format`, but they describe the last command, so they sit better next
   to the prompt character. A reverse powerline pill repeating `aws` and
@@ -201,8 +207,6 @@ Starship options not set yet that look useful, most useful first:
   `behind = "⇣${count}"`, `stashed = "≡"`, to show counts and stashes.
 - **`git_branch.truncation_length`:** shortens long branch names such as
   `feat/DEVOPS-3128-some-long-description`.
-- **`directory.read_only`:** a lock icon (` 󰌾` in the preset) when the
-  current folder isn't writable.
 - **`time.time_range`:** shows the clock only during set hours.
 - **`env_var` module:** shows any environment variable as its own module, for
   example `AWS_VAULT` or `TF_WORKSPACE`.
@@ -315,27 +319,40 @@ renders the prompt with the real `starship prompt`, so the glyphs, spacing,
 styles and colours are exactly what the prompt draws, in the config's
 palette.
 
-Because it is the real prompt, only the segments that apply in the directory
-it runs from appear: a tooling module needs a project in that language or
-tool, and the vcs segment needs a repository. Use `--dir` to render from
-somewhere else, or `--sample` to render from a throwaway demo project where
-everything shows: git with uncommitted changes and an untracked file, the
-package version, Node with a `package.json` `engines` range the running Node
-doesn't meet (the bold `! <1` marker), Terraform and Terragrunt. `--sample`
-also shows the battery, which otherwise only appears below its threshold, by
-raising the threshold to 100% in a temporary copy of the config.
+It has two modes:
+
+- **Live (the default):** the prompt as it draws in the current directory,
+  or `--dir`, with your real environment. Only the segments that apply there
+  appear: a tooling module needs a project in that language or tool, and the
+  vcs segment needs a repository. `--full` shows both lines.
+- **Samples (`--sample`):** one labelled prompt per made-up state, both lines
+  each, like the `--claude` rows. The states: a git repo with changes
+  (package version, Node with an unmet `engines` range showing `! <1`,
+  Terraform and Terragrunt), a failed 5s command, Ctrl-C with two background
+  jobs, a read-only directory (the lock), a deep path (truncated), a Python
+  virtualenv, a Gradle/Java project, an `.envrc` direnv hasn't allowed, an
+  aws-vault session, SSH (the hostname shows) and the battery. The demo
+  directories sit in a stand-in home directory, so they show as `~/plain` and
+  so on, and the real virtualenv, AWS, SSH and direnv variables are removed
+  so they don't leak into every row. Your real kube and AWS config are still
+  used, so the kubernetes context shows. The battery row uses a copy of the
+  config with the threshold raised to 100%.
 
 Run it in a normal iTerm tab. Claude Code's `!` prefix captures the output as
 text and shows the colour codes instead of colours.
 
 ```fish
-python3 ~/.local/share/chezmoi/starship-preview.py                  # reads the chezmoi source of starship.toml
+python3 ~/.local/share/chezmoi/starship-preview.py                  # live, reads the chezmoi source of starship.toml
 python3 ~/.local/share/chezmoi/starship-preview.py path/to/starship.toml
-python3 ~/.local/share/chezmoi/starship-preview.py --dir ~/some/project  # render from this directory
-python3 ~/.local/share/chezmoi/starship-preview.py --sample         # from a demo project, every segment showing
-python3 ~/.local/share/chezmoi/starship-preview.py --full           # every line, not just the first
+python3 ~/.local/share/chezmoi/starship-preview.py --dir ~/some/project  # live, from this directory
+python3 ~/.local/share/chezmoi/starship-preview.py --full           # live, both lines
+python3 ~/.local/share/chezmoi/starship-preview.py --sample         # labelled sample states
 python3 ~/.local/share/chezmoi/starship-preview.py --width 120      # line width; default is the window
 ```
+
+To add a state, add a row to `PROMPT_SAMPLES` in the script: a label, one of
+the demo directories, extra environment variables and extra
+`starship prompt` arguments (such as `--status=1`).
 
 ### Claude Code status line
 
