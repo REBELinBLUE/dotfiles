@@ -321,31 +321,35 @@ format = '[$symbol $version ]($style)'
 ##########
 # Trailing space only: the leading one comes from the format string (see the
 # spacing note at the top)
+# Formats are `([$symbol $version ]($style))`: a conditional group, and the
+# symbol doesn't count as content, so a module hides when it can't get a
+# version (the tool isn't installed). Without it, e.g. Gradle's .kts build files
+# showed a bare Kotlin icon
 
 [buf]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [bun]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [c]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [cmake]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [cobol]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [conda]
 symbol = ""
@@ -355,117 +359,117 @@ format = '[$symbol $environment ]($style)'
 [cpp]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [crystal]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [daml]
 symbol = "󰘧"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [dart]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [deno]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [dotnet]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [elixir]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [elm]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [erlang]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [fennel]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [fortran]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [gleam]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [golang]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [gradle]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [haskell]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [haxe]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [helm]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [java]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [julia]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [kotlin]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [lua]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [maven]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [meson]
 symbol = "󰔷"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 # No icon in the Nerd Font preset; nf-md-chef_hat, for "mise en place".
 # Shows mise's health check status. Disabled by default
@@ -478,12 +482,12 @@ disabled = false
 [mojo]
 symbol = "󰈸"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [nim]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [nodejs]
 symbol = ""
@@ -492,88 +496,90 @@ style = "bg:tooling fg:tooling_text"
 # the segment colours (the default is bold red with no background, which breaks
 # out of the segment), plus `! <range>`. $engines_version is only set then.
 not_capable_style = "bold bg:tooling fg:tooling_text"
-format = '[$symbol ($version)( ! $engines_version) ]($style)'
+format = '([$symbol $version( ! $engines_version) ]($style))'
 
 [ocaml]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [odin]
 symbol = "󰟢"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [opa]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [perl]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [php]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [purescript]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [python]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) (\($virtualenv\) )]($style)'
+# Shows when there's a version or a virtualenv, so an active virtualenv shows
+# even if the version can't be found
+format = '([$symbol( $version) (\($virtualenv\) )]($style))'
 
 # No icon in the Nerd Font preset; nf-md-chart_pie, like Quarto's quartered logo
 [quarto]
 symbol = "󰄫"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [raku]
 symbol = "󱖊"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [red]
 symbol = "󱍼"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [rlang]
 symbol = "󰟔"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [ruby]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [rust]
 symbol = "󱘗"
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [scala]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [solidity]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [swift]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [terraform]
 symbol = ""
@@ -583,22 +589,22 @@ format = '[$symbol $version $workspace ]($style)'
 [typst]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [vlang]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [xmake]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 [zig]
 symbol = ""
 style = "bg:tooling fg:tooling_text"
-format = '[$symbol ($version) ]($style)'
+format = '([$symbol $version ]($style))'
 
 # Terragrunt version, in directories with a terragrunt.hcl, root.hcl or a
 # .tfvars file
