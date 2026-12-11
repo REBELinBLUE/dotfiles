@@ -770,7 +770,8 @@ symbol = " "
 disabled = false
 # Starship's defaults, for reference. These only replace the symbol above when
 # map_symbol = true (it's off), so every failure shows the same symbol now
-success_symbol = " "               # exit 0; empty hides the module on success
+success_symbol = ""
+#success_symbol = " "               # exit 0; empty hides the module on success
 not_executable_symbol = ""      # 126: the file isn't executable
 not_found_symbol = "󰍉"           # 127: command not found
 sigint_symbol = ""              # 130: interrupted with Ctrl-C
