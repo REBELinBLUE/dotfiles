@@ -5,6 +5,7 @@ export DIR_dotfiles="$HOME/.local/share/chezmoi"
 {{- if eq .machine "work" }}
 export DIR_infra="/Volumes/Workspace/infrastructure"
 export DIR_aws="/Volumes/Workspace/infrastructure/aws/main"
+export DIR_github="/Volumes/Workspace/infrastructure/github"
 {{- end }}
 
 {{- if eq .machine "personal" }}
