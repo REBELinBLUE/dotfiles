@@ -4,7 +4,16 @@ set -g fish_greeting
 
 if status is-interactive
     if type -q starship
+        # Transient prompt: once a command runs, its prompt collapses to the
+        # prompt character
+        function starship_transient_prompt_func
+            starship module character $argv
+        end
+        # function starship_transient_rprompt_func
+        #     starship prompt --profile transient_right $argv
+        # end
         starship init fish | source
+        enable_transience
     end
 
     # if type -q gpgconf

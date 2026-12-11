@@ -111,6 +111,8 @@ $cmd_duration\
 $status\
 $character"""
 
+#$right_format = ""
+
 # Disable the blank line at the start of the prompt
 # add_newline = false
 
@@ -780,6 +782,11 @@ $git_status\
 $claude_context\
 $claude_cost
 """
+
+# Right side of the transient prompt (fish, see config.fish): once a command
+# runs, its line keeps the time it ran, in a sysinfo pill. $time has a trailing
+# space only, so the pill supplies the leading one
+#transient_right = "[](fg:sysinfo)[ ](bg:sysinfo)$time[](fg:sysinfo)"
 
 [claude_model]
 # The model and the effort level, then the arrow
