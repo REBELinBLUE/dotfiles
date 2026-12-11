@@ -259,6 +259,14 @@ defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string
 defaults write com.apple.terminal StringEncodings -array 4
 
 ###############################################################################
+# Cyberduck                                                                   #
+###############################################################################
+
+if [ -e /Applications/Cyberduck.app ]; then
+    defaults write ch.sudo.cyberduck browser.disconnect.bookmarks.show -bool true
+fi
+
+###############################################################################
 # Transmission                                                                #
 ###############################################################################
 
