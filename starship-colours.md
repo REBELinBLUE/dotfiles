@@ -117,7 +117,14 @@ names, so a plain `red` in the palette would also darken the modules that use
   than a tool.
 - **Tooling segment:** the language and tool modules (`conda`, `helm`, `mise`,
   `opa`, `terraform` and so on) in alphabetical order, then
-  `custom.terragrunt` (disabled).
+  `custom.terragrunt` (disabled). Version-based modules use
+  `([$symbol $version ]($style))`: the symbol doesn't count as content in a
+  conditional group, so a module hides when it can't get a version because
+  the tool isn't installed. Before, Gradle's `.kts` build files showed a bare
+  Kotlin icon. `python` also shows when only a virtualenv is active
+  (`([$symbol( $version) (\($virtualenv\) )]($style))`). `terraform` (its
+  workspace), `conda` and `mise` show other values, so they keep their plain
+  formats.
 - **Context segment:** `aws` (profile and region; an `aws-vault exec` session
   counts), `container` (the container the shell runs in, Linux only),
   `docker_context` and `kubernetes`, in the context colours. `aws` only shows
