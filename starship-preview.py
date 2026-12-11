@@ -10,10 +10,11 @@ there appear (a tooling module needs a project in that language or tool, for
 example).
 
 With --sample it renders a set of made-up states instead, one labelled prompt
-each, from throwaway demo directories: a git repo with changes, a failed and
+each, from throwaway demo directories: a git repo with changes, an upstream
+branch with another name, a detached HEAD, a rebase in progress, a failed and
 slow command, background jobs, a read-only and a deeply nested directory, a
 Python virtualenv, a Gradle/Java project, a direnv .envrc that isn't allowed,
-an aws-vault session, SSH and the battery.
+an aws-vault session with its time left, meson devenv, SSH and the battery.
 
 With --claude it renders the Claude Code status line instead
 (`starship statusline claude-code`), fed sample session data at several
@@ -34,8 +35,10 @@ the colour codes as text.
 """
 
 import argparse
+import datetime
 import json
 import os
+import sys
 import re
 import shutil
 import subprocess
@@ -64,6 +67,13 @@ SCENARIOS = [
     ("both high", 92, 12.85),
 ]
 
+def expires_in(minutes):
+    """An AWS_SESSION_EXPIRATION value `minutes` from now, as aws-vault sets."""
+    when = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(
+        minutes=minutes)
+    return when.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 # Prompt samples for --sample: (label, demo directory, extra environment,
 # extra `starship prompt` arguments). Directories are made by make_samples.
 # Every sample starts from a clean environment (see SCRUBBED_ENV), so the rows
@@ -71,6 +81,9 @@ SCENARIOS = [
 # battery always shown.
 PROMPT_SAMPLES = [
     ("repo with changes", "repo", {}, []),
+    ("upstream differs", "upstream", {}, []),
+    ("detached head", "detached", {}, []),
+    ("rebase in progress", "rebase", {}, []),
     ("command failed, 5s", "repo", {}, ["--status=1", "--cmd-duration=5300"]),
     ("ctrl-c, 2 jobs", "plain", {}, ["--status=130", "--jobs=2"]),
     ("read-only dir", "readonly", {}, []),
@@ -79,7 +92,10 @@ PROMPT_SAMPLES = [
     ("gradle + java", "gradle", {}, []),
     ("direnv not allowed", "direnv", {}, []),
     ("aws-vault session", "plain",
-     {"AWS_VAULT": "dev", "AWS_REGION": "eu-west-2", "AWS_ACCESS_KEY_ID": "x"}, []),
+     {"AWS_VAULT": "dev", "AWS_REGION": "eu-west-2", "AWS_ACCESS_KEY_ID": "x",
+      "AWS_SESSION_EXPIRATION": expires_in(45)}, []),
+    ("meson devenv", "plain",
+     {"MESON_DEVENV": "1", "MESON_PROJECT_NAME": "demo"}, []),
     ("over ssh", "plain",
      {"SSH_CONNECTION": "10.0.0.2 50000 10.0.0.1 22", "SSH_TTY": "/dev/ttys001"}, []),
     ("battery shown", "plain", {"_BATTERY": "1"}, []),
@@ -185,24 +201,61 @@ def write_files(root, files):
             f.write(body)
 
 
+def git(root, *cmd, env=None):
+    subprocess.run(
+        ["git", "-c", "user.name=preview", "-c", "user.email=preview@localhost",
+         "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false", *cmd],
+        cwd=root, check=True, capture_output=True, env=env)
+
+
+def make_git_repo(parent, name, commits=1):
+    """An empty git repo with `commits` empty commits on main."""
+    root = os.path.join(parent, name)
+    os.mkdir(root)
+    git(root, "init", "-q")
+    for i in range(commits):
+        git(root, "commit", "-q", "--allow-empty", "-m", f"commit {i + 1}")
+    return root
+
+
 def make_repo(tmp):
     """A demo project: a git repo with uncommitted changes, an untracked file,
     a package version, Node with an unmet engines range, Terraform and
     Terragrunt."""
     root = os.path.join(tmp, "sample-project")
     os.mkdir(root)
-    git = ["git", "-c", "user.name=preview", "-c", "user.email=preview@localhost",
-           "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false"]
     write_files(root, {
         "package.json": '{"version": "1.0.0", "engines": {"node": "<1"}}\n',
         "main.tf": "",
         "terragrunt.hcl": "",
         "README.md": "one\ntwo\n",
     })
-    for cmd in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "sample"]):
-        subprocess.run(git + cmd, cwd=root, check=True, capture_output=True)
+    git(root, "init", "-q")
+    git(root, "add", ".")
+    git(root, "commit", "-q", "-m", "sample")
     write_files(root, {"README.md": "one\n2\nthree\n", "notes.txt": ""})
     return root
+
+
+def make_git_states(home):
+    """Repos for the git samples: a branch whose upstream has another name, a
+    detached HEAD and a rebase stopped part way."""
+    upstream = make_git_repo(home, "upstream")
+    git(upstream, "checkout", "-q", "-b", "feature")
+    git(upstream, "branch", "-q", "--set-upstream-to=main")
+
+    detached = make_git_repo(home, "detached")
+    git(detached, "checkout", "-q", "--detach")
+
+    # Rebase two commits, stopping at the first (every "pick" made "edit"),
+    # so git_state shows REBASING 1/2
+    rebase = make_git_repo(home, "rebase", commits=3)
+    editor = (f"{sys.executable} -c \"import re, sys; p = sys.argv[1]; "
+              "t = open(p).read(); "
+              "open(p, 'w').write(re.sub('^pick', 'edit', t, flags=re.M))\"")
+    git(rebase, "rebase", "-q", "-i", "HEAD~2",
+        env={**os.environ, "GIT_SEQUENCE_EDITOR": editor})
+    return {"upstream": upstream, "detached": detached, "rebase": rebase}
 
 
 def make_samples(tmp):
@@ -210,7 +263,7 @@ def make_samples(tmp):
     stand-in home directory (dirs["home"])."""
     home = os.path.join(tmp, "home")
     os.mkdir(home)
-    dirs = {"home": home, "repo": make_repo(home)}
+    dirs = {"home": home, "repo": make_repo(home), **make_git_states(home)}
     simple = {
         "plain": {},
         "readonly": {},

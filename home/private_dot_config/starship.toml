@@ -300,7 +300,30 @@ substitutions = [
 [git_branch]
 symbol = ""
 style = "bg:vcs fg:vcs_text"
-format = '[ $symbol $branch ]($style)'
+# :$remote_branch only shows when the upstream branch has a different name
+format = '[ $symbol $branch(:$remote_branch) ]($style)'
+truncation_symbol = "…" # replaces the end of a branch name cut by truncation_length
+
+# Commit hash (and tag) on a detached HEAD. Without a style it drew in bold
+# green on the terminal background, breaking out of the segment
+[git_commit]
+style = "bg:vcs fg:vcs_text"
+format = '[\($hash$tag\) ]($style)'
+tag_symbol = "  "     # before the tag name, when tag_disabled = false (it's off)
+
+# Rebase, merge, cherry-pick and so on, with progress. Styled for the same
+# reason as git_commit
+[git_state]
+style = "bg:vcs fg:vcs_text"
+format = '[\($state( $progress_current/$progress_total)\) ]($style)'
+# What $state shows for each operation in progress (Starship's defaults)
+rebase = "REBASING"             # git rebase
+merge = "MERGING"               # git merge with conflicts to resolve
+revert = "REVERTING"            # git revert
+cherry_pick = "CHERRY-PICKING"  # git cherry-pick
+bisect = "BISECTING"            # git bisect
+am = "AM"                       # git am (applying patches from email)
+am_or_rebase = "AM/REBASE"      # git can't tell whether it's am or rebase
 
 [git_metrics]
 disabled = false
@@ -311,6 +334,22 @@ format = '([+$added ]($added_style))([-$deleted ]($deleted_style))'
 [git_status]
 style = "bg:vcs fg:vcs_text"
 format = '([$all_status$ahead_behind ]($style))'
+# The symbols, as Starship's defaults, kept here for reference. $all_status is
+# conflicted, stashed, deleted, renamed, modified, typechanged, staged and
+# untracked, in that order; $ahead_behind is one of ahead, behind, diverged or
+# up_to_date. Each can use ${count}, e.g. ahead = "⇡${count}"
+conflicted = "="   # merge conflicts to resolve
+stashed = '\$'     # at least one stash (escaped: $ starts a variable)
+deleted = "✘"      # a file deleted
+renamed = "»"      # a file renamed
+modified = "!"     # a file changed but not staged
+typechanged = ""   # a file's type changed (e.g. file to symlink); off
+staged = "+"       # changes staged for the next commit
+untracked = "?"    # files git doesn't track yet
+ahead = "⇡"        # local commits not pushed
+behind = "⇣"       # upstream commits not pulled
+diverged = "⇕"     # both ahead and behind
+up_to_date = ""    # in sync with the upstream; shows nothing
 
 # Version of the project in the current directory (package.json, Cargo.toml,
 # pyproject.toml and others). In the vcs segment as it describes the project,
@@ -470,10 +509,11 @@ symbol = ""
 style = "bg:tooling fg:tooling_text"
 format = '([$symbol $version ]($style))'
 
+# Meson has no version variable, only the project name
 [meson]
 symbol = "󰔷"
 style = "bg:tooling fg:tooling_text"
-format = '([$symbol $version ]($style))'
+format = '([$symbol $project ]($style))'
 
 # No icon in the Nerd Font preset; nf-md-chef_hat, for "mise en place".
 # Shows mise's health check status. Starship disables it by default
@@ -482,6 +522,9 @@ symbol = "󰭼"
 style = "bg:tooling fg:tooling_text"
 format = '[$symbol $health ]($style)'
 disabled = false
+# What $health shows, Starship's defaults for reference
+healthy_symbol = "healthy"      # mise doctor finds no problems
+unhealthy_symbol = "unhealthy"  # mise doctor reports a problem
 
 [mojo]
 symbol = "󰈸"
@@ -634,7 +677,9 @@ format = '[$symbol $output ]($style)'
 [aws]
 symbol = ""
 style = "bg:context fg:context_text"
-format = '[$symbol $profile( \($region\)) ]($style)'
+# $duration is the time left on temporary credentials (an aws-vault session)
+format = '[$symbol $profile( \($region\))( \[$duration\]) ]($style)'
+expiration_symbol = "expired" # in place of $duration once the session has run out (default X)
 
 # Name of the container the shell is running in, when it is in one
 [container]
@@ -651,7 +696,7 @@ format = '[$symbol $context ]($style)'
 [kubernetes]
 symbol = "󱃾"
 style = "bg:context fg:context_text"
-format = '[$symbol $context ]($style)'
+format = '[$symbol $context( \($namespace\)) ]($style)'
 disabled = false
 
 ##########
@@ -723,22 +768,18 @@ success_style = "green"
 format = '[$symbol$status ]($style)'
 symbol = " "
 disabled = false
-# success_symbol = ' '
-# not_executable_symbol = ''
-# not_found_symbol = '󰍉'
-# sigint_symbol = ''	#The symbol displayed on SIGINT (Ctrl + c)
-# signal_symbol = '⚡'
+# Starship's defaults, for reference. These only replace the symbol above when
+# map_symbol = true (it's off), so every failure shows the same symbol now
+success_symbol = " "               # exit 0; empty hides the module on success
+not_executable_symbol = ""      # 126: the file isn't executable
+not_found_symbol = "󰍉"           # 127: command not found
+sigint_symbol = ""              # 130: interrupted with Ctrl-C
+signal_symbol = "⚡"              # 128+n: killed by another signal n
+
 # format = '[$symbol$common_meaning$signal_name$maybe_int]($style) '
 # recognize_signal_code = true
 # map_symbol = true
 
-# format	'[$symbol$status]($style) '	The format of the module
-# symbol	'❌'	The symbol displayed on program error
-# success_symbol	''	The symbol displayed on program success
-# not_executable_symbol	'🚫'	The symbol displayed when file isn't executable
-# not_found_symbol	'🔍'	The symbol displayed when the command can't be found
-# sigint_symbol	'🧱'	The symbol displayed on SIGINT (Ctrl + c)
-# signal_symbol	'⚡'	The symbol displayed on any signal
 # style	'bold red'	The style for the module.
 # success_style		The style used on program success (defaults to style if unset).
 # failure_style		The style used on program failure (defaults to style if unset).
@@ -751,13 +792,15 @@ disabled = false
 # disabled	true
 
 [character]
-# success_symbol = '[➜](bold green) '
-# error_symbol = '[✗](bold red) '
-# format	'$symbol '	The format string used before the text input.
-# success_symbol	'[❯](bold green)'	The format string used before the text input if the previous command succeeded.
-# error_symbol	'[❯](bold red)'	The format string used before the text input if the previous command failed.
+# Starship's defaults, for reference. The vimcmd ones only show with fish's vi
+# key bindings (fish_vi_key_bindings)
+success_symbol = "[❯](bold green)"            # the last command succeeded
+error_symbol = "[❯](bold red)"                # the last command failed
+vimcmd_symbol = "[❮](bold green)"             # vi normal mode
+vimcmd_visual_symbol = "[❮](bold yellow)"     # vi visual mode
+vimcmd_replace_symbol = "[❮](bold purple)"    # vi replace mode
+vimcmd_replace_one_symbol = "[❮](bold purple)" # vi replace-one-character mode
 
-# disabled
 
 ##########
 # Right Prompt
@@ -773,8 +816,8 @@ disabled = false
 allowed_msg = ''
 loaded_msg = 'direnv loaded'
 unloaded_msg = '' # FIXME: Figure out when this should be shown, seems to be when direnv is not loaded or the file has an error
-denied_msg = 'direnv denied '
-not_allowed_msg = 'direnv not allowed '
+denied_msg = 'direnv denied'
+not_allowed_msg = 'direnv not allowed'
 format ='[$symbol$loaded$allowed  ]($style)'
 
 ##########
