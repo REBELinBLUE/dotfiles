@@ -40,56 +40,53 @@ The bright colours 9 to 14 are the same as 1 to 6.
 
 ## How the config is set up
 
-Colours are defined once as named Starship palettes, and every separator and
-module style refers to them by name, for example `style = "bg:vcs fg:vcs_text"`
-and `[](fg:dir bg:vcs)`. Switch palette with the top-level key:
+Colours are defined once, in a Starship palette called `afterglow`, and every
+separator and module style refers to them by name, for example
+`style = "bg:vcs fg:vcs_text"` and `[](fg:dir bg:vcs)`. The top-level key
+makes it active:
 
 ```toml
-palette = "afterglow75"
+palette = "afterglow"
 ```
 
-### Palettes
+### The colours are darkened
 
-| Palette               | What it is                                                                 |
-|-----------------------|----------------------------------------------------------------------------|
-| `afterglow`           | Full-strength Afterglow colours; light text on magenta and red, dark text on yellow, blue and cyan |
-| `afterglow_dark_text` | Full-strength colours, dark text on every colour segment                  |
-| `afterglow55`         | Colours blended 55% toward the background, grey `#d0d0d0` text            |
-| `afterglow55_white`   | As `afterglow55` with bright white text; yellow and cyan blended 45%      |
-| `afterglow65`         | Colours darkened to 65% brightness, bright white text                     |
-| `afterglow75`         | Colours darkened to 75% brightness, bright white text (**active**)        |
+The palette is not the theme's colours as they are. The six hues (red, green,
+yellow, blue, magenta, cyan, and their bright twins, which are the same) are
+darkened to 75% brightness: each RGB channel is multiplied by 0.75, toward
+black. Darkening toward black keeps the saturation, so the segments stay vivid
+without being as loud as the full-strength colours, and bright white text
+reads well on every segment. Black, white, the greys, background, foreground
+and selection are left as in the theme.
 
-Segment backgrounds in each:
+| Segment   | Afterglow colour      | Theme     | Darkened (in the palette) |
+|-----------|-----------------------|-----------|---------------------------|
+| `user`    | magenta               | `#9f4e85` | `#773a64`                 |
+| `dir`     | red                   | `#ac4142` | `#813132`                 |
+| `vcs`     | yellow                | `#e5b567` | `#ac884d`                 |
+| `tooling` | blue                  | `#6c99bb` | `#51738c`                 |
+| `context` | cyan                  | `#7dd6cf` | `#5ea09b`                 |
+| `sysinfo` | bright black (grey)   | `#505050` | `#505050` (not darkened)  |
 
-| Palette               | `user`    | `dir`     | `vcs`     | `tooling` | `context` | `sysinfo` |
-|-----------------------|-----------|-----------|-----------|-----------|-----------|-----------|
-| `afterglow`           | `#9f4e85` | `#ac4142` | `#e5b567` | `#6c99bb` | `#7dd6cf` | `#505050` |
-| `afterglow_dark_text` | `#9f4e85` | `#ac4142` | `#e5b567` | `#6c99bb` | `#7dd6cf` | `#505050` |
-| `afterglow55`         | `#663a58` | `#6d3333` | `#8d7248` | `#4a6376` | `#548581` | `#303030` |
-| `afterglow55_white`   | `#663a58` | `#6d3333` | `#796440` | `#4a6376` | `#4a726f` | `#303030` |
-| `afterglow65`         | `#673356` | `#702a2b` | `#957643` | `#46637a` | `#518b87` | `#505050` |
-| `afterglow75`         | `#773a64` | `#813132` | `#ac884d` | `#51738c` | `#5ea09b` | `#505050` |
+Segment text is bright white `#f5f5f5` on every segment.
 
-### Names each palette defines
+### Names the palette defines
 
 - **Segment backgrounds:** `user` (username / os), `dir` (directory), `vcs`
   (git branch, status, metrics and package version), `tooling` (language
   and tool versions), `context` (AWS, container, docker and kubernetes
   context), `sysinfo` (battery and time).
 - **Segment text:** `user_text`, `dir_text`, `vcs_text`, `tooling_text`,
-  `context_text`, `sysinfo_text`. Text colour varies between schemes, so each
-  segment has its own.
-- **Afterglow colours:** `ag_black`, `ag_red`,
-  `ag_green`, `ag_yellow`, `ag_blue`, `ag_magenta`, `ag_cyan`, `ag_white`,
-  `ag_bright_black` ... `ag_bright_white`, `ag_background`, `ag_foreground`,
-  `ag_selection`. These are each palette's version of the theme: the six hues
-  and their bright twins get the same treatment as that palette's segments
-  (darkened or blended), while black, white, the greys, background,
-  foreground and selection stay as in the theme. Use them for new sections.
+  `context_text`, `sysinfo_text`. All bright white at the moment, but kept
+  separate so a segment can change on its own.
+- **Afterglow colours:** `ag_black`, `ag_red`, `ag_green`, `ag_yellow`,
+  `ag_blue`, `ag_magenta`, `ag_cyan`, `ag_white`, `ag_bright_black` ...
+  `ag_bright_white`, `ag_background`, `ag_foreground`, `ag_selection`. The
+  whole theme, with the hues darkened as above. Use them for new sections.
 
 The `ag_` prefix matters: palette names override Starship's built-in colour
-names, so a plain `red` in a darkened palette would also darken the modules
-that use `red` by default (the `❯` character, status, battery).
+names, so a plain `red` in the palette would also darken the modules that use
+`red` by default (the `❯` character, status, battery).
 
 ### Other prompt settings
 
@@ -112,7 +109,7 @@ that use `red` by default (the `❯` character, status, battery).
     empty segment collapses to touching arrows rather than a coloured gap.
   - Sysinfo: `$fill` (or the pill's opening space) always comes first, so
     `battery` and `time` both have a trailing space only. `battery` comes
-    before `time`, so the clock stays at the right edge.
+    after `time`, at the right edge.
   - Hostname: a symbol variable such as `$ssh_symbol` doesn't count as content
     in a conditional group, so `hostname` keeps its space inside `ssh_symbol`.
 - **VCS segment:** ends with `package`, the project version from
@@ -125,15 +122,16 @@ that use `red` by default (the `❯` character, status, battery).
   counts), `container` (the container the shell runs in, Linux only),
   `docker_context` and `kubernetes`, in the context colours. `aws` only shows
   when a profile, credentials or an aws-vault session is active.
-- **Second line:** `direnv`, `jobs`, `shlvl`, `sudo`, `status`, then the
-  prompt character. `shlvl` shows the nested shell depth from 2 levels deep
-  (the default threshold). `sudo` would show while sudo credentials are
-  cached, but is disabled.
-- **Right prompt:** `right_format = "$cmd_duration"`, shown at the right of the
-  input line when the last command took 2s or longer. `cmd_duration` has no
-  `symbol` option, so its icon is written into its `format`. The format ends
-  with two spaces so the duration lines up with the time above, which ends
-  with a space and the pill's closing cap.
+- **Second line:** `direnv`, `jobs`, `shlvl`, `sudo`, `cmd_duration`,
+  `status`, then the prompt character, so the exit code sits right before
+  `❯`. `shlvl` shows the nested shell depth from 2 levels deep (the default
+  threshold). `sudo` would show while sudo credentials are cached, but is
+  disabled. `cmd_duration` shows when the last command took 2s or longer; it
+  has no `symbol` option, so its icon is written into its `format`.
+- **No right prompt.** `status` and `cmd_duration` were tried in
+  `right_format`, but they describe the last command, so they sit better next
+  to the prompt character. A reverse powerline pill repeating `aws` and
+  `kubernetes` was also tried and removed.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
   prompt: when the one after the context segment was lost, `$fill` and the time
@@ -263,7 +261,7 @@ It is one rounded Powerline chain:
 | Duration 󱎫                      | `claude_cost` (`$duration`)              | `sysinfo`                    |
 | Cost  (money bill wave)        | `claude_cost` (`$cost`)                  | usage: green, yellow from $1, red from $5 |
 
-The usage colours are the active palette's `ag_green`, `ag_yellow` and
+The usage colours are the palette's `ag_green`, `ag_yellow` and
 `ag_red`, with `ag_bright_white` text.
 
 How it is put together, and why:
@@ -299,23 +297,22 @@ Other variables the Claude modules offer, not used yet: `claude_model`
 `$api_duration`, `$lines_added`, `$lines_removed`. See
 <https://starship.rs/advanced-config/#statusline-for-claude-code>.
 
-## Previewing the palettes
+## Previewing the prompt
 
 `starship-preview.py` (in the repo root, so `chezmoi apply` leaves it alone)
-shows every palette in a config side by side. For each `[palettes.*]` table it
-runs `starship prompt` with that palette made active, so the glyphs, spacing,
-styles and colours are exactly what the prompt draws. The active palette is
-marked with `*`.
+renders the prompt with the real `starship prompt`, so the glyphs, spacing,
+styles and colours are exactly what the prompt draws, in the config's
+palette.
 
 Because it is the real prompt, only the segments that apply in the directory
 it runs from appear: a tooling module needs a project in that language or
-tool, and the vcs segment needs a repository. Use `--dir` to render from somewhere else, or
-`--sample` to render from a throwaway demo project where everything shows: git
-with uncommitted changes and an untracked file, the package version, Node with
-a `package.json` `engines` range the running Node doesn't meet (the bold
-`! <1` marker), Terraform and Terragrunt. `--sample` also shows the battery, which otherwise
-only appears below its threshold, by raising the threshold to 100% in the
-temporary config copy.
+tool, and the vcs segment needs a repository. Use `--dir` to render from
+somewhere else, or `--sample` to render from a throwaway demo project where
+everything shows: git with uncommitted changes and an untracked file, the
+package version, Node with a `package.json` `engines` range the running Node
+doesn't meet (the bold `! <1` marker), Terraform and Terragrunt. `--sample`
+also shows the battery, which otherwise only appears below its threshold, by
+raising the threshold to 100% in a temporary copy of the config.
 
 Run it in a normal iTerm tab. Claude Code's `!` prefix captures the output as
 text and shows the colour codes instead of colours.
@@ -326,7 +323,7 @@ python3 ~/.local/share/chezmoi/starship-preview.py path/to/starship.toml
 python3 ~/.local/share/chezmoi/starship-preview.py --dir ~/some/project  # render from this directory
 python3 ~/.local/share/chezmoi/starship-preview.py --sample         # from a demo project, every segment showing
 python3 ~/.local/share/chezmoi/starship-preview.py --full           # every line, not just the first
-python3 ~/.local/share/chezmoi/starship-preview.py --width 120      # line width, label included; default is the window
+python3 ~/.local/share/chezmoi/starship-preview.py --width 120      # line width; default is the window
 ```
 
 ### Claude Code status line
@@ -341,9 +338,8 @@ the directory it runs in (`--dir`, or the demo project with `--sample`), as in
 the real status line.
 
 ```fish
-python3 ~/.local/share/chezmoi/starship-preview.py --claude                        # active palette
-python3 ~/.local/share/chezmoi/starship-preview.py --claude --palette afterglow65  # one palette
-python3 ~/.local/share/chezmoi/starship-preview.py --claude --all                  # every palette
+python3 ~/.local/share/chezmoi/starship-preview.py --claude
+python3 ~/.local/share/chezmoi/starship-preview.py --claude --sample  # from the demo project
 ```
 
 The default is the chezmoi source,
@@ -352,16 +348,19 @@ edits before `chezmoi apply`. Pass a path to preview another file, such as the
 applied `~/.config/starship.toml`; with `--claude` the script stops if that
 file has no `claude-code` profile.
 
-Each line starts with the palette name, so the prompt gets the width minus
-the label: the time sits a little further left than in the real prompt.
+In `--claude` mode each row starts with its scenario label, so the status
+line gets the width minus the label.
 
-If a palette is missing a colour that a style uses, Starship drops that whole
+If the palette is missing a colour that a style uses, Starship drops that whole
 style without a warning, so the part is drawn with no colours at all, even the
 ones that do exist. The real prompt does the same.
 
 ## What was tried
 
-The `afterglow75` palette (first called `afterglow`) took several rounds:
+The `afterglow` palette took several rounds. Each was its own palette in the
+config for a while (`afterglow`, `afterglow_dark_text`, `afterglow55`,
+`afterglow55_white`, `afterglow65`, `afterglow75`); only the darkened 75% one
+was kept, and renamed `afterglow`.
 
 1. **Full-strength Afterglow colours, dark text on yellow, blue and cyan.**
    Too bold: every segment was a high-contrast block.
