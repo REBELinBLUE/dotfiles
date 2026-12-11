@@ -7,7 +7,7 @@
 command_timeout = 5000
 scan_timeout = 60
 
-palette = "afterglow75"
+palette = "afterglow"
 
 # Spacing: a segment's first module starts with a space and every module ends
 # with one, so neighbouring modules are one space apart. The tooling segment
@@ -99,217 +99,30 @@ $kubernetes)\
 [](fg:context bg:sysinfo)\
 ([ ](bg:sysinfo)\
 $fill\
-$battery\
 $time\
+$battery\
 [](fg:sysinfo))\
 $line_break\
 $direnv\
 $jobs\
 $shlvl\
 $sudo\
+$cmd_duration\
+$status\
 $character"""
-
-# Shown at the right of the input line
-right_format = "$status$cmd_duration"
 
 # Disable the blank line at the start of the prompt
 # add_newline = false
 
-# Colour palettes: pick one with the palette key at the top. They all define
-# the same names, so styles work with any of them. The ag_ prefix keeps them
-# from overriding Starship's built-in colour names (red, green, ...), which
-# the second-line modules use.
-
-# The Afterglow (YabataDesign iTerm theme) colours at full strength,
-# light text on magenta and red, dark text on yellow, blue and cyan
+# Colour palette: the Afterglow iTerm theme (YabataDesign), with the six hues
+# (red, green, yellow, blue, magenta, cyan and their bright twins) darkened to
+# 75% brightness: each RGB channel multiplied by 0.75, toward black. That keeps
+# their saturation, so the segments stay vivid without being as loud as the
+# full-strength colours, and bright white text reads well on all of them.
+# Black, white, the greys, background, foreground and selection are as in the
+# theme. The ag_ prefix keeps these names from overriding Starship's built-in
+# colour names (red, green, ...), which the second-line modules use.
 [palettes.afterglow]
-# Segment backgrounds
-user             = "#9f4e85"
-dir              = "#ac4142"
-vcs              = "#e5b567"
-tooling          = "#6c99bb"
-context          = "#7dd6cf"
-sysinfo          = "#505050"
-# Segment text
-user_text        = "#f5f5f5"
-dir_text         = "#f5f5f5"
-vcs_text         = "#151515"
-tooling_text     = "#151515"
-context_text     = "#151515"
-sysinfo_text     = "#d0d0d0"
-# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
-ag_black         = "#151515"
-ag_red           = "#ac4142"
-ag_green         = "#7e8e50"
-ag_yellow        = "#e5b567"
-ag_blue          = "#6c99bb"
-ag_magenta       = "#9f4e85"
-ag_cyan          = "#7dd6cf"
-ag_white         = "#d0d0d0"
-ag_bright_black  = "#505050"
-ag_bright_red    = "#ac4142"
-ag_bright_green  = "#7e8e50"
-ag_bright_yellow = "#e5b567"
-ag_bright_blue   = "#6c99bb"
-ag_bright_magenta= "#9f4e85"
-ag_bright_cyan   = "#7dd6cf"
-ag_bright_white  = "#f5f5f5"
-ag_background    = "#212121"
-ag_foreground    = "#d0d0d0"
-ag_selection     = "#303030"
-
-# Afterglow at full strength with dark text on every colour segment
-[palettes.afterglow_dark_text]
-# Segment backgrounds
-user             = "#9f4e85"
-dir              = "#ac4142"
-vcs              = "#e5b567"
-tooling          = "#6c99bb"
-context          = "#7dd6cf"
-sysinfo          = "#505050"
-# Segment text
-user_text        = "#151515"
-dir_text         = "#151515"
-vcs_text         = "#151515"
-tooling_text     = "#151515"
-context_text     = "#151515"
-sysinfo_text     = "#f5f5f5"
-# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
-ag_black         = "#151515"
-ag_red           = "#ac4142"
-ag_green         = "#7e8e50"
-ag_yellow        = "#e5b567"
-ag_blue          = "#6c99bb"
-ag_magenta       = "#9f4e85"
-ag_cyan          = "#7dd6cf"
-ag_white         = "#d0d0d0"
-ag_bright_black  = "#505050"
-ag_bright_red    = "#ac4142"
-ag_bright_green  = "#7e8e50"
-ag_bright_yellow = "#e5b567"
-ag_bright_blue   = "#6c99bb"
-ag_bright_magenta= "#9f4e85"
-ag_bright_cyan   = "#7dd6cf"
-ag_bright_white  = "#f5f5f5"
-ag_background    = "#212121"
-ag_foreground    = "#d0d0d0"
-ag_selection     = "#303030"
-
-# Afterglow blended 55% toward the background (#212121), foreground text.
-# Blending greys the colours out as well as darkening them
-[palettes.afterglow55]
-# Segment backgrounds
-user             = "#663a58"
-dir              = "#6d3333"
-vcs              = "#8d7248"
-tooling          = "#4a6376"
-context          = "#548581"
-sysinfo          = "#303030"
-# Segment text
-user_text        = "#d0d0d0"
-dir_text         = "#d0d0d0"
-vcs_text         = "#d0d0d0"
-tooling_text     = "#d0d0d0"
-context_text     = "#d0d0d0"
-sysinfo_text     = "#d0d0d0"
-# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
-ag_black         = "#151515"
-ag_red           = "#6d3333"
-ag_green         = "#545d3b"
-ag_yellow        = "#8d7248"
-ag_blue          = "#4a6376"
-ag_magenta       = "#663a58"
-ag_cyan          = "#548581"
-ag_white         = "#d0d0d0"
-ag_bright_black  = "#505050"
-ag_bright_red    = "#6d3333"
-ag_bright_green  = "#545d3b"
-ag_bright_yellow = "#8d7248"
-ag_bright_blue   = "#4a6376"
-ag_bright_magenta= "#663a58"
-ag_bright_cyan   = "#548581"
-ag_bright_white  = "#f5f5f5"
-ag_background    = "#212121"
-ag_foreground    = "#d0d0d0"
-ag_selection     = "#303030"
-
-# As afterglow55 with bright white text; yellow and cyan blended 45%
-# instead so the text has at least 4.9:1 contrast
-[palettes.afterglow55_white]
-# Segment backgrounds
-user             = "#663a58"
-dir              = "#6d3333"
-vcs              = "#796440"
-tooling          = "#4a6376"
-context          = "#4a726f"
-sysinfo          = "#303030"
-# Segment text
-user_text        = "#f5f5f5"
-dir_text         = "#f5f5f5"
-vcs_text         = "#f5f5f5"
-tooling_text     = "#f5f5f5"
-context_text     = "#f5f5f5"
-sysinfo_text     = "#f5f5f5"
-# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
-ag_black         = "#151515"
-ag_red           = "#6d3333"
-ag_green         = "#545d3b"
-ag_yellow        = "#796440"
-ag_blue          = "#4a6376"
-ag_magenta       = "#663a58"
-ag_cyan          = "#4a726f"
-ag_white         = "#d0d0d0"
-ag_bright_black  = "#505050"
-ag_bright_red    = "#6d3333"
-ag_bright_green  = "#545d3b"
-ag_bright_yellow = "#796440"
-ag_bright_blue   = "#4a6376"
-ag_bright_magenta= "#663a58"
-ag_bright_cyan   = "#4a726f"
-ag_bright_white  = "#f5f5f5"
-ag_background    = "#212121"
-ag_foreground    = "#d0d0d0"
-ag_selection     = "#303030"
-
-# Afterglow darkened to 65% brightness (keeps saturation), bright white text
-[palettes.afterglow65]
-# Segment backgrounds
-user             = "#673356"
-dir              = "#702a2b"
-vcs              = "#957643"
-tooling          = "#46637a"
-context          = "#518b87"
-sysinfo          = "#505050"
-# Segment text
-user_text        = "#f5f5f5"
-dir_text         = "#f5f5f5"
-vcs_text         = "#f5f5f5"
-tooling_text     = "#f5f5f5"
-context_text     = "#f5f5f5"
-sysinfo_text     = "#f5f5f5"
-# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
-ag_black         = "#151515"
-ag_red           = "#702a2b"
-ag_green         = "#525c34"
-ag_yellow        = "#957643"
-ag_blue          = "#46637a"
-ag_magenta       = "#673356"
-ag_cyan          = "#518b87"
-ag_white         = "#d0d0d0"
-ag_bright_black  = "#505050"
-ag_bright_red    = "#702a2b"
-ag_bright_green  = "#525c34"
-ag_bright_yellow = "#957643"
-ag_bright_blue   = "#46637a"
-ag_bright_magenta= "#673356"
-ag_bright_cyan   = "#518b87"
-ag_bright_white  = "#f5f5f5"
-ag_background    = "#212121"
-ag_foreground    = "#d0d0d0"
-ag_selection     = "#303030"
-
-# Afterglow darkened to 75% brightness (keeps saturation), bright white text
-[palettes.afterglow75]
 # Segment backgrounds
 user             = "#773a64"
 dir              = "#813132"
@@ -324,7 +137,7 @@ vcs_text         = "#f5f5f5"
 tooling_text     = "#f5f5f5"
 context_text     = "#f5f5f5"
 sysinfo_text     = "#f5f5f5"
-# Every Afterglow colour, in this palette's version (ANSI 9-14 match 1-6)
+# Every Afterglow colour, the six hues darkened (ANSI 9-14 match 1-6)
 ag_black         = "#151515"
 ag_red           = "#813132"
 ag_green         = "#5e6a3c"
@@ -835,9 +648,15 @@ disabled = false
 style = "bg:sysinfo fg:sysinfo_text"
 symbol = ' '
 
+[time]
+style = "bg:sysinfo fg:sysinfo_text"
+# Trailing space only: $fill (or the pill's opening space) comes before it
+format = '[ $time ]($style)'
+disabled = false
+
 [battery]
-# Trailing space only, as for $time. Comes before $time so the clock stays at
-# the right edge, above $cmd_duration in the right prompt
+# Trailing space only, as for $time. Comes after $time, at the right edge.
+# It only shows at 30% or below
 format = '[$symbol $percentage ]($style)'
 full_symbol = "󰁹"
 charging_symbol = "󰂄"
@@ -850,12 +669,6 @@ paused_symbol = "󱞜"
 [[battery.display]]
 style = "bg:sysinfo fg:sysinfo_text"
 threshold = 30
-
-[time]
-style = "bg:sysinfo fg:sysinfo_text"
-# Trailing space only: $fill (or the pill's opening space) comes before it
-format = '[ $time ]($style)'
-disabled = false
 
 ##########
 # Second Line
@@ -893,19 +706,13 @@ style = "purple"
 format = '[ $symbol]($style)'
 disabled = true
 
-[character]
-# success_symbol = '[➜](bold green) '
-# error_symbol = '[✗](bold red) '
-# format	'$symbol '	The format string used before the text input.
-# success_symbol	'[❯](bold green)'	The format string used before the text input if the previous command succeeded.
-# error_symbol	'[❯](bold red)'	The format string used before the text input if the previous command failed.
+# Time taken by the last command, when it ran 2s or longer
+[cmd_duration]
+style = "ag_yellow"
+# No symbol option, so the icon is inline
+format = '[ 󱎫 $duration ]($style)'
 
-# disabled
-
-##########
-# Right Prompt
-##########
-
+# Exit code of the last command. Last before the prompt character
 [status]
 failure_style = "red"
 success_style = "green"
@@ -939,12 +746,14 @@ disabled = false
 # pipestatus_segment_format		When specified, replaces format when formatting pipestatus segments
 # disabled	true
 
-# Time taken by the last command, when it ran 2s or longer
-[cmd_duration]
-style = "ag_yellow"
-# No symbol option, so the icon is inline. The two trailing spaces line the
-# duration up with the time above, which ends with a space and the pill's cap
-format = '[󱎫 $duration]($style)  '
+[character]
+# success_symbol = '[➜](bold green) '
+# error_symbol = '[✗](bold red) '
+# format	'$symbol '	The format string used before the text input.
+# success_symbol	'[❯](bold green)'	The format string used before the text input if the previous command succeeded.
+# error_symbol	'[❯](bold red)'	The format string used before the text input if the previous command failed.
+
+# disabled
 
 ##########
 # Claude Code

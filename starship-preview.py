@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Preview a Starship config's palettes by rendering the real prompt.
+"""Preview a Starship config by rendering the real prompt.
 
-For each [palettes.*] table, runs Starship with a copy of the config that has
-that palette active, so glyphs, spacing, styles and colours all come from the
-config itself. Only the modules that apply in the chosen directory appear (a
-tooling module needs a project in that language or tool, for example).
+Runs Starship with the config, so glyphs, spacing, styles and colours all come
+from the config itself. Only the modules that apply in the chosen directory
+appear (a tooling module needs a project in that language or tool, for
+example).
 
 With --sample it renders from a throwaway demo project instead, so the
 segments that depend on the directory all show: git with uncommitted changes,
-the package version, Node (with a package.json "engines" range the running Node doesn't meet, to
-show the mismatch marker), Terraform and Terragrunt, plus the battery, which
-otherwise only shows below its threshold.
+the package version, Node (with a package.json "engines" range the running
+Node doesn't meet, to show the mismatch marker), Terraform and Terragrunt,
+plus the battery, which otherwise only shows below its threshold.
 
 With --claude it renders the Claude Code status line instead
 (`starship statusline claude-code`), fed sample session data at several
@@ -25,9 +25,7 @@ the colour codes as text.
     python3 starship-preview.py --sample            # from a demo project
     python3 starship-preview.py --full              # every line, not just the first
     python3 starship-preview.py --width 120         # line width (default: window)
-    python3 starship-preview.py --claude            # status line, active palette
-    python3 starship-preview.py --claude --palette afterglow65
-    python3 starship-preview.py --claude --all      # status line, every palette
+    python3 starship-preview.py --claude            # the Claude Code status line
 """
 
 import argparse
@@ -63,15 +61,6 @@ SCENARIOS = [
 
 def visible(text):
     return ANSI.sub("", text)
-
-
-def with_palette(config_text, name):
-    """The config with `name` as the active palette."""
-    line = f'palette = "{name}"'
-    if re.search(r"^palette\s*=", config_text, flags=re.M):
-        return re.sub(r"^palette\s*=.*$", line, config_text, count=1, flags=re.M)
-    # No palette key yet: top-level keys must come before the first table
-    return line + "\n" + config_text
 
 
 def env_for(config_path, directory):
@@ -160,54 +149,33 @@ def always_show_battery(config_text):
                   r"\g<1>100", config_text, flags=re.M | re.S)
 
 
-def write_config(tmp, config_text, name, sample=False):
-    path = os.path.join(tmp, f"{name}.toml")
-    text = with_palette(config_text, name)
-    if sample:
-        text = always_show_battery(text)
+def write_config(tmp, config_text, sample=False):
+    """A copy of the config to render with; with --sample, the battery always
+    shows."""
+    path = os.path.join(tmp, "starship.toml")
+    text = always_show_battery(config_text) if sample else config_text
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return path
 
 
-def preview_prompt(args, config_text, palettes, active, tmp):
-    label_width = max(len(name) for name in palettes) + 4
-    width = args.width - label_width - 1
+def preview_prompt(args, path):
+    lines = render_prompt(path, args.width, args.dir)
+    if not args.full:
+        lines = lines[:1]
     print()
-    for name in palettes:
-        path = write_config(tmp, config_text, name, args.sample)
-        lines = render_prompt(path, width, args.dir)
-        if not args.full:
-            lines = lines[:1]
-        marker = "*" if name == active else " "
-        for i, line in enumerate(lines):
-            label = f"{marker} {name}" if i == 0 else ""
-            print(label.ljust(label_width) + line + RESET)
-        # One line per palette sits tight; with --full, space each prompt out
-        if args.full:
-            print()
-    if active:
-        if not args.full:
-            print()
-        print(f"* active palette: {active}")
+    for line in lines:
+        print(line + RESET)
+    print()
 
 
-def preview_statusline(args, config_text, palettes, active, tmp):
-    if args.all:
-        chosen = palettes
-    else:
-        chosen = [args.palette or active or palettes[0]]
-        if chosen[0] not in palettes:
-            raise SystemExit(f"no palette {chosen[0]!r}; have: {', '.join(palettes)}")
-
+def preview_statusline(args, path):
     label_width = max(len(label) for label, _, _ in SCENARIOS) + 2
     width = args.width - label_width - 1
-    for name in chosen:
-        path = write_config(tmp, config_text, name, args.sample)
-        print(f"\n{name}{' (active)' if name == active else ''}\n")
-        for label, context, cost in SCENARIOS:
-            for line in render_statusline(path, width, args.dir, context, cost):
-                print(label.ljust(label_width) + line + RESET)
+    print()
+    for label, context, cost in SCENARIOS:
+        for line in render_statusline(path, width, args.dir, context, cost):
+            print(label.ljust(label_width) + line + RESET)
     print()
 
 
@@ -220,8 +188,9 @@ def main():
                         help="directory to render from (default: here)")
     parser.add_argument("--sample", action="store_true",
                         help="render from a demo project (git changes, package "
-                             "version, Node with an unmet engines range, Terraform, Terragrunt) with "
-                             "the battery always shown; overrides --dir")
+                             "version, Node with an unmet engines range, Terraform, "
+                             "Terragrunt) with the battery always shown; "
+                             "overrides --dir")
     parser.add_argument("--full", action="store_true",
                         help="show every line of the prompt, not just the first")
     parser.add_argument("--width", type=int,
@@ -229,10 +198,6 @@ def main():
     parser.add_argument("--claude", action="store_true",
                         help="preview the Claude Code status line at several "
                              "context and cost levels")
-    parser.add_argument("--palette",
-                        help="with --claude: the palette to use (default: active)")
-    parser.add_argument("--all", action="store_true",
-                        help="with --claude: every palette")
     args = parser.parse_args()
     args.dir = os.path.abspath(os.path.expanduser(args.dir))
     if not os.path.isdir(args.dir):
@@ -244,10 +209,6 @@ def main():
     with open(args.config, encoding="utf-8") as f:
         config_text = f.read()
     config = tomllib.loads(config_text)
-    palettes = list(config.get("palettes", {}))
-    if not palettes:
-        raise SystemExit(f"no [palettes.*] tables in {args.config}")
-    active = config.get("palette")
 
     if args.claude and "claude-code" not in config.get("profiles", {}):
         raise SystemExit(
@@ -257,10 +218,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         if args.sample:
             args.dir = make_sample(tmp)
+        path = write_config(tmp, config_text, args.sample)
         if args.claude:
-            preview_statusline(args, config_text, palettes, active, tmp)
+            preview_statusline(args, path)
         else:
-            preview_prompt(args, config_text, palettes, active, tmp)
+            preview_prompt(args, path)
 
 
 if __name__ == "__main__":
