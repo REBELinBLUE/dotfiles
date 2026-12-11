@@ -13,7 +13,16 @@ if status is-interactive
         #     starship prompt --profile transient_right $argv
         # end
         starship init fish | source
-        enable_transience
+        if test "$TERM_PROGRAM" = vscode
+            # VS Code's shell integration wraps fish_prompt without passing on
+            # its arguments, so fish's --final-rendering never reaches Starship.
+            # Use Starship's older method there: Enter sets $TRANSIENT, which
+            # Starship's prompt reads directly
+            bind --user \r __starship_transient_execute
+            bind --user -M insert \r __starship_transient_execute
+        else
+            enable_transience
+        end
     end
 
     # if type -q gpgconf

@@ -160,6 +160,12 @@ names, so a plain `red` in the palette would also darken the modules that use
   side showing the time each command ran (`starship_transient_rprompt_func`
   and the `transient_right` profile, a sysinfo pill around `$time`) is
   commented out in both files.
+  In VS Code's terminal, `config.fish` binds Enter to Starship's
+  `__starship_transient_execute` instead of calling `enable_transience`.
+  Since fish 4.1, transience works by fish calling `fish_prompt
+  --final-rendering`, but VS Code's shell integration wraps `fish_prompt`
+  without passing its arguments on, so Starship never saw the flag. The Enter
+  binding sets `$TRANSIENT`, which Starship's prompt reads directly.
 - **Line continuations:** every line of the multi-line `format` string except
   the last ends with `\`. A missing backslash puts a line break into the
   prompt: when the one after the context segment was lost, `$fill` and the time
