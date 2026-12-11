@@ -269,15 +269,16 @@ aliases = { "rebelinblue" = "linode", "unifi-controller" = "controller" }
 ##########
 [directory]
 style = "bg:dir fg:dir_text"
-format = "[ $path ]($style)" 
-# FOXME '[$path]($style)[$read_only]($read_only_style) '
-# read_only = "" 
-# read_only_style = "bg:dir fg:dir_text"
+# A lock after the path when the directory isn't writable. Trailing space only:
+# the path ends with one. The conditional group hides it otherwise
+format = "[ $path ]($style)([$read_only ]($read_only_style))"
+read_only = "󰌾"
+read_only_style = "bg:dir fg:dir_text"
 home_symbol = " ~"
 truncation_symbol = " …/"
 truncation_length = 4
 truncate_to_repo = true
-repo_root_format = '[  $repo_root$path ]($style)'
+repo_root_format = '[  $repo_root$path ]($style)([$read_only ]($read_only_style))'
 repo_root_style = 'bg:dir fg:dir_text'
 substitutions = [
   { from = "^/Volumes/Workspace", to = " Workspace", regex = true },
@@ -681,13 +682,15 @@ threshold = 30
 ##########
 # Second Line
 ##########
+# Every module has a trailing space only (direnv's messages end in one), so
+# neighbours are one space apart and the line starts in the first column
 
 [direnv]
 symbol = ""
 style="bold bright-yellow"
 disabled = false
 allowed_msg = ''
-loaded_msg = ''
+loaded_msg = ' ' # the preset's direnv icon, while an .envrc is loaded
 unloaded_msg = '' # FIXME: Figure out when this should be shown, seems to be when direnv is not loaded or the file has an error
 denied_msg = ' direnv denied '
 not_allowed_msg = ' direnv not allowed '
@@ -695,7 +698,7 @@ format ='[$symbol$loaded$allowed]($style)'
 
 [jobs]
 style = "blue"
-format = '[ $symbol$number ]($style)'
+format = '[$symbol$number ]($style)'
 symbol_threshold = 1
 number_threshold = 2
 symbol = "✦"
@@ -704,27 +707,27 @@ symbol = "✦"
 [shlvl]
 symbol = "󰹍"
 style = "ag_cyan"
-format = '[ $symbol$shlvl ]($style)'
+format = '[$symbol$shlvl ]($style)'
 disabled = true # Disabled right now as this shows 3 in VS Code terminals
 
 # Shown while sudo credentials are cached
 [sudo]
 symbol = ""
 style = "purple"
-format = '[ $symbol]($style)'
+format = '[$symbol ]($style)'
 disabled = true
 
 # Time taken by the last command, when it ran 2s or longer
 [cmd_duration]
 style = "ag_yellow"
 # No symbol option, so the icon is inline
-format = '[ 󱎫 $duration ]($style)'
+format = '[󱎫 $duration ]($style)'
 
 # Exit code of the last command. Last before the prompt character
 [status]
 failure_style = "red"
 success_style = "green"
-format = '[ $symbol$status ]($style)'
+format = '[$symbol$status ]($style)'
 symbol = " "
 disabled = false
 # success_symbol = ' '

@@ -2,30 +2,35 @@
 """Preview a Starship config by rendering the real prompt.
 
 Runs Starship with the config, so glyphs, spacing, styles and colours all come
-from the config itself. Only the modules that apply in the chosen directory
-appear (a tooling module needs a project in that language or tool, for
+from the config itself.
+
+By default it is a live preview: the prompt as it would draw in the current
+directory (or --dir), with your real environment. Only the modules that apply
+there appear (a tooling module needs a project in that language or tool, for
 example).
 
-With --sample it renders from a throwaway demo project instead, so the
-segments that depend on the directory all show: git with uncommitted changes,
-the package version, Node (with a package.json "engines" range the running
-Node doesn't meet, to show the mismatch marker), Terraform and Terragrunt,
-plus the battery, which otherwise only shows below its threshold.
+With --sample it renders a set of made-up states instead, one labelled prompt
+each, from throwaway demo directories: a git repo with changes, a failed and
+slow command, background jobs, a read-only and a deeply nested directory, a
+Python virtualenv, a Gradle/Java project, a direnv .envrc that isn't allowed,
+an aws-vault session, SSH and the battery.
 
 With --claude it renders the Claude Code status line instead
 (`starship statusline claude-code`), fed sample session data at several
-context and cost levels, to show how the usage colours change.
+context and cost levels, to show how the usage colours change. The directory
+and git parts come from --dir, or from the demo repo with --sample.
 
 Run it in a real terminal (iTerm), not through Claude Code's `!`, which shows
 the colour codes as text.
 
-    python3 starship-preview.py                     # the chezmoi source config
+    python3 starship-preview.py                     # live: the prompt here
     python3 starship-preview.py path/to/starship.toml
-    python3 starship-preview.py --dir ~/some/project  # render from this directory
-    python3 starship-preview.py --sample            # from a demo project
-    python3 starship-preview.py --full              # every line, not just the first
+    python3 starship-preview.py --dir ~/some/project  # live, from this directory
+    python3 starship-preview.py --full              # live, every line
+    python3 starship-preview.py --sample            # labelled sample states
     python3 starship-preview.py --width 120         # line width (default: window)
     python3 starship-preview.py --claude            # the Claude Code status line
+    python3 starship-preview.py --claude --sample   # ... from the demo repo
 """
 
 import argparse
@@ -45,8 +50,9 @@ RESET = "\x1b[0m"
 DEFAULT_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                               "home", "private_dot_config", "starship.toml")
 
-# (label, context used %, session cost in USD): one of each usage colour for
-# context (below 60%, 60%, 80%) and cost (below $1, $1, $5), plus mixes
+# Claude Code status line: (label, context used %, session cost in USD): one of
+# each usage colour for context (below 60%, 60%, 80%) and cost (below $1, $1,
+# $5), plus mixes
 SCENARIOS = [
     ("low", 12, 0.20),
     ("context 45%", 45, 0.80),
@@ -58,22 +64,67 @@ SCENARIOS = [
     ("both high", 92, 12.85),
 ]
 
+# Prompt samples for --sample: (label, demo directory, extra environment,
+# extra `starship prompt` arguments). Directories are made by make_samples.
+# Every sample starts from a clean environment (see SCRUBBED_ENV), so the rows
+# only differ in what each one sets. _BATTERY picks the config copy with the
+# battery always shown.
+PROMPT_SAMPLES = [
+    ("repo with changes", "repo", {}, []),
+    ("command failed, 5s", "repo", {}, ["--status=1", "--cmd-duration=5300"]),
+    ("ctrl-c, 2 jobs", "plain", {}, ["--status=130", "--jobs=2"]),
+    ("read-only dir", "readonly", {}, []),
+    ("deep path", "deep", {}, []),
+    ("python venv", "python", {"VIRTUAL_ENV": "/tmp/project/.venv"}, []),
+    ("gradle + java", "gradle", {}, []),
+    ("direnv not allowed", "direnv", {}, []),
+    ("aws-vault session", "plain",
+     {"AWS_VAULT": "dev", "AWS_REGION": "eu-west-2", "AWS_ACCESS_KEY_ID": "x"}, []),
+    ("over ssh", "plain",
+     {"SSH_CONNECTION": "10.0.0.2 50000 10.0.0.1 22", "SSH_TTY": "/dev/ttys001"}, []),
+    ("battery shown", "plain", {"_BATTERY": "1"}, []),
+]
+
+# Removed from the environment for --sample, so the real session doesn't leak
+# into every row (an active virtualenv, an aws-vault session, SSH)
+SCRUBBED_ENV = ["VIRTUAL_ENV", "CONDA_DEFAULT_ENV", "SSH_CONNECTION",
+                "SSH_CLIENT", "SSH_TTY", "AWS_VAULT", "AWS_PROFILE",
+                "AWS_DEFAULT_PROFILE", "AWS_REGION", "AWS_DEFAULT_REGION",
+                "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_SESSION_TOKEN",
+                "DIRENV_DIR", "DIRENV_FILE", "DIRENV_DIFF", "DIRENV_WATCHES"]
+
 
 def visible(text):
     return ANSI.sub("", text)
 
 
-def env_for(config_path, directory):
+def env_for(config_path, directory, extra=None, sample_home=None):
     # Starship reads the directory to show from PWD and --path, not from the
     # process's working directory, so set all three
-    return {**os.environ, "STARSHIP_CONFIG": config_path, "STARSHIP_SHELL": "",
-            "PWD": directory}
+    env = {**os.environ, "STARSHIP_CONFIG": config_path, "STARSHIP_SHELL": "",
+           "PWD": directory}
+    if sample_home:
+        for name in SCRUBBED_ENV:
+            env.pop(name, None)
+        env["SHLVL"] = "1"
+        # The demo directories live in sample_home, so with HOME pointing there
+        # they show as ~/plain and so on rather than a long temporary path.
+        # Keep the real kube and AWS config, which are found through HOME
+        real_home = os.path.expanduser("~")
+        env.setdefault("KUBECONFIG", os.path.join(real_home, ".kube", "config"))
+        env.setdefault("AWS_CONFIG_FILE", os.path.join(real_home, ".aws", "config"))
+        env["HOME"] = sample_home
+    env.update(extra or {})
+    return env
 
 
-def render_prompt(config_path, width, directory):
+def render_prompt(config_path, width, directory, extra_env=None, args=(),
+                  sample_home=None):
     result = subprocess.run(
-        ["starship", "prompt", f"--terminal-width={width}", f"--path={directory}"],
-        cwd=directory, env=env_for(config_path, directory),
+        ["starship", "prompt", f"--terminal-width={width}", f"--path={directory}",
+         *args],
+        cwd=directory,
+        env=env_for(config_path, directory, extra_env, sample_home),
         capture_output=True, text=True, check=True,
     )
     # Drop blank lines, such as the one add_newline puts first
@@ -117,7 +168,15 @@ def render_statusline(config_path, width, directory, context, cost):
     return [line for line in result.stdout.split("\n") if visible(line).strip()]
 
 
-def make_sample(tmp):
+def write_files(root, files):
+    for name, body in files.items():
+        path = os.path.join(root, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(body)
+
+
+def make_repo(tmp):
     """A demo project: a git repo with uncommitted changes, an untracked file,
     a package version, Node with an unmet engines range, Terraform and
     Terragrunt."""
@@ -125,21 +184,56 @@ def make_sample(tmp):
     os.mkdir(root)
     git = ["git", "-c", "user.name=preview", "-c", "user.email=preview@localhost",
            "-c", "init.defaultBranch=main", "-c", "commit.gpgsign=false"]
-    files = {
+    write_files(root, {
         "package.json": '{"version": "1.0.0", "engines": {"node": "<1"}}\n',
         "main.tf": "",
         "terragrunt.hcl": "",
         "README.md": "one\ntwo\n",
-    }
-    for name, body in files.items():
-        with open(os.path.join(root, name), "w", encoding="utf-8") as f:
-            f.write(body)
+    })
     for cmd in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "sample"]):
         subprocess.run(git + cmd, cwd=root, check=True, capture_output=True)
-    with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as f:
-        f.write("one\n2\nthree\n")
-    open(os.path.join(root, "notes.txt"), "w").close()
+    write_files(root, {"README.md": "one\n2\nthree\n", "notes.txt": ""})
     return root
+
+
+def make_samples(tmp):
+    """The demo directories PROMPT_SAMPLES render from, by name, all in a
+    stand-in home directory (dirs["home"])."""
+    home = os.path.join(tmp, "home")
+    os.mkdir(home)
+    dirs = {"home": home, "repo": make_repo(home)}
+    simple = {
+        "plain": {},
+        "readonly": {},
+        "deep": {},
+        "python": {"main.py": ""},
+        "gradle": {
+            "build.gradle.kts": "",
+            "settings.gradle.kts": "",
+            "gradle/wrapper/gradle-wrapper.properties":
+                "distributionUrl=https\\://services.gradle.org/distributions/"
+                "gradle-8.10-bin.zip\n",
+        },
+        "direnv": {".envrc": "export SAMPLE=1\n"},
+    }
+    for name, files in simple.items():
+        root = os.path.join(home, name)
+        os.mkdir(root)
+        write_files(root, files)
+        dirs[name] = root
+    # Deeper than truncation_length, so the path is shortened
+    dirs["deep"] = os.path.join(dirs["deep"], "one", "two", "three", "four", "five")
+    os.makedirs(dirs["deep"])
+    # Not writable, for the read-only lock; made writable again in cleanup()
+    os.chmod(dirs["readonly"], 0o555)
+    return dirs
+
+
+def cleanup(dirs):
+    """Make the read-only directory writable again, so the temporary
+    directory can be removed."""
+    if dirs and "readonly" in dirs:
+        os.chmod(dirs["readonly"], 0o755)
 
 
 def always_show_battery(config_text):
@@ -149,23 +243,35 @@ def always_show_battery(config_text):
                   r"\g<1>100", config_text, flags=re.M | re.S)
 
 
-def write_config(tmp, config_text, sample=False):
-    """A copy of the config to render with; with --sample, the battery always
-    shows."""
-    path = os.path.join(tmp, "starship.toml")
-    text = always_show_battery(config_text) if sample else config_text
+def write_config(tmp, name, text):
+    path = os.path.join(tmp, f"{name}.toml")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     return path
 
 
-def preview_prompt(args, path):
+def preview_live(args, path):
     lines = render_prompt(path, args.width, args.dir)
     if not args.full:
         lines = lines[:1]
     print()
     for line in lines:
         print(line + RESET)
+    print()
+
+
+def preview_samples(args, path, battery_path, dirs):
+    label_width = max(len(label) for label, _, _, _ in PROMPT_SAMPLES) + 2
+    width = args.width - label_width - 1
+    print()
+    for label, dir_name, extra_env, extra_args in PROMPT_SAMPLES:
+        env = dict(extra_env)
+        config = battery_path if env.pop("_BATTERY", None) else path
+        lines = render_prompt(config, width, dirs[dir_name], env, extra_args,
+                              sample_home=dirs["home"])
+        # Both lines: the second has the command result, jobs and so on
+        for i, line in enumerate(lines):
+            print((label if i == 0 else "").ljust(label_width) + line + RESET)
     print()
 
 
@@ -185,14 +291,14 @@ def main():
                         help="Starship config (default: the chezmoi source of "
                              "starship.toml)")
     parser.add_argument("--dir", default=os.getcwd(),
-                        help="directory to render from (default: here)")
+                        help="directory for the live preview (default: here)")
     parser.add_argument("--sample", action="store_true",
-                        help="render from a demo project (git changes, package "
-                             "version, Node with an unmet engines range, Terraform, "
-                             "Terragrunt) with the battery always shown; "
-                             "overrides --dir")
+                        help="render labelled sample states from demo "
+                             "directories instead of the live prompt; with "
+                             "--claude, use the demo repo")
     parser.add_argument("--full", action="store_true",
-                        help="show every line of the prompt, not just the first")
+                        help="live preview: show every line of the prompt, not "
+                             "just the first")
     parser.add_argument("--width", type=int,
                         default=shutil.get_terminal_size().columns)
     parser.add_argument("--claude", action="store_true",
@@ -216,13 +322,22 @@ def main():
             "fall back to its plain built-in status line.")
 
     with tempfile.TemporaryDirectory() as tmp:
-        if args.sample:
-            args.dir = make_sample(tmp)
-        path = write_config(tmp, config_text, args.sample)
-        if args.claude:
-            preview_statusline(args, path)
-        else:
-            preview_prompt(args, path)
+        path = write_config(tmp, "starship", config_text)
+        dirs = None
+        try:
+            if args.claude:
+                if args.sample:
+                    args.dir = make_repo(tmp)
+                preview_statusline(args, path)
+            elif args.sample:
+                dirs = make_samples(tmp)
+                battery_path = write_config(tmp, "battery",
+                                            always_show_battery(config_text))
+                preview_samples(args, path, battery_path, dirs)
+            else:
+                preview_live(args, path)
+        finally:
+            cleanup(dirs)
 
 
 if __name__ == "__main__":
