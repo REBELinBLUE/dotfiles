@@ -107,11 +107,10 @@ $direnv\
 $jobs\
 $shlvl\
 $sudo\
-$status\
 $character"""
 
 # Shown at the right of the input line
-right_format = "$cmd_duration"
+right_format = "$status$cmd_duration"
 
 # Disable the blank line at the start of the prompt
 # add_newline = false
@@ -894,11 +893,34 @@ style = "purple"
 format = '[ $symbol]($style)'
 disabled = true
 
+[character]
+# success_symbol = '[➜](bold green) '
+# error_symbol = '[✗](bold red) '
+# format	'$symbol '	The format string used before the text input.
+# success_symbol	'[❯](bold green)'	The format string used before the text input if the previous command succeeded.
+# error_symbol	'[❯](bold red)'	The format string used before the text input if the previous command failed.
+
+# disabled
+
+##########
+# Right Prompt
+##########
+
 [status]
-style = "red"
+failure_style = "red"
+success_style = "green"
 format = '[ $symbol$status ]($style)'
 symbol = " "
 disabled = false
+# success_symbol = ' '
+# not_executable_symbol = ''
+# not_found_symbol = '󰍉'
+# sigint_symbol = ''	#The symbol displayed on SIGINT (Ctrl + c)
+# signal_symbol = '⚡'
+# format = '[$symbol$common_meaning$signal_name$maybe_int]($style) '
+# recognize_signal_code = true
+# map_symbol = true
+
 # format	'[$symbol$status]($style) '	The format of the module
 # symbol	'❌'	The symbol displayed on program error
 # success_symbol	''	The symbol displayed on program success
@@ -916,22 +938,6 @@ disabled = false
 # pipestatus_format	'\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '	The format of the module when the command is a pipeline
 # pipestatus_segment_format		When specified, replaces format when formatting pipestatus segments
 # disabled	true
-
-[character]
-# success_symbol = '[➜](bold green) '
-# error_symbol = '[✗](bold red) '
-# format	'$symbol '	The format string used before the text input.
-# success_symbol	'[❯](bold green)'	The format string used before the text input if the previous command succeeded.
-# error_symbol	'[❯](bold red)'	The format string used before the text input if the previous command failed.
-# vimcmd_symbol	'[❮](bold green)'	The format string used before the text input if the shell is in vim normal mode.
-# vimcmd_replace_one_symbol	'[❮](bold purple)'	The format string used before the text input if the shell is in vim replace_one mode.
-# vimcmd_replace_symbol	'[❮](bold purple)'	The format string used before the text input if the shell is in vim replace mode.
-# vimcmd_visual_symbol	'[❮](bold yellow)'	The format string used before the text input if the shell is in vim visual mode.
-# disabled
-
-##########
-# Right Prompt
-##########
 
 # Time taken by the last command, when it ran 2s or longer
 [cmd_duration]
