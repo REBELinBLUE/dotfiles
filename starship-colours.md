@@ -115,9 +115,15 @@ names, so a plain `red` in the palette would also darken the modules that use
     after `time`, at the right edge.
   - Hostname: a symbol variable such as `$ssh_symbol` doesn't count as content
     in a conditional group, so `hostname` keeps its space inside `ssh_symbol`.
-- **VCS segment:** ends with `package`, the project version from
-  package.json, Cargo.toml and similar, as it describes the project rather
-  than a tool.
+- **VCS segment:** `git_branch` adds `:$remote_branch` when the upstream
+  branch has a different name. `git_commit` (the hash on a detached HEAD) and
+  `git_state` (`(REBASING 1/2)` and so on) have the vcs colours set: their
+  default styles have no background, so they broke out of the segment. The
+  `git_status` symbols (`!` modified, `?` untracked, `⇡` ahead and so on) and
+  the `git_state` labels are written out in the config with comments, as a
+  reference; they're Starship's defaults. The segment ends with `package`,
+  the project version from package.json, Cargo.toml and similar, as it
+  describes the project rather than a tool.
 - **Tooling segment:** the language and tool modules (`conda`, `helm`, `mise`,
   `opa`, `terraform` and so on) in alphabetical order, then
   `custom.terragrunt` (disabled). Version-based modules use
@@ -128,8 +134,9 @@ names, so a plain `red` in the palette would also darken the modules that use
   (`([$symbol( $version) (\($virtualenv\) )]($style))`). `terraform` (its
   workspace), `conda` and `mise` show other values, so they keep their plain
   formats.
-- **Context segment:** `aws` (profile and region; an `aws-vault exec` session
-  counts), `container` (the container the shell runs in, Linux only),
+- **Context segment:** `aws` (profile, region and, with temporary
+  credentials such as an `aws-vault exec` session, the time left, e.g.
+  `[44m59s]`), `container` (the container the shell runs in, Linux only),
   `docker_context` and `kubernetes`, in the context colours. `aws` only shows
   when a profile, credentials or an aws-vault session is active.
 - **Second line:** `jobs`, `shlvl`, `sudo`, `cmd_duration`, `status`, then
@@ -250,6 +257,14 @@ Not done yet:
   their own rounded pill would leave a gap in the middle, as in most
   two-sided prompts.
 
+- **Values the formats leave out.** Compared with Starship's default formats,
+  these modules drop a variable, which only matters for languages in use:
+  `dotnet` `$tfm` (target framework, e.g. `net8.0`), `elixir` `$otp_version`,
+  `ocaml` `$switch_indicator$switch_name` (the opam switch), `c`, `cpp` and
+  `fortran` `$name` (the compiler, e.g. `clang`) and `raku` `$vm_version`.
+  `meson` has no version at all, so it shows `$project`, and only inside
+  `meson devenv`.
+
 Timings (`starship timings`) in this repo: `git_status` and `git_metrics`
 about 30ms each, `python` about 23ms (it shows here because of
 `starship-preview.py`). No module is slow.
@@ -331,10 +346,13 @@ It has two modes:
 - **Samples (`--sample`):** one labelled prompt per made-up state, both lines
   each, like the `--claude` rows. The states: a git repo with changes
   (package version, Node with an unmet `engines` range showing `! <1`,
-  Terraform and Terragrunt), a failed 5s command, Ctrl-C with two background
+  Terraform and Terragrunt), a branch whose upstream has another name
+  (`feature:main`), a detached HEAD (`HEAD (0a3bc24)`), a rebase stopped part
+  way (`(REBASING 1/2)`), a failed 5s command, Ctrl-C with two background
   jobs, a read-only directory (the lock), a deep path (truncated), a Python
-  virtualenv, a Gradle/Java project, an `.envrc` direnv hasn't allowed, an
-  aws-vault session, SSH (the hostname shows) and the battery. The demo
+  virtualenv, a Gradle/Java project, an `.envrc` direnv hasn't allowed (on
+  the right), an aws-vault session with its time left (`[44m59s]`), meson
+  devenv (`󰔷 demo`), SSH (the hostname shows) and the battery. The demo
   directories sit in a stand-in home directory, so they show as `~/plain` and
   so on, and the real virtualenv, AWS, SSH and direnv variables are removed
   so they don't leak into every row. Your real kube and AWS config are still
