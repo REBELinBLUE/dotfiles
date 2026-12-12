@@ -1,15 +1,28 @@
 # Additional brewfile only for personal Mac
+# Unified display of technical and tag data for audio/video
 brew 'media-info'
+# High-performance, high-quality MPEG-4 video library
 brew 'xvid'
+# Automatic TV episode file renamer that uses data from thetvdb.com
 brew 'tvnamer'
+# Tool for downloading RTMP streaming media
 brew 'rtmpdump'
+# MPEG-4 command-line tool
 brew 'atomicparsley'
+# Command-line editor
 brew 'id3v2'
+# Utility for downloading TV and radio programmes from BBC iPlayer
 brew 'get_iplayer'
+# Access DVDs as block devices without the decryption
 brew 'libdvdcss'
+# Open-source video transcoder available for Linux, Mac, and Windows
 brew 'handbrake'
+# Little helper to run CNCF's k3s in Docker
 brew 'k3d'
+# Feature-rich command-line audio/video downloader
 brew 'yt-dlp'
+
+# CLI for the Linode API
 brew 'linode-cli'
 
 mas 'Refined GitHub', id: 1519867270

@@ -18,7 +18,29 @@ packages_to_remove=(
     "container"
     "postgresql@16"
     "krewfile"
+    "brumhard/tap/krewfile"
+    "gcc"
+    "f3"
+    "aws-iam-authenticator"
+    "ansifilter"
+    "automake"
+    "maven"
+    "pre-commit"
+    "golangci/tap/golangci-lint"
 )
+
+brew untap brumhard/tap || true
+brew untap wagoodman/dive || true
+brew untap derailed/k9s || true
+brew untap golangci/tap || true
+brew untap derailed/popeye || true
+brew untap arttor/tap || true
+brew untap fairwindsops/tap || true
+brew untap thecasualcoder/stable || true
+brew untap alehouse/unofficial || true
+brew untap little-angry-clouds/homebrew-my-brews || true
+brew untap alehouse/homebrew-unofficial || true
+brew untap 1password/tap || true
 
 # Paths to remove
 paths_to_remove=(

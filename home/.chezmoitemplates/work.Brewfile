@@ -3,26 +3,42 @@
 tap 'lucagrulla/tap', trusted: true
 tap 'hashicorp/tap', trusted: true
 
+# FIXME: Run brew list --full-name -1 | grep /
+
+# KubeConfig Manager
 brew 'kubecm'
+# Docker Credential Helper for Amazon ECR
 brew 'docker-credential-helper-ecr'
 
 # Sorting CSV files
 brew 'xan'
+# Framework for managing multi-language pre-commit hooks
 brew 'pre-commit' # FIXME: Might be unused now
+# Run local Kubernetes cluster in Docker
 brew 'kind' # Used for tests
+# Quickly rewrite git repository history
 brew 'git-filter-repo' # FIXME: Might be unused now
-brew 'hashicorp/tap/vault'
+
+# HashiCorp Vault CLI tool
+brew 'hashicorp/tap/vault', trusted: true
 
 # Jenkins related
+# Open-source build automation tool based on the Groovy and Kotlin DSL
 brew 'gradle'
+# Development kit for the Java programming language
 brew 'openjdk@21'
 
 # AWS related
-brew 'cw'
+# Cloudwatch Logs helper
+brew 'lucagrulla/tap/cw', trusted: true
+# CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
 brew 'aws-sam-cli'
+# Securely store and access AWS credentials in development environments
 brew 'aws-vault'
+# Nuke a whole AWS account and delete all its resources
 brew 'aws-nuke'
 
+# Terminal-based AI coding assistant
 cask 'claude-code@latest'
 
 mas 'HEIC Converter', id: 1294126402
