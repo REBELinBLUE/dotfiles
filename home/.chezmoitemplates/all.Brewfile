@@ -1,6 +1,5 @@
 # Taps
 
-tap 'homebrew/cask', trusted: true
 tap 'warrensbox/tap', trusted: true
 
 #tap 'little-angry-clouds/homebrew-my-brews', trusted: true
