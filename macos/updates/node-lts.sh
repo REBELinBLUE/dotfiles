@@ -12,7 +12,8 @@ latest=$(nvm version-remote --lts) || exit 1
 current=$(nvm version 'lts/*')
 
 if [ "$current" = "$latest" ]; then
-    echo "Node LTS $latest is already installed"
+    # noop
+    #echo "Node LTS $latest is already installed"
 elif [ "$current" = "N/A" ]; then
     nvm install --lts --latest-npm || exit 1
 else

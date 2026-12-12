@@ -1,2 +1,5 @@
+{{- if lookPath "helm" }}
+# Gets a list of installed helm plugins and upgrades them
 [commands]
 "Helm Plugins" = "helm plugin list | tail -n +2 | awk '{print $1}' | xargs -I {} helm plugin update {}"
+{{ end }}
