@@ -286,11 +286,14 @@ repo_root_style = 'bg:dir fg:dir_text'
 substitutions = [
   { from = "^/Volumes/Workspace", to = " Workspace", regex = true },
   { from = "^/Volumes", to = " /Volumes", regex = true },
+  { from = "^/Applications", to = "󰀻 /Applications", regex = true },
+  { from = "^ ~/Applications", to = "󰀻 ~/Applications", regex = true },
   { from = "^ ~/Library/Mobile Documents", to = "󰀸 iCloud", regex = true },
   { from = "^ ~/Music", to = " ~/Music", regex = true },
   { from = "^ ~/Downloads", to = " ~/Downloads", regex = true },
   { from = "^ ~/Documents", to = "󰈙 ~/Documents", regex = true },
   { from = "^ ~/Pictures", to = " ~/Pictures", regex = true },
+  { from = "^ ~/Desktop", to = " ~/Desktop", regex = true },
   { from = "^/", to = " /", regex = true },
 ]
 
@@ -758,7 +761,6 @@ disabled = true
 # Time taken by the last command, when it ran 2s or longer
 [cmd_duration]
 style = "ag_yellow"
-# No symbol option, so the icon is inline
 format = '[󱎫 $duration ]($style)'
 
 # Exit code of the last command. Last before the prompt character
@@ -766,8 +768,6 @@ format = '[󱎫 $duration ]($style)'
 failure_style = "red" # ag_red
 success_style = "green" # ag_green
 format = '[$symbol$common_meaning$signal_name( \($int\)) ]($style)'
-#format = '[$symbol$common_meaning$signal_name$maybe_int ]($style)'
-#format = '[$symbol$status ]($style)'
 disabled = false
 recognize_signal_code = true
 map_symbol = true
@@ -777,21 +777,10 @@ not_executable_symbol = " "      # 126: the file isn't executable
 not_found_symbol = "󰍉 "           # 127: command not found
 sigint_symbol = " "              # 130: interrupted with Ctrl-C
 signal_symbol = "⚡ "              # 128+n: killed by another signal n
-# pipestatus = 	false	Enable pipestatus reporting
-# pipestatus_separator = ""	|	The symbol used to separate pipestatus segments (supports formatting)
-# pipestatus_format =	'\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '	The format of the module when the command is a pipeline
-# pipestatus_segment_format = ""		When specified, replaces format when formatting pipestatus segments
 
 [character]
-# Starship's defaults, for reference. The vimcmd ones only show with fish's vi
-# key bindings (fish_vi_key_bindings)
-success_symbol = "[❯](bold green)"            # the last command succeeded
-error_symbol = "[❯](bold red)"                # the last command failed
-# vimcmd_symbol = "[❮](bold green)"             # vi normal mode
-# vimcmd_visual_symbol = "[❮](bold yellow)"     # vi visual mode
-# vimcmd_replace_symbol = "[❮](bold purple)"    # vi replace mode
-# vimcmd_replace_one_symbol = "[❮](bold purple)" # vi replace-one-character mode
-
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
 
 ##########
 # Right Prompt
