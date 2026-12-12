@@ -1,6 +1,5 @@
 # Taps
 
-tap 'homebrew/core', trusted: true
 tap 'homebrew/cask', trusted: true
 tap 'warrensbox/tap', trusted: true
 
