@@ -7,7 +7,7 @@ disable = [
     "jetbrains_idea", 
     "jetbrains_datagrip",
     # would this conflict with extensions managed via setting sync or brew?
-    "vscode",
+    #"vscode",
     "mas", # Not an admin user
     "containers" # causes allows alway dialog maybe
 ]
@@ -27,7 +27,6 @@ cleanup = true
 # Send notification on failure at the end of a run
 # todo: is this actualy in use?
 notify_end = "on_failure"
-
 
 [containers]
 # Specify the containers to ignore while updating (Wildcard supported)

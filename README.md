@@ -28,8 +28,7 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 - `.chezmoiscripts/run_onchange_after_03-composer-install.sh.tmpl`: Runs whenever `dot_composer/composer.lock` changes to install new composer packages
 - `.chezmoiscripts/run_onchange_after_04-helm-plugins-install.sh.tmpl`: Runs whenever `dot_helmplugins` changes to install new helm plugins
 - `.chezmoiscripts/run_onchange_after_05-httpie-plugins-install.sh.tmpl`: Runs whenever `dot_httpieplugins` changes to install new HTTPie plugins
-- `.chezmoiscripts/run_onchange_after_06-krewfile-instll.sh.tmpl`: Runs whenever `dot_krewfile` changes to run `krewfile`, which syncs krew plugins and indexes with the file: installs new ones and removes any no longer listed
-- `.chezmoiscripts/run_onchange_after_07-nvm-lts-install.sh.tmpl`: Runs once to install the latest Node LTS with nvm, make it the default and symlink it to `~/.nvm/default` for the fish `PATH`. Only runs again if the script itself changes
+- `.chezmoiscripts/run_onchange_after_06-nvm-lts-install.sh.tmpl`: Runs once to install the latest Node LTS with nvm, make it the default and symlink it to `~/.nvm/default` for the fish `PATH`. Only runs again if the script itself changes
 - `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless MacGPG2 is installed
 
 

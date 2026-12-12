@@ -86,8 +86,6 @@ brew 'dive'
 
 # Kubernetes related
 brew 'kubectl'
-brew 'krew'
-brew 'krewfile'
 brew 'stern'
 brew 'kubecolor'
 brew 'k9s'
@@ -98,6 +96,14 @@ brew 'yq'
 brew 'kubeconform'
 brew 'kustomize'
 brew 'argocd'
+brew 'krew'
+
+# Krew plugins
+krew 'images'
+krew 'tree'
+krew 'neat'
+krew 'ctx'
+krew 'ns'
 
 # AWS related
 brew 'awscli'
