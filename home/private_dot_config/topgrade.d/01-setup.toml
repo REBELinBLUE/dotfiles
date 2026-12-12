@@ -2,19 +2,15 @@
 
 # Disable specific steps - same options as the command line flag
 disable = [
+    # Causing "Cannot start the IDE" error
     "jetbrains_phpstorm", 
     "jetbrains_idea", 
     "jetbrains_datagrip",
-    "vscode",
-    "pipx", 
-    "pip3", 
-    "pipupgrade", 
-    "cargo", 
-    "gem", 
-    "ruby_gems",
-    "mas",
-    "containers", 
-    "helm",
+    "vscode", # would this conflict with extensions managed via setting sync or brew?
+    "gem", # What is installing gems now days?
+    "ruby_gems", # Unknown
+    "mas", # Not an admin user
+    "containers" # causes allows alway dialog maybe
 ]
 
 # Update chezmoi first

@@ -233,12 +233,13 @@ brew 'libdvdcss'
 brew 'handbrake'
 brew 'k3d'
 brew 'yt-dlp'
-
 brew 'linode-cli'
 
 mas 'Refined GitHub', id: 1519867270
 mas 'Litterbox', id: 6805719216
-{{ else if eq .machine "work" }}
+{{- end }}
+
+{{ if eq .machine "work" }}
 # Additional brewfile only for work Mac
 
 tap 'lucagrulla/tap', trusted: true
@@ -308,3 +309,4 @@ cask 'claude-code@latest'
 
 # VS Code extensions?
 # Casks for other apps?
+# krew files?
