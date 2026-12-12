@@ -10,6 +10,9 @@ brew 'kubecm'
 # Docker Credential Helper for Amazon ECR
 brew 'docker-credential-helper-ecr'
 
+# Draw UML diagrams
+brew 'plantuml'
+
 # Sorting CSV files
 brew 'xan'
 # Framework for managing multi-language pre-commit hooks
