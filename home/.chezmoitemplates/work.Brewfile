@@ -32,7 +32,7 @@ brew 'gradle'
 brew 'openjdk@21'
 
 # AWS related
-# Cloudwatch Logs helper
+# The best way to tail AWS Cloudwatch Logs from your terminal
 brew 'lucagrulla/tap/cw', trusted: true
 # CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
 brew 'aws-sam-cli'
