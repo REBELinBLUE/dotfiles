@@ -72,7 +72,7 @@ fish_add_path --global --path --move \
         $HOMEBREW_PREFIX/opt/gnu-getopt/bin \
         $HOMEBREW_PREFIX/opt/grep/libexec/gnubin \
         $HOMEBREW_PREFIX/opt/mysql-client@8.4/bin \
-        $HOMEBREW_PREFIX/opt/postgresql@16/bin
+        $HOMEBREW_PREFIX/opt/libpq@16/bin
 
 # MANPATH is deliberately left unset. When it is unset, macOS man (/usr/bin/man,
 # search_path) builds the search path from PATH: for each entry it uses
