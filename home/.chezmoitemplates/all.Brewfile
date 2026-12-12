@@ -1,10 +1,11 @@
 # Taps
 
 tap 'warrensbox/tap', trusted: true
+
+#tap 'little-angry-clouds/homebrew-my-brews', trusted: true
 #tap '1password/tap', trusted: { casks: ['1password-cli@beta'] }
 #tap 'derailed/popeye', trusted: true
 #tap 'alehouse/homebrew-unofficial'
-#tap 'little-angry-clouds/homebrew-my-brews', trusted: true
 #tap 'wagoodman/dive', trusted: true
 #tap 'derailed/k9s', trusted: true
 #tap 'thecasualcoder/stable'
