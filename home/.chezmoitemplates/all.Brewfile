@@ -1,5 +1,7 @@
 # Taps
 
+tap 'homebrew/core', trusted: true
+tap 'homebrew/cask', trusted: true
 tap 'warrensbox/tap', trusted: true
 
 #tap 'little-angry-clouds/homebrew-my-brews', trusted: true
@@ -186,6 +188,7 @@ brew 'argocd'
 brew 'krew'
 
 # Krew plugins
+krew 'krew'
 krew 'images'
 krew 'tree'
 krew 'neat'
@@ -400,4 +403,3 @@ cask '1password-cli@beta'
 
 # VS Code extensions?
 # Casks for other apps?
-# krew files?
