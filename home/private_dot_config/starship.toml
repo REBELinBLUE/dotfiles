@@ -765,13 +765,13 @@ format = '[󱎫 $duration ]($style)'
 [status]
 failure_style = "red" # ag_red
 success_style = "green" # ag_green
-format = '[$symbol($int )$common_meaning$signal_name ]($style)'
+format = '[$symbol$common_meaning$signal_name( \($int\)) ]($style)'
 #format = '[$symbol$common_meaning$signal_name$maybe_int ]($style)'
 #format = '[$symbol$status ]($style)'
-#symbol = " "
 disabled = false
 recognize_signal_code = true
 map_symbol = true
+symbol = " "                     # Other failure cases
 success_symbol = ""               # exit 0; empty hides the module on success
 not_executable_symbol = " "      # 126: the file isn't executable
 not_found_symbol = "󰍉 "           # 127: command not found
