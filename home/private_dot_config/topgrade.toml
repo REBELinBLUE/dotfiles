@@ -34,7 +34,7 @@ disable = [
     "vscode",
     "pipx", "pip3", "pipupgrade", "composer", "node", "cargo", "gem", "ruby_gems",
     "mas",
-    "colima", "containers", "helm",
+    "containers", "helm",
 ]
 
 # Run these steps before all others
@@ -130,10 +130,7 @@ notify_end = "on_failure"
 
 # Custom commands
 [commands]
-"Colima Runtime" = "~/.local/share/chezmoi/macos/updates/colima.sh"
-"Helm Plugins" = "~/.local/share/chezmoi/macos/updates/helm-plugins.sh"
-"HTTPie Plugins" = "~/.local/share/chezmoi/macos/updates/httpie-plugins.sh"
-"Node LTS" = "~/.local/share/chezmoi/macos/updates/node-lts.sh"
+#
 
 [python]
 # enable_pip_review = true                         ###disabled by default
