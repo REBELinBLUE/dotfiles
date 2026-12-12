@@ -3,3 +3,11 @@
 .krewfile
 .config/fish/functions/krewfile.fish
 .config/fish/functions/gist.fish
+
+{{ if ne .chezmoi.os "darwin" }}
+.config/fish/functions/aws.fish
+.config/fish/functions/agg.fish
+.config/fish/functions/kubectl.fish
+.config/fish/functions/terraform.fish
+.config/fish/functions/terragrunt.fish
+{{ end }}
