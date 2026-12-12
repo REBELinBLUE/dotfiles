@@ -22,6 +22,7 @@ Documents/
 .config/op/
 .ssh/keys/
 .local/state/asciinema/
+.config/fish/conf.d/01-macos.fish
 {{ end }}
 
 # Files only created on personal machine
@@ -33,6 +34,7 @@ Documents/
 # Files only created on linux machines
 {{ if ne .machine "server" }}
 .ssh/authorized_keys
+.config/fish/conf.d/01-server.fish
 {{ end }}
 
 # Files below are ignored everywhere, to prevent them from accidentally being added

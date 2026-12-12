@@ -7,9 +7,7 @@ set -xg LC_COLLATE C
 
 set -xg QUOTING_STYLE literal
 
-fish_add_path --global --path --move \
-        /usr/local/sbin
-
+fish_add_path --global --path --move /usr/local/sbin
 
 if status is-interactive
     if type -q dircolors
