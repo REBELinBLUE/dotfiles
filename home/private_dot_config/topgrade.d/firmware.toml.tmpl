@@ -1,4 +1,8 @@
 {{- if eq .machine "server" -}}
 [misc]
 disable = ["firmware"]
+
+[firmware]
+# Offer to update firmware; if false just check for and display available updates
+upgrade = false
 {{- end }}
