@@ -123,8 +123,8 @@ brew 'psysh'
 # DB related
 brew 'mycli'
 brew 'pgcli'
-brew 'mysql-client@8.4'
-brew 'libpq@16' # postgresql client without installing the server brew link --force libpq
+brew 'mysql-client@8.4', link: true
+brew 'libpq@16', link: true
 brew 'sqlite'
 
 # HTTP related
