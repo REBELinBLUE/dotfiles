@@ -819,7 +819,7 @@ loaded_msg = 'direnv loaded'
 unloaded_msg = '' # FIXME: Figure out when this should be shown, seems to be when direnv is not loaded or the file has an error
 denied_msg = 'direnv denied'
 not_allowed_msg = 'direnv not allowed'
-format ='[$symbol$loaded$allowed  ]($style)'
+format ='[$symbol$loaded$allowed]($style)'
 
 ##########
 # Claude Code
