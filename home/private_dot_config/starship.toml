@@ -763,44 +763,34 @@ format = '[󱎫 $duration ]($style)'
 
 # Exit code of the last command. Last before the prompt character
 [status]
-failure_style = "red"
-success_style = "green"
-format = '[$symbol$status ]($style)'
-symbol = " "
+failure_style = "red" # ag_red
+success_style = "green" # ag_green
+format = '[$symbol($int )$common_meaning$signal_name ]($style)'
+#format = '[$symbol$common_meaning$signal_name$maybe_int ]($style)'
+#format = '[$symbol$status ]($style)'
+#symbol = " "
 disabled = false
-# Starship's defaults, for reference. These only replace the symbol above when
-# map_symbol = true (it's off), so every failure shows the same symbol now
-success_symbol = ""
-#success_symbol = " "               # exit 0; empty hides the module on success
-not_executable_symbol = ""      # 126: the file isn't executable
-not_found_symbol = "󰍉"           # 127: command not found
-sigint_symbol = ""              # 130: interrupted with Ctrl-C
-signal_symbol = "⚡"              # 128+n: killed by another signal n
-
-# format = '[$symbol$common_meaning$signal_name$maybe_int]($style) '
-# recognize_signal_code = true
-# map_symbol = true
-
-# style	'bold red'	The style for the module.
-# success_style		The style used on program success (defaults to style if unset).
-# failure_style		The style used on program failure (defaults to style if unset).
-# recognize_signal_code	true	Enable signal mapping from exit code
-# map_symbol	false	Enable symbols mapping from exit code
-# pipestatus	false	Enable pipestatus reporting
-# pipestatus_separator	|	The symbol used to separate pipestatus segments (supports formatting)
-# pipestatus_format	'\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '	The format of the module when the command is a pipeline
-# pipestatus_segment_format		When specified, replaces format when formatting pipestatus segments
-# disabled	true
+recognize_signal_code = true
+map_symbol = true
+success_symbol = ""               # exit 0; empty hides the module on success
+not_executable_symbol = " "      # 126: the file isn't executable
+not_found_symbol = "󰍉 "           # 127: command not found
+sigint_symbol = " "              # 130: interrupted with Ctrl-C
+signal_symbol = "⚡ "              # 128+n: killed by another signal n
+# pipestatus = 	false	Enable pipestatus reporting
+# pipestatus_separator = ""	|	The symbol used to separate pipestatus segments (supports formatting)
+# pipestatus_format =	'\[$pipestatus\] => [$symbol$common_meaning$signal_name$maybe_int]($style) '	The format of the module when the command is a pipeline
+# pipestatus_segment_format = ""		When specified, replaces format when formatting pipestatus segments
 
 [character]
 # Starship's defaults, for reference. The vimcmd ones only show with fish's vi
 # key bindings (fish_vi_key_bindings)
 success_symbol = "[❯](bold green)"            # the last command succeeded
 error_symbol = "[❯](bold red)"                # the last command failed
-vimcmd_symbol = "[❮](bold green)"             # vi normal mode
-vimcmd_visual_symbol = "[❮](bold yellow)"     # vi visual mode
-vimcmd_replace_symbol = "[❮](bold purple)"    # vi replace mode
-vimcmd_replace_one_symbol = "[❮](bold purple)" # vi replace-one-character mode
+# vimcmd_symbol = "[❮](bold green)"             # vi normal mode
+# vimcmd_visual_symbol = "[❮](bold yellow)"     # vi visual mode
+# vimcmd_replace_symbol = "[❮](bold purple)"    # vi replace mode
+# vimcmd_replace_one_symbol = "[❮](bold purple)" # vi replace-one-character mode
 
 
 ##########

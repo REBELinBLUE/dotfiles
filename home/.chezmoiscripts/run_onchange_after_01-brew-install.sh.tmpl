@@ -1,10 +1,13 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
-# .brewfile: {{ include "dot_brewfile.tmpl" | sha256sum }}
+# .Brewfile: {{ include "dot_brewfile.tmpl" | sha256sum }}
+# .all.Brewfile: {{ include ".chezmoitemplates/all.Brewfile" | sha256sum }}
+# .personal.Brewfile: {{ include ".chezmoitemplates/personal.Brewfile" | sha256sum }}
+# .work.Brewfile: {{ include ".chezmoitemplates/work.Brewfile" | sha256sum }}
 
 set -uo pipefail
 
 export PATH="/opt/homebrew/bin:$PATH" HOMEBREW_NO_AUTO_UPDATE=1
 
-brew bundle --file="$HOME/.brewfile" --no-upgrade --quiet || echo "brew bundle: some entries failed"
+brew bundle --file="$HOME/.Brewfile" --no-upgrade --quiet || echo "brew bundle: some entries failed"
 {{ end -}}
