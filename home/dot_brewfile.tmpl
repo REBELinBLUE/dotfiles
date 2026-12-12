@@ -1,4 +1,5 @@
 # Taps
+# FIXME: Becoming a bit difficult to manage, maybe use templates to compose this
 
 tap 'wagoodman/dive', trusted: true
 tap 'derailed/k9s', trusted: true
@@ -123,7 +124,7 @@ brew 'psysh'
 brew 'mycli'
 brew 'pgcli'
 brew 'mysql-client@8.4'
-brew 'libpq@16' # postgresql client without installing the server
+brew 'libpq@16' # postgresql client without installing the server brew link --force libpq
 brew 'sqlite'
 
 # HTTP related
@@ -217,6 +218,11 @@ mas 'iA Writer', id: 775737590
 mas 'SnippetsLab', id: 1006087419
 mas 'reMarkable', id: 1276493162
 mas 'Unclutter', id: 577085396
+mas 'My Movies 3 - Movie & TV', id: 6762447508
+mas 'MoneyWiz', id: 1511185140
+mas 'Cardhop', id: 1290358394
+mas 'GarageBand', id: 682658836
+mas 'iMovie', id: 408981434
 
 {{ if eq .machine "personal" }}
 # Additional brewfile only for personal Mac
@@ -235,6 +241,12 @@ brew 'linode-cli'
 
 mas 'Refined GitHub', id: 1519867270
 mas 'Litterbox', id: 6805719216
+mas 'AmneziaWG', id: 6478942365
+mas 'NordVPN', id: 905953485
+mas 'WireGuard', id: 1451685025
+mas 'Infuse', id: 1136220934
+mas 'Crouton', id: 1461650987
+
 {{- end }}
 
 {{ if eq .machine "work" }}
@@ -243,67 +255,47 @@ mas 'Litterbox', id: 6805719216
 tap 'lucagrulla/tap', trusted: true
 tap 'hashicorp/tap', trusted: true
 
-brew 'xan'
-brew 'pre-commit'
 brew 'kubecm'
-brew 'kind'
 brew 'docker-credential-helper-ecr'
-brew 'aws-sam-cli'
-brew 'git-filter-repo'
+
+# Sorting CSV files
+brew 'xan'
+brew 'pre-commit' # FIXME: Might be unused now
+brew 'kind' # Used for tests
+brew 'git-filter-repo' # FIXME: Might be unused now
 brew 'hashicorp/tap/vault'
 
-brew 'cw'
+# Jenkins related
 brew 'gradle'
 brew 'openjdk@21'
 
 # AWS related
+brew 'cw'
+brew 'aws-sam-cli'
 brew 'aws-vault'
 brew 'aws-nuke'
 
 cask 'claude-code@latest'
+
+mas 'HEIC Converter', id: 1294126402
+mas 'InYourFace', id: 1476964367
+
 {{ end }}
 
-#mas "HEIC Converter", id: 1294126402
-#mas "InYourFace", id: 1476964367
-#mas "Keynote", id: 361285480
-#mas "Numbers", id: 361304891
-#mas "Pages", id: 361309726
-#mas "Parcel", id: 375589283
-#mas "Patterns", id: 429449079
-#mas "Pixelmator Pro", id: 1289583905
+mas 'Keynote', id: 361285480
+mas 'Numbers', id: 361304891
+mas 'Pages', id: 361309726
 
-#mas "Things", id: 904280696
-#mas "WireGuard", id: 1451685025
-#cask "warrensbox/tap/tfswitch", trusted: true
-#mas "AmneziaWG", id: 6478942365
 #mas "Blackmagic Disk Speed Test", id: 425264550
-#mas "Cardhop", id: 1290358394
-#mas "Crouton", id: 1461650987
-#mas "GarageBand", id: 682658836
-#mas "Grammarly for Safari", id: 1462114288
-
-#mas "iMovie", id: 408981434
-#mas "Infuse", id: 1136220934
 #mas "JSON Peep", id: 1458969831
-#mas "Keynote", id: 361285480
-
 #mas "Luxafor", id: 1559879690
-#mas "MoneyWiz", id: 1511185140
-#mas "My Movies 3 - Movie & TV", id: 6762447508
-#mas "NordVPN", id: 905953485
-#mas "Numbers", id: 361304891
-#mas "Pages", id: 361309726
 #mas "Parcel", id: 375589283
 #mas "Patterns", id: 429449079
 #mas "Photomator", id: 1444636541
 #mas "Pixelmator Pro", id: 1289583905
-#mas "Sphero Edu", id: 1349872101
-#mas "TestFlight", id: 899247664
 #mas "The Camelizer", id: 1532579087
 #mas "Things", id: 904280696
-
 #mas "WhatsApp", id: 310633997
-#mas "WireGuard", id: 1451685025
 
 # VS Code extensions?
 # Casks for other apps?
