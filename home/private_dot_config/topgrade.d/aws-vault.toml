@@ -1,4 +1,4 @@
 # Clear aws-vault credentials before running Topgrade so that brew upgrading aws-vault
 # does not cause keychain prompting for approval to allow access to stored tokens
 [pre_commands]
-"aws-vault clear" = "command -v aws-vault >/dev/null && aws-vault clear || true"
+"Clear aws-vault credentials" = "command -v aws-vault >/dev/null && aws-vault clear || true"

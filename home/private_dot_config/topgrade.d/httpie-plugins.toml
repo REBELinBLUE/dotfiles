@@ -1,0 +1,2 @@
+[commands]
+"HTTPie Plugins" = "httpie cli plugins list | grep -E '^\\w+-' | awk '{print $1}' | xargs -I {} httpie cli plugins upgrade {}"
