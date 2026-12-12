@@ -9,7 +9,6 @@ disable = [
     "pipx", 
     "pip3", 
     "pipupgrade", 
-    "composer", 
     "cargo", 
     "gem", 
     "ruby_gems",
@@ -31,4 +30,5 @@ assume_yes = true
 cleanup = true
 
 # Send notification on failure at the end of a run
+# todo: is this actualy in use?
 notify_end = "on_failure"
