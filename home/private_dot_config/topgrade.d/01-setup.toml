@@ -1,0 +1,30 @@
+[misc]
+
+# Disable specific steps - same options as the command line flag
+disable = [
+    "self_update",
+    "jetbrains_phpstorm", "jetbrains_idea", "jetbrains_datagrip",
+    "vscode",
+    "pipx", "pip3", "pipupgrade", "composer", "node", "cargo", "gem", "ruby_gems",
+    "mas",
+    "containers", "helm",
+]
+
+# Run these steps before all others
+first = ["chezmoi"]
+
+# Run these steps after all others
+last = ["system"]
+
+# Don't ask for confirmations (no default value)
+assume_yes = true
+
+# Cleanup temporary or old files (default: false)
+cleanup = true
+
+# When to send a notification at the end of a run
+# (default: "always", allowed values: "always", "never", "on_failure")
+notify_end = "on_failure"
+
+[brew]
+autoremove = true
