@@ -1,6 +1,8 @@
+{{- if lookPath "colima" }}
 # Checks that colima is actually running before trying to update it
 [misc]
 disable = ["colima"]
 
 [commands]
 "Colima runtime" = "colima status >/dev/null 2>&1 && colima update || true"
+{{ end }}

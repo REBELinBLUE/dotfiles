@@ -1,0 +1,10 @@
+{{- if lookPath "nvm" }}
+[commands]
+"Node LTS" = "~/.local/share/chezmoi/macos/updates/node-lts.sh"
+{{ end}}
+
+{{- if lookPath "node" }}
+# FIXME: Why are we disabling node, and is it only needed if nvm is installed?
+[misc]
+disable = ["node"]
+{{ end }}

@@ -1,0 +1,6 @@
+{{- if lookPath "aws-vault" }}
+# Clear aws-vault credentials before running Topgrade so that brew upgrading aws-vault
+# does not cause keychain prompting for approval to allow access to stored temporary tokens
+[pre_commands]
+"Clear aws-vault credentials" = "aws-vault clear || true"
+{{ end }}

@@ -30,6 +30,7 @@ Documents/
 .config/tvnamer/
 {{ end }}
 
+# Files only created on linux machines
 {{ if ne .machine "server" }}
 .ssh/authorized_keys
 {{ end }}

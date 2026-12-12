@@ -1,2 +1,5 @@
+{{- if lookPath "httpie" }}
+# Get a list of installed HTTPie plugins and upgrades them
 [commands]
 "HTTPie Plugins" = "httpie cli plugins list | grep -E '^\\w+-' | awk '{print $1}' | xargs -I {} httpie cli plugins upgrade {}"
+{{ end }}

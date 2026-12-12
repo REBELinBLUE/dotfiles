@@ -1,0 +1,8 @@
+{{- if eq .chezmoi.os "darwin" -}}
+# On macOS topgrade is installed via homebrew so disable self update
+[misc]
+disable = ["self_update"]
+
+[brew]
+autoremove = true
+{{- end }}
