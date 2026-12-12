@@ -6,9 +6,8 @@ disable = [
     "jetbrains_phpstorm", 
     "jetbrains_idea", 
     "jetbrains_datagrip",
-    "vscode", # would this conflict with extensions managed via setting sync or brew?
-    "gem", # What is installing gems now days?
-    "ruby_gems", # Unknown
+    # would this conflict with extensions managed via setting sync or brew?
+    "vscode",
     "mas", # Not an admin user
     "containers" # causes allows alway dialog maybe
 ]
