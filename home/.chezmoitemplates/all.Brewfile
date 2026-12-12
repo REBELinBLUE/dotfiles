@@ -8,7 +8,6 @@ tap 'warrensbox/tap', trusted: true
 #tap 'alehouse/homebrew-unofficial'
 #tap 'wagoodman/dive', trusted: true
 #tap 'derailed/k9s', trusted: true
-#tap 'thecasualcoder/stable'
 #tap "alehouse/unofficial", trusted: true
 #tap "arttor/tap", trusted: true
 #tap 'fairwindsops/tap', trusted: true
@@ -380,11 +379,6 @@ mas 'iA Writer', id: 775737590
 mas 'SnippetsLab', id: 1006087419
 mas 'reMarkable', id: 1276493162
 mas 'Unclutter', id: 577085396
-mas 'My Movies 3 - Movie & TV', id: 6762447508
-mas 'MoneyWiz', id: 1511185140
-mas 'Cardhop', id: 1290358394
-mas 'GarageBand', id: 682658836
-mas 'iMovie', id: 408981434
 
 mas 'Keynote', id: 361285480
 mas 'Numbers', id: 361304891

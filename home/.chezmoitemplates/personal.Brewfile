@@ -32,3 +32,8 @@ mas 'NordVPN', id: 905953485
 mas 'WireGuard', id: 1451685025
 mas 'Infuse', id: 1136220934
 mas 'Crouton', id: 1461650987
+mas 'My Movies 3 - Movie & TV', id: 6762447508
+mas 'MoneyWiz', id: 1511185140
+mas 'Cardhop', id: 1290358394
+mas 'GarageBand', id: 682658836
+mas 'iMovie', id: 408981434
