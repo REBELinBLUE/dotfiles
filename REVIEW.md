@@ -71,7 +71,6 @@ No secrets found in tracked files or git history.
 - [ ] **Cleanup `rm -I` doesn't prompt for a single file** (`run_onchange_before_01-cleanup.sh.tmpl:67`), contrary to README. Use `rm -ri` or an explicit prompt.
 - [ ] **run_after link scripts skipped on first apply of a fresh Mac**: their `stat` checks run at render time, before `brew bundle`. Needs a second apply; document or move checks into shell.
 - [ ] **Composer token visible in `ps`** (`dot_composer/modify_private_auth.json.tmpl:8`): pass via env and use `env.TOKEN` in jq.
-- [ ] **`topgrade.toml` not ignored on Linux**: its `[commands]` run `macos/updates/*.sh`. Add `.config/topgrade.toml` to the non-darwin ignore list.
 - [ ] **Git config**:
   - `core.precomposeunicode = false` (line 87) contradicts its comment; set `true` or drop.
   - SSH signing without `gpg.ssh.allowedSignersFile` (lines 58-65): `verify-commit` fails.

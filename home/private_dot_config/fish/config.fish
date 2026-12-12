@@ -9,10 +9,13 @@ if status is-interactive
         function starship_transient_prompt_func
             starship module character $argv
         end
+
         # function starship_transient_rprompt_func
         #     starship prompt --profile transient_right $argv
         # end
+
         starship init fish | source
+
         if test "$TERM_PROGRAM" = vscode
             # VS Code's shell integration wraps fish_prompt without passing on
             # its arguments, so fish's --final-rendering never reaches Starship.
