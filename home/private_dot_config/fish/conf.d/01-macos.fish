@@ -5,26 +5,26 @@ else
     set -xg EDITOR "nano -w"
 end
 
+# Set the session ssh-agent socket path
+# https://www.1password.dev/ssh/agent/compatibility#agent-configuration-with-ssh_auth_sock
+if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+    set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+end
 
 # Homebrew options from brew shellenv
 set -xg HOMEBREW_PREFIX "/opt/homebrew"
 set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
 
-# if test -n "$MANPATH"; 
-#     set --global --export MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH");
-# end;
-
-# if not set --query INFOPATH; 
-#     set INFOPATH '';
-# end;
-# set --global --export INFOPATH "/opt/homebrew/share/info" $INFOPATH;
-
-# Set the session ssh-agent socket path
-# https://www.1password.dev/ssh/agent/compatibility#agent-configuration-with-ssh_auth_sock
-if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-    set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+if test -n "$MANPATH" 
+    set --xg MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH")
 end
+
+if not set --query INFOPATH;
+    set INFOPATH ''
+end
+
+set -xg INFOPATH "$HOMEBREW_PREFIX/share/info" $INFOPATH
 
 if test -e "$HOMEBREW_PREFIX/opt/openjdk@21"
     set -xg JAVA_HOME $HOMEBREW_PREFIX/opt/openjdk@21
@@ -70,9 +70,7 @@ fish_add_path --global --path --move \
         $HOMEBREW_PREFIX/opt/gnu-which/libexec/gnubin \
         $HOMEBREW_PREFIX/opt/make/libexec/gnubin \
         $HOMEBREW_PREFIX/opt/gnu-getopt/bin \
-        $HOMEBREW_PREFIX/opt/grep/libexec/gnubin \
-        $HOMEBREW_PREFIX/opt/mysql-client@8.4/bin \
-        $HOMEBREW_PREFIX/opt/libpq@16/bin
+        $HOMEBREW_PREFIX/opt/grep/libexec/gnubin
 
 # MANPATH is deliberately left unset. When it is unset, macOS man (/usr/bin/man,
 # search_path) builds the search path from PATH: for each entry it uses
