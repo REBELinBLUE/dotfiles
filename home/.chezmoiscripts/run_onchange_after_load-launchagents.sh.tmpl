@@ -1,0 +1,17 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# com.1password.SSH_AUTH_SOCK.plist: {{ include "private_Library/LaunchAgents/com.1password.SSH_AUTH_SOCK.plist.tmpl" | sha256sum }}
+
+set -euo pipefail
+
+ID="com.1password.SSH_AUTH_SOCK"
+PLIST="$HOME/Library/LaunchAgents/$ID.plist"
+DOMAIN="gui/$(id -u)"
+
+# Unload if currently running (ignore errors if not loaded yet)
+launchctl bootout "$DOMAIN/$ID" 2>/dev/null || true
+launchctl enable "$DOMAIN/$ID"
+
+# Load the updated LaunchAgent
+launchctl bootstrap "$DOMAIN" "$PLIST"
+{{- end -}}
