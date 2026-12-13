@@ -26,6 +26,11 @@ end
 
 set -xg INFOPATH "$HOMEBREW_PREFIX/share/info" $INFOPATH
 
+set HOMEBREW_COMMAND_NOT_FOUND_HANDLER $HOMEBREW_PREFIX/Library/Homebrew/command-not-found/handler.fish
+if test -f $HOMEBREW_COMMAND_NOT_FOUND_HANDLER
+  source $HOMEBREW_COMMAND_NOT_FOUND_HANDLER
+end
+
 if test -e "$HOMEBREW_PREFIX/opt/openjdk@21"
     set -xg JAVA_HOME $HOMEBREW_PREFIX/opt/openjdk@21
 end
