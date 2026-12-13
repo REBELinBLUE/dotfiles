@@ -1,3 +1,4 @@
+{{- if lookPath "nvm" }}
 #!/usr/bin/env bash
 # Install the latest Node LTS via nvm when a newer one is released,
 # carrying global npm packages over from the previous LTS.
@@ -22,3 +23,4 @@ fi
 
 # Stable path to the default version's bin for PATH (see fish 00-exports)
 ln -sfn "$NVM_DIR/versions/node/$(nvm version default)" "$NVM_DIR/default"
+{{- end -}}
