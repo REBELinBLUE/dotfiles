@@ -7,9 +7,9 @@ end
 
 # Set the session ssh-agent socket path
 # https://www.1password.dev/ssh/agent/compatibility#agent-configuration-with-ssh_auth_sock
-if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-    set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-end
+# if test -e "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+#     set -xg SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+# end
 
 # Homebrew options from brew shellenv
 set -xg HOMEBREW_PREFIX "/opt/homebrew"
