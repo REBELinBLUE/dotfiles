@@ -6,7 +6,7 @@ set -uo pipefail
 RELEASE_URL="https://github.com/starship/starship/releases/latest"
 INSTALL_URL="https://starship.rs/install.sh"
 
-CURRENT=$(starship --version | awk 'NR==1 {print $2}')
+CURRENT=$(starship --version | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+'
 LATEST=$(curl -sIL -o /dev/null -w '%{url_effective}' "$RELEASE_URL" | sed 's|.*/v||')
 
 if [ -n "$LATEST" ] && [ "$CURRENT" != "$LATEST" ]; then
