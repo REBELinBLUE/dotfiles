@@ -1,0 +1,4 @@
+{{- if eq .machine "server" -}}
+[commands]
+"Starship" = "curl -fsSL https://starship.rs/install.sh | sh -s -- -y"
+{{- end -}}
