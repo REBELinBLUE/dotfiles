@@ -4,13 +4,13 @@
 
 set -euo pipefail
 
-ID="com.1password.SSH_AUTH_SOCK"
-PLIST="$HOME/Library/LaunchAgents/$ID.plist"
+LABEL="com.1password.SSH_AUTH_SOCK"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 DOMAIN="gui/$(id -u)"
 
 # Unload if currently running (ignore errors if not loaded yet)
-launchctl bootout "$DOMAIN/$ID" 2>/dev/null || true
-launchctl enable "$DOMAIN/$ID"
+launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true
+launchctl enable "$DOMAIN/$LABEL"
 
 # Load the updated LaunchAgent
 launchctl bootstrap "$DOMAIN" "$PLIST"
