@@ -69,5 +69,10 @@ for path in ${paths_to_remove[@]+"${paths_to_remove[@]}"}; do
     fi
 done
 
+if ! brew bundle cleanup --file=~/.Brewfile > /dev/null; then
+    e_warning 'Unlisted Homebrew packages found.'
+    brew bundle cleanup --file=~/.Brewfile < /dev/null || true
+fi
+
 e_success "Cleanup complete"
 {{ end -}}
