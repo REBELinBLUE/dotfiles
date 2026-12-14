@@ -24,6 +24,6 @@ nvm alias default 'lts/*' || fail "setting the default alias failed"
 default_version="$(nvm version default)"
 [ "$default_version" != "N/A" ] || fail "no default Node version found"
 
-# Stable path to the default version's bin for PATH (see fish 00-exports)
+# Stable path to the default version's bin for PATH (see fish conf.d/01-macos.fish)
 ln -sfn "$NVM_DIR/versions/node/$default_version" "$NVM_DIR/default"
 {{ end -}}

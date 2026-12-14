@@ -62,7 +62,7 @@ No secrets found in tracked files or git history.
 - [ ] **`printf` with user text as format** (`conf.d/helpers.fish:5`, `old-stuff/scripts/utils/utils.sh`): use `printf '➜ %s\n'`.
 - [ ] **`grc.fish:8`**: `head`/`tail` have no grc config, so only overhead; comment at line 6 ("conf.d runs before config.fish sets PATH") is stale now PATH is set in `conf.d/01-macos.fish`.
 - [ ] **1Password `plugins.sh`** (`config.fish:35-36`) would override `functions/aws.fish` if an aws plugin were ever added.
-- [ ] **Startup caching**: starship init (~30ms, `config.fish:17`) and dircolors (~7ms, `conf.d/00-defaults.fish:14`) run every start; could cache.
+- [x] **Startup caching**: starship init (~30ms, `config.fish`) and dircolors (~7ms, `conf.d/99-dircolors.fish`) are now cached in `~/.cache/fish/`, rebuilt when the starship binary or `~/.dircolors` is newer than the cache.
 
 ## Not yet managed: suggested additions
 

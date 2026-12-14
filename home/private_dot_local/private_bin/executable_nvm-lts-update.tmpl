@@ -20,5 +20,5 @@ else
     nvm install --lts --latest-npm --reinstall-packages-from="$current" || exit 1
 fi
 
-# Stable path to the default version's bin for PATH (see fish 00-exports)
+# Stable path to the default version's bin for PATH (see fish conf.d/01-macos.fish)
 ln -sfn "$NVM_DIR/versions/node/$(nvm version default)" "$NVM_DIR/default"

@@ -1,4 +1,4 @@
-# Exports and abbreviations load from conf.d (00-exports.fish, abbr.fish) before this file
+# Exports and abbreviations load from conf.d (00-defaults.fish, 01-macos.fish or 01-server.fish, abbr.fish) before this file
 
 set -g fish_greeting
 
@@ -14,7 +14,14 @@ if status is-interactive
         #     starship prompt --profile transient_right $argv
         # end
 
-        starship init fish | source
+        # Cache the init script (~30ms to generate); rebuild when the starship
+        # binary is newer than the cache, e.g. after brew upgrade
+        set -l starship_cache $HOME/.cache/fish/starship_init.fish
+        if not test -s $starship_cache; or test (command -s starship) -nt $starship_cache
+            mkdir -p (path dirname $starship_cache)
+            starship init fish --print-full-init >$starship_cache
+        end
+        source $starship_cache
 
         if test "$TERM_PROGRAM" = vscode
             # VS Code's shell integration wraps fish_prompt without passing on
