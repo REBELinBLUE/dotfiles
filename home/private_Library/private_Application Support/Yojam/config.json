@@ -213,7 +213,7 @@
       "urlNormalization" : "none"
     },
     {
-      "enabled" : false,
+      "enabled" : true,
       "id" : "A0000000-0000-0000-0000-000000000004",
       "isRegex" : true,
       "lastModifiedAt" : 809348191.829542,
@@ -227,44 +227,9 @@
     }
   ],
   "globalUTMStripping" : true,
-  "iCloudSync" : true,
+  "iCloudSync" : false,
   "launchAtLogin" : false,
-  "learnedDomainPreferences" : {
-    "+447789306246" : {
-      "47700AD9-FD3C-40D4-905B-D2DB3F587D86" : 1
-    },
-    "ablink.account.etsy.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "accounts.google.com" : {
-      "E77F55E7-F85F-4897-B331-F80452AAC62F" : 1,
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "accounts.logi.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 2
-    },
-    "deploy.rebelinblue.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "emails.kickstarter.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "github.com" : {
-      "E77F55E7-F85F-4897-B331-F80452AAC62F" : 1
-    },
-    "nonnatonda.co.uk" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "releases.1password.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "sl.dhg.myharmony.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    },
-    "www.fastmail.com" : {
-      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
-    }
-  },
+  "learnedDomainPreferences" : {},
   "periodicRescanInterval" : 1800,
   "phoneClients" : [
     {
