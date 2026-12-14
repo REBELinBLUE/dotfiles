@@ -10,40 +10,50 @@ This repository contains my dotfiles (and some other things) managed by [chezmoi
 
 This installs chezmoi and applies the repo.
 
-During install, `chezmoi init` asks on macOS whether it's the **work** or **personal** machine. Linux is always **server** and never prompts. Windows is not supported.
+During install, `chezmoi init` asks on macOS whether it's the **work** or **personal** machine, and for an admin username to use for `sudo` tasks (leave blank if your own user is an admin). Linux is always **server** and never prompts. Windows is not supported.
+
+1Password-backed files (Composer auth, Dropshare keys, Docker login etc.) are only created if the `op` CLI was installed when `chezmoi init` ran. On a fresh Mac, sign in to 1Password after the first apply and run `chezmoi init` again.
 
 On macOS it will also install homebrew and run `brew bundle`, then optionally apply macOS defaults.
 
 ## Layout
 
-Everything chezmoi manages is under `home/`, files follow a certain [naming convention](https://www.chezmoi.io/reference/target-types/) but as the scripts have additional functionality they are as follow
+Everything chezmoi manages is under `home/`, files follow a certain [naming convention](https://www.chezmoi.io/reference/target-types/) but as the scripts have additional functionality they are as follows
 
 - `.chezmoiscripts/run_after_01-hide-opt.sh.tmpl`: Hides `/opt` in Finder. Only runs when `/opt` exists and isn't already hidden
 - `.chezmoiscripts/run_after_02-docker-login.sh.tmpl`: Logs in to Docker Hub using credentials from 1Password. Only runs when the macOS keychain has no Docker Hub credential
 - `.chezmoiscripts/run_after_03-vscode-cli-symlink.sh.tmpl`: Symlinks `/usr/local/bin/code` to the VS Code CLI. Only runs when VS Code is installed and the link is missing or wrong
 - `.chezmoiscripts/run_after_04-dropshare-ffmpeg.sh.tmpl`: Symlinks `/usr/local/bin/ffmpeg-static` to Homebrew's `ffmpeg`, which Dropshare uses to convert screen recordings. Only runs when Dropshare is installed and the link is missing or wrong
 
-- `.chezmoiscripts/run_onchange_after_01-brew-insall.sh.tmpl`: Runs whenever `dot_brewfile.tmpl` changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
+- `.chezmoiscripts/run_onchange_after_01-brew-install.sh.tmpl`: Runs whenever `dot_brewfile.tmpl` or one of the Brewfiles in `.chezmoitemplates/` (`all`, `personal`, `work`) changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
 - `.chezmoiscripts/run_onchange_after_02-fisher-update.sh.tmpl`: Runs whenever `private_dot_config/fish/fish_plugins.tmpl` changes to run `fisher update`, which syncs plugins with the file: installs new ones, updates all of them and removes any no longer listed. Installs fisher itself on a new machine
 - `.chezmoiscripts/run_onchange_after_03-composer-install.sh.tmpl`: Runs whenever `dot_composer/composer.lock` changes to install new composer packages
 - `.chezmoiscripts/run_onchange_after_04-helm-plugins-install.sh.tmpl`: Runs whenever `dot_helmplugins` changes to install new helm plugins
 - `.chezmoiscripts/run_onchange_after_05-httpie-plugins-install.sh.tmpl`: Runs whenever `dot_httpieplugins` changes to install new HTTPie plugins
 - `.chezmoiscripts/run_onchange_after_06-nvm-lts-install.sh.tmpl`: Runs once to install the latest Node LTS with nvm, make it the default and symlink it to `~/.nvm/default` for the fish `PATH`. Only runs again if the script itself changes
+- `.chezmoiscripts/run_onchange_after_load-launchagents.sh.tmpl`: Runs whenever the 1Password `SSH_AUTH_SOCK` LaunchAgent changes to reload it. The agent links the 1Password SSH agent socket to launchd's `SSH_AUTH_SOCK`, so GUI apps and terminals use it
 - `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless MacGPG2 is installed
 
-
-These scripts set up the initial applications, plugins etc, or install new ones when the relevant file changes. Updates are done by Topgrade. Apart from fisher and krewfile, which sync with their files, they never remove things, see the next section
+These scripts set up the initial applications, plugins etc, or install new ones when the relevant file changes. Updates are done by Topgrade. Apart from fisher, which syncs with its file, they never remove things, see the next section
 
 ### Cleaning up
 
 When removing things from dotfiles
 
 - `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
-- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins & httpie plugins to be removed, or paths to be deleted (asks for confirmation). Fisher and krew plugins don't need adding here, just remove them from `fish_plugins.tmpl` or `dot_krewfile`
+- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins & httpie plugins to be removed, or paths to be deleted (asks for confirmation). It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only). Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
 
 ### Adding custom variables & functions to fish
 
 If `~/.config/extras.fish` exists, it will be sourced along with the other files. You can use this to add a few custom functions, or to add variables you don’t want to commit to a public repository.
+
+### Other files
+
+- `.chezmoiexternal.toml`: Clones nano syntax highlighting into `~/.local/share/nano-highlight`, refreshed weekly
+- `macos/defaults.sh`: macOS defaults, optionally applied by `install.sh`
+- `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
+- `macos/key.sh`: YubiKey/GPG key setup notes. **Resets the YubiKey's OpenPGP applet, do not run as-is** (see `REVIEW.md`)
+- `old-stuff/`: Legacy files from the old dotfiles. The cleanup script still sources its shell helpers
 
 ## TODO
 
