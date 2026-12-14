@@ -1,9 +1,6 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
-# .Brewfile: {{ include "dot_brewfile.tmpl" | sha256sum }}
-# .all.Brewfile: {{ include ".chezmoitemplates/all.Brewfile" | sha256sum }}
-# .personal.Brewfile: {{ include ".chezmoitemplates/personal.Brewfile" | sha256sum }}
-# .work.Brewfile: {{ include ".chezmoitemplates/work.Brewfile" | sha256sum }}
+# .Brewfile: {{ includeTemplate "dot_brewfile.tmpl" . | sha256sum }}
 
 set -uo pipefail
 

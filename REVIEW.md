@@ -16,14 +16,6 @@ No secrets found in tracked files or git history.
 
 ## Medium
 
-- [ ] **`cp`/`mv`/`rm` wrappers run in non-interactive fish** (`home/private_dot_config/fish/functions/{cp,mv,rm}.fish`)
-  `fish -c 'cp a b' </dev/null` prompts, returns 1 and skips the overwrite, so scripts and tools using the login shell silently fail.
-  Fix: `if status is-interactive; command cp -iv $argv; else; command cp $argv; end`.
-
-- [ ] **`ls` wrapper mangles names in pipes** (`functions/ls.fish:8`, same in `dir.fish:8`)
-  GNU ls `-F` classifies even when not a tty, so `for f in (ls)` / `ls | xargs` get `name*` and `dir/`. `-G` is `--no-group` in GNU ls, not colour.
-  Fix: `--classify=auto` instead of `-F`, drop `-G` and the redundant `path "."` default.
-
 - [ ] **Bookmarks saved with `s`/`d` are reverted by chezmoi** (`home/dot_sdirs.tmpl`)
   `~/.sdirs` is a managed template, so a bookmark saved or deleted in the shell shows as a diff and is undone by the next `chezmoi apply`. Either save bookmarks in the template, or make it a `modify_` script / `create_` file (the TODO at the top of the template) so only the shared bookmarks are enforced.
 
@@ -47,22 +39,18 @@ No secrets found in tracked files or git history.
 
 ## Low
 
-- [ ] **brew-install swallows failures** (`run_onchange_after_01-brew-install.sh.tmpl:12`): `|| echo` means a partial failure (e.g. `mas` before App Store sign-in) is recorded as done and not retried until a Brewfile changes. Exit 1 after the message, as `06-nvm-lts-install` does. (The krewfile script has gone; krew plugins are now in `all.Brewfile`.)
-- [ ] **fisher-update skips silently if fish is missing** (`run_onchange_after_02-fisher-update.sh.tmpl:9`): `command -v fish >/dev/null || exit 0` succeeds, so if `brew bundle` failed to install fish (which the brew-install item above lets through) the hash is recorded and fisher isn't bootstrapped until `fish_plugins.tmpl` changes. Print a warning and `exit 1` so the next apply retries.
-- [ ] **brew-bundle hash uses raw templates** (`run_onchange_after_01-brew-install.sh.tmpl:3-6`): it hashes the four source files, so switching `machine` doesn't re-run. Hash the rendered file instead: `{{ includeTemplate "dot_brewfile.tmpl" . | sha256sum }}` (that already covers the `.chezmoitemplates` Brewfiles).
-- [ ] **Cleanup depends on `old-stuff/`** (`run_onchange_before_01-cleanup.sh.tmpl:4`): hardcoded path; inline `e_arrow`/`e_warning`/`e_success` instead. (`macos/shells.sh` no longer sources it.)
-- [ ] **Cleanup `rm -rI` doesn't prompt for a single file** (`run_onchange_before_01-cleanup.sh.tmpl:68`): the script's PATH gets BSD `/bin/rm`, which with `-I` only asks for a directory or more than three files, contrary to README. Use `rm -ri` or an explicit prompt.
+- [x] **Cleanup depends on `old-stuff/`** (`run_onchange_before_01-cleanup.sh.tmpl:4`): hardcoded path; inline `e_arrow`/`e_warning`/`e_success` instead. (`macos/shells.sh` no longer sources it.)
 - [ ] **run_after link scripts skipped on first apply of a fresh Mac**: their `stat` checks run at render time, before `brew bundle`. Needs a second apply; document or move checks into shell.
 - [ ] **Composer token visible in `ps`** (`dot_composer/modify_private_auth.json.tmpl:9`): `--arg token` puts it on jq's command line. Export it and use `env.TOKEN` in jq.
 - [ ] **Git config**:
   - `pl` (line 198) hardcodes `master` for submodules.
-- [ ] **IDE wrappers pass relative paths** (`executable_{idea,phpstorm,datagrip}.tmpl:4`): apps launched by `open` start in `/`; make args absolute.
 - [ ] **`sleepnas`** (`executable_sleepnas.tmpl:4`): `ssh nas "sudo halt &"` can fail silently; use `ssh -t nas sudo poweroff`.
 - [ ] **`php-switch`** (`executable_php-switch.tmpl:8-10`): no argument writes an empty `~/.php_version`.
-- [ ] **`printf` with user text as format** (`conf.d/helpers.fish:5`, `old-stuff/scripts/utils/utils.sh`): use `printf '➜ %s\n'`.
+- [x] **`printf` with user text as format** (`conf.d/helpers.fish:5`, `old-stuff/scripts/utils/utils.sh`): use `printf '➜ %s\n'`.
+  Fixed in `helpers.fish` and in the cleanup script's inlined helpers. `old-stuff/` is left as is, nothing uses it now.
 - [ ] **`grc.fish:8`**: `head`/`tail` have no grc config, so only overhead; comment at line 6 ("conf.d runs before config.fish sets PATH") is stale now PATH is set in `conf.d/01-macos.fish`.
 - [ ] **1Password `plugins.sh`** (`config.fish:35-36`) would override `functions/aws.fish` if an aws plugin were ever added.
-- [x] **Startup caching**: starship init (~30ms, `config.fish`) and dircolors (~7ms, `conf.d/99-dircolors.fish`) are now cached in `~/.cache/fish/`, rebuilt when the starship binary or `~/.dircolors` is newer than the cache.
+
 
 ## Not yet managed: suggested additions
 

@@ -53,7 +53,7 @@ If `~/.config/extras.fish` exists, it will be sourced along with the other files
 - `macos/defaults.sh`: macOS defaults, optionally applied by `install.sh`
 - `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
 - `macos/key.sh`: YubiKey/GPG key setup notes. **Resets the YubiKey's OpenPGP applet, do not run as-is** (see `REVIEW.md`)
-- `old-stuff/`: Legacy files from the old dotfiles. The cleanup script still sources its shell helpers
+- `old-stuff/`: Legacy files from the old dotfiles, no longer used by anything
 
 ## TODO
 

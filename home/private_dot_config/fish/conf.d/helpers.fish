@@ -2,82 +2,50 @@
 status is-interactive; or return
 
 function e_arrow
-    printf "➜ $argv\n"
+    printf '➜ %s\n' "$argv"
 end
 
 function e_header
-    set -l normal (set_color normal)
-    set -l magenta (set_color magenta -o)
-
-    echo $magenta
-    printf "==========  %s  ==========" "$argv"
-    echo $normal
+    printf '%s\n==========  %s  ==========%s\n' (set_color magenta -o) "$argv" (set_color normal)
 end
 
 function e_error
-    set -l normal (set_color normal)
-    set -l red (set_color red)
-
-    echo -n $red
-    printf "✖ %s" "$argv"
-    echo $normal
+    printf '%s✖ %s%s\n' (set_color red) "$argv" (set_color normal)
 end
 
 function e_success
-    set -l normal (set_color normal)
-    set -l green (set_color green)
-
-    echo -n $green
-    printf "✔ %s" "$argv"
-    echo $normal
+    printf '%s✔ %s%s\n' (set_color green) "$argv" (set_color normal)
 end
 
 function e_warning
-    set -l normal (set_color normal)
-    set -l yellow (set_color yellow)
-
-    echo -n $yellow
-    printf "➜ %s" "$argv"
-    echo $normal
+    printf '%s➜ %s%s\n' (set_color yellow) "$argv" (set_color normal)
 end
 
 function e_underline
-    set -l normal (set_color normal)
-    set -l underline (set_color -u)
-
-    echo -n $underline
-    printf "%s" "$argv"
-    echo $normal
+    printf '%s%s%s\n' (set_color -u -o) "$argv" (set_color normal)
 end
 
 function e_bold
-    set -l normal (set_color normal)
-    set -l bold (set_color -o)
-
-    echo -n $bold
-    printf "%s" "$argv"
-    echo $normal
+    printf '%s%s%s\n' (set_color -o) "$argv" (set_color normal)
 end
 
 function e_note
-    set -l normal (set_color normal)
-    set -l underline (set_color -u)
     set -l note (set_color -o blue)
-
-    echo -n $underline
-    echo -n $note
-    echo -n "Note"
-    echo -n $normal
-    echo -n $note
-    printf ": %s" "$argv"
-    echo $normal
+    printf '%s%sNote%s%s: %s%s\n' (set_color -u) $note (set_color normal) $note "$argv" (set_color normal)
 end
 
 function e_tabbed
-    set -l normal (set_color normal)
-    set -l yellow (set_color yellow)
+    printf '%s%-30s%s%s\n' (set_color yellow) "$argv[1]" (set_color normal) "$argv[2]"
+end
 
-    printf "$yellow%-20s$normal%s\n" $argv[1] $argv[2]
+# Ask a y/n question; the answer is in $REPLY, test it with is_confirmed
+function seek_confirmation
+    echo
+    read -g -n 1 -P (set_color -o)"$argv"(set_color normal)" (y/n) " REPLY
+end
+
+function is_confirmed
+    string match -qr '^[Yy]$' -- "$REPLY"
 end
 
 function e_help
@@ -88,5 +56,5 @@ function e_help
     e_underline "I am underlined text - e_underline"
     e_bold "I am bold text - e_bold"
     e_note "I am a note - e_note"
-    e_tabbed "e_tabbed" "I am a tabbed item"
+    e_tabbed "I am a tabbed item" "e_tabbed"
 end

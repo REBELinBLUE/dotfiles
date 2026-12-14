@@ -1,3 +1,4 @@
+{{- if lookPath "fish" -}}
 #!/usr/bin/env bash
 # fish_plugins: {{ include "private_dot_config/fish/fish_plugins.tmpl" | sha256sum }}
 
@@ -6,8 +7,6 @@ set -euo pipefail
 {{ if eq .chezmoi.os "darwin" -}}
 export PATH="/opt/homebrew/bin:$PATH"
 {{ end -}}
-
-command -v fish >/dev/null || exit 0
 
 fish -c '
     # Bootstrap fisher on a new machine; after that it manages itself via fish_plugins
@@ -18,3 +17,4 @@ fish -c '
 
     fisher update
 '
+{{ end -}}

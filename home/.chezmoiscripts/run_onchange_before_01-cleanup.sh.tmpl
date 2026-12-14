@@ -1,7 +1,9 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/usr/bin/env bash
 
-source $HOME/.local/share/chezmoi/old-stuff/scripts/utils/utils.sh
+e_arrow() { printf '➜ %s\n' "$*"; }
+e_success() { printf '\e[32m✔ %s\e[0m\n' "$*"; }
+e_warning() { printf '\e[33m➜ %s\e[0m\n' "$*"; }
 
 set -euo pipefail
 
