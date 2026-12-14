@@ -1,0 +1,726 @@
+{
+  "activationMode" : "holdShift",
+  "browsers" : [
+    {
+      "bundleIdentifier" : "com.google.Chrome",
+      "displayName" : "Chrome",
+      "enabled" : true,
+      "id" : "E77F55E7-F85F-4897-B331-F80452AAC62F",
+      "isInstalled" : true,
+      "lastModifiedAt" : 818936971.985741,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 0,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.apple.Safari",
+      "displayName" : "Safari",
+      "enabled" : true,
+      "id" : "F6C692A8-70D6-4195-A507-2AE028ABAEA1",
+      "isInstalled" : true,
+      "lastModifiedAt" : 818936972.9056,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 1,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "org.mozilla.firefox",
+      "displayName" : "Firefox",
+      "enabled" : true,
+      "id" : "81179B90-B18D-4A0F-98DC-AE37B53D3713",
+      "isInstalled" : true,
+      "lastModifiedAt" : 818936970.924221,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 2,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    }
+  ],
+  "clipboardMonitoring" : false,
+  "debugLoggingEnabled" : false,
+  "defaultSelection" : "alwaysFirst",
+  "deletedBuiltInRuleIds" : [
+    "550E8400-E29B-41D4-A716-446655440003",
+    "550E8400-E29B-41D4-A716-446655440005",
+    "550E8400-E29B-41D4-A716-446655440006",
+    "550E8400-E29B-41D4-A716-44665544000C",
+    "550E8400-E29B-41D4-A716-44665544000D",
+    "550E8400-E29B-41D4-A716-44665544000E",
+    "550E8400-E29B-41D4-A716-44665544000F",
+    "550E8400-E29B-41D4-A716-44665544001A",
+    "550E8400-E29B-41D4-A716-44665544001B",
+    "550E8400-E29B-41D4-A716-44665544001C"
+  ],
+  "emailClients" : [
+    {
+      "bundleIdentifier" : "com.readdle.SparkDesktop",
+      "displayName" : "Spark Desktop",
+      "enabled" : true,
+      "id" : "AFC8D1DC-FCCF-45F0-82A8-8BED2288AACF",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 0,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.apple.mail",
+      "displayName" : "Mail",
+      "enabled" : true,
+      "id" : "141EF806-0273-4AF0-A82E-7596FD6FABE1",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 1,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.fastmail.mac.Fastmail",
+      "displayName" : "Fastmail",
+      "enabled" : true,
+      "id" : "13CB3BC8-D41F-467F-9D7B-B374AA3BB26A",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 2,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.googlecode.iterm2",
+      "displayName" : "iTerm2",
+      "enabled" : true,
+      "id" : "377425CA-3101-463D-A268-02100737144B",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 3,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "us.zoom.xos",
+      "displayName" : "zoom.us",
+      "enabled" : true,
+      "id" : "5126F50B-0694-42B8-B1CE-A5DB3A37C78B",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 4,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.mimestream.Mimestream",
+      "displayName" : "Mimestream",
+      "enabled" : true,
+      "id" : "EB374F6F-588D-44BC-B6DF-50001925A336",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 5,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "org.hammerspoon.Hammerspoon",
+      "displayName" : "Hammerspoon",
+      "enabled" : true,
+      "id" : "BC2C16DA-1EC1-4C1C-9587-F1F133313D30",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 6,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    }
+  ],
+  "globalRewriteRules" : [
+    {
+      "enabled" : false,
+      "id" : "A0000000-0000-0000-0000-000000000001",
+      "isRegex" : true,
+      "lastModifiedAt" : 809348193.779854,
+      "matchPattern" : "https:\/\/(www\\.)?twitter\\.com\/(.*)",
+      "name" : "Twitter to Nitter (defunct)",
+      "replacement" : "https:\/\/nitter.net\/$2",
+      "scope" : {
+        "type" : "global"
+      },
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : false,
+      "id" : "A0000000-0000-0000-0000-000000000002",
+      "isRegex" : true,
+      "lastModifiedAt" : 809348193.05999,
+      "matchPattern" : "https:\/\/(www\\.)?x\\.com\/(.*)",
+      "name" : "X.com to Nitter (defunct)",
+      "replacement" : "https:\/\/nitter.net\/$2",
+      "scope" : {
+        "type" : "global"
+      },
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : false,
+      "id" : "A0000000-0000-0000-0000-000000000003",
+      "isRegex" : true,
+      "lastModifiedAt" : 809348192.409364,
+      "matchPattern" : "https:\/\/(www\\.)?reddit\\.com\/(.*)",
+      "name" : "Reddit to Old Reddit",
+      "replacement" : "https:\/\/old.reddit.com\/$2",
+      "scope" : {
+        "type" : "global"
+      },
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : false,
+      "id" : "A0000000-0000-0000-0000-000000000004",
+      "isRegex" : true,
+      "lastModifiedAt" : 809348191.829542,
+      "matchPattern" : "https:\/\/medium\\.com\/(.*)",
+      "name" : "Medium to Scribe",
+      "replacement" : "https:\/\/scribe.rip\/$1",
+      "scope" : {
+        "type" : "global"
+      },
+      "urlNormalization" : "none"
+    }
+  ],
+  "globalUTMStripping" : true,
+  "iCloudSync" : true,
+  "launchAtLogin" : false,
+  "learnedDomainPreferences" : {
+    "+447789306246" : {
+      "47700AD9-FD3C-40D4-905B-D2DB3F587D86" : 1
+    },
+    "ablink.account.etsy.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "accounts.google.com" : {
+      "E77F55E7-F85F-4897-B331-F80452AAC62F" : 1,
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "accounts.logi.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 2
+    },
+    "deploy.rebelinblue.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "emails.kickstarter.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "github.com" : {
+      "E77F55E7-F85F-4897-B331-F80452AAC62F" : 1
+    },
+    "nonnatonda.co.uk" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "releases.1password.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "sl.dhg.myharmony.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    },
+    "www.fastmail.com" : {
+      "F6C692A8-70D6-4195-A507-2AE028ABAEA1" : 1
+    }
+  },
+  "periodicRescanInterval" : 1800,
+  "phoneClients" : [
+    {
+      "bundleIdentifier" : "com.apple.InCallService",
+      "displayName" : "MacInCallService",
+      "enabled" : true,
+      "id" : "560E76AF-A838-4B0A-A463-6FE124798DA6",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 0,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.apple.FaceTime",
+      "displayName" : "FaceTime",
+      "enabled" : true,
+      "id" : "42DC3F55-01CA-4710-B2F9-D5E6A56D6806",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 1,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.apple.mobilephone",
+      "displayName" : "Phone",
+      "enabled" : true,
+      "id" : "47700AD9-FD3C-40D4-905B-D2DB3F587D86",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 2,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "us.zoom.xos",
+      "displayName" : "zoom.us",
+      "enabled" : true,
+      "id" : "C8CFE8B0-173B-493A-AA48-68A1D4E8AE30",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 3,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    },
+    {
+      "bundleIdentifier" : "com.microsoft.teams2",
+      "displayName" : "Microsoft Teams",
+      "enabled" : true,
+      "id" : "624FE288-9BD4-4188-AEDC-51B8956168DC",
+      "isInstalled" : true,
+      "openAsNewInstance" : false,
+      "openInPrivateWindow" : false,
+      "position" : 4,
+      "rewriteRules" : [
+
+      ],
+      "source" : "autoDetected",
+      "stripUTMParams" : false
+    }
+  ],
+  "pickerDirectionOverride" : "system",
+  "pickerLayout" : "bigHorizontal",
+  "recentURLRetention" : "forever",
+  "recentURLRetentionMinutes" : 30,
+  "rules" : [
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440001",
+      "isBuiltIn" : true,
+      "matchType" : "urlContains",
+      "name" : "Zoom Meetings",
+      "pattern" : "zoom.us\/j\/",
+      "priority" : 100,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Zoom",
+      "targetBundleId" : "us.zoom.xos",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440002",
+      "isBuiltIn" : true,
+      "matchType" : "urlContains",
+      "name" : "Zoom Personal",
+      "pattern" : "zoom.us\/my\/",
+      "priority" : 101,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Zoom",
+      "targetBundleId" : "us.zoom.xos",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440004",
+      "isBuiltIn" : true,
+      "matchType" : "urlContains",
+      "name" : "Slack",
+      "pattern" : "slack.com\/archives\/",
+      "priority" : 103,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Slack",
+      "targetBundleId" : "com.tinyspeck.slackmacgap",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440007",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "Apple Music",
+      "pattern" : "music.apple.com",
+      "priority" : 106,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Music",
+      "targetBundleId" : "com.apple.Music",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440008",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "FaceTime",
+      "pattern" : "facetime.apple.com",
+      "priority" : 107,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "FaceTime",
+      "targetBundleId" : "com.apple.FaceTime",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440009",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "Apple Maps",
+      "pattern" : "maps.apple.com",
+      "priority" : 108,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Maps",
+      "targetBundleId" : "com.apple.Maps",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-44665544000B",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "Microsoft Teams",
+      "pattern" : "teams.microsoft.com",
+      "priority" : 111,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Teams",
+      "targetBundleId" : "com.microsoft.teams2",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440010",
+      "isBuiltIn" : true,
+      "matchType" : "domain",
+      "name" : "WhatsApp (wa.me)",
+      "pattern" : "wa.me",
+      "priority" : 116,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "WhatsApp",
+      "targetBundleId" : "net.whatsapp.WhatsApp",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440011",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "WhatsApp (API)",
+      "pattern" : "api.whatsapp.com",
+      "priority" : 117,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "WhatsApp",
+      "targetBundleId" : "net.whatsapp.WhatsApp",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440012",
+      "isBuiltIn" : true,
+      "matchType" : "domain",
+      "name" : "Signal",
+      "pattern" : "signal.me",
+      "priority" : 118,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Signal",
+      "targetBundleId" : "org.whispersystems.signal-desktop",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440013",
+      "isBuiltIn" : true,
+      "matchType" : "domain",
+      "name" : "Signal Group",
+      "pattern" : "signal.group",
+      "priority" : 119,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Signal",
+      "targetBundleId" : "org.whispersystems.signal-desktop",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440016",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "App Store",
+      "pattern" : "apps.apple.com",
+      "priority" : 122,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "App Store",
+      "targetBundleId" : "com.apple.AppStore",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440017",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "TestFlight",
+      "pattern" : "testflight.apple.com",
+      "priority" : 123,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "TestFlight",
+      "targetBundleId" : "com.apple.TestFlight",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "550E8400-E29B-41D4-A716-446655440018",
+      "isBuiltIn" : true,
+      "matchType" : "domainSuffix",
+      "name" : "Podcasts",
+      "pattern" : "podcasts.apple.com",
+      "priority" : 124,
+      "rewriteRules" : [
+
+      ],
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Podcasts",
+      "targetBundleId" : "com.apple.podcasts",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "451385A0-E4AA-4E36-B848-6903561A0245",
+      "isBuiltIn" : false,
+      "lastModifiedAt" : 818936396.528263,
+      "matchType" : "domainSuffix",
+      "name" : "InYourFace",
+      "pattern" : "google.com",
+      "priority" : 10,
+      "rewriteRules" : [
+
+      ],
+      "ruleCustomLaunchArgs" : "--app-id=kjgfgldnnfoeklkmfkjfagphfepbbdan --app-launch-url-for-shortcuts-menu-item=$URL",
+      "sourceAppBundleId" : "com.bluebanana-software.inyourface",
+      "sourceApps" : [
+        {
+          "bundleId" : "com.bluebanana-software.inyourface"
+        }
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Chrome",
+      "targetBrowserEntryId" : "E77F55E7-F85F-4897-B331-F80452AAC62F",
+      "targetBundleId" : "com.google.Chrome",
+      "urlNormalization" : "none"
+    },
+    {
+      "enabled" : true,
+      "id" : "6AF21C8A-1843-44FE-A097-E9519F056118",
+      "isBuiltIn" : false,
+      "lastModifiedAt" : 818936397.858543,
+      "matchType" : "domain",
+      "name" : "Google Meet",
+      "pattern" : "meet.google.com",
+      "priority" : 20,
+      "rewriteRules" : [
+
+      ],
+      "ruleCustomLaunchArgs" : "--app-id=kjgfgldnnfoeklkmfkjfagphfepbbdan --app-launch-url-for-shortcuts-menu-item=$URL",
+      "sourceApps" : [
+
+      ],
+      "stripUTMParams" : false,
+      "targetAppName" : "Chrome",
+      "targetBrowserEntryId" : "E77F55E7-F85F-4897-B331-F80452AAC62F",
+      "targetBundleId" : "com.google.Chrome",
+      "urlNormalization" : "none"
+    }
+  ],
+  "shortlinkResolutionEnabled" : false,
+  "shortlinkResolutionHosts" : [
+    "bit.ly",
+    "bl.ink",
+    "buff.ly",
+    "cutt.ly",
+    "dlvr.it",
+    "fb.me",
+    "goo.gl",
+    "is.gd",
+    "lnkd.in",
+    "ow.ly",
+    "rb.gy",
+    "rebrand.ly",
+    "shorturl.at",
+    "t.co",
+    "t.ly",
+    "tiny.cc",
+    "tinyurl.com"
+  ],
+  "shortlinkResolutionMode" : "exactHostHTTPAndHTTPS",
+  "soundEffects" : false,
+  "suppressedClipboardDomains" : [
+
+  ],
+  "utmStripList" : [
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_term",
+    "utm_content",
+    "utm_cid",
+    "utm_reader",
+    "utm_name",
+    "utm_social",
+    "utm_social-type",
+    "fbclid",
+    "gclid",
+    "gclsrc",
+    "dclid",
+    "gbraid",
+    "wbraid",
+    "msclkid",
+    "twclkid",
+    "li_fat_id",
+    "mc_cid",
+    "mc_eid",
+    "_hsenc",
+    "_hsmi",
+    "hsCtaTracking",
+    "oly_enc_id",
+    "oly_anon_id",
+    "__s",
+    "vero_id",
+    "ref",
+    "ref_",
+    "referrer",
+    "source"
+  ],
+  "version" : 6,
+  "verticalThreshold" : 8
+}
