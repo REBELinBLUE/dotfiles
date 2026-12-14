@@ -9,6 +9,8 @@
 {{- end -}}
 
 {{- if ne .chezmoi.os "windows" -}}
+lessInteractive = true
+
 [data]
     machine = {{ $machine | quote }}
     adminUser = {{ $adminUser | quote }}
