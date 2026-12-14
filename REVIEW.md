@@ -100,7 +100,7 @@ Checked and not worth adding: `~/.config/pgcli/config` (identical to pgcli 4.7.1
 
 ## Resolved since 2026-12-09
 
-- `marks.fish` rewritten to parse `$SDIRS` in fish (`string match`) rather than sourcing it via `sed`/`env`/`cut`: no `sed -i=''` (so no `~/.sdirs=` backup), saves no longer glue onto a last line without a newline, `my_proj`-style names and prefix checks work, `list_bookmarks` only shows `DIR_` bookmarks, completions are evaluated when shown so deleted bookmarks disappear, and `touch` only runs if the file is missing. Load time about 41ms to 3ms.
+- `marks.fish` rewritten to parse `$SDIRS` in fish (`string match`) rather than sourcing it via `sed`/`env`/`cut`: no `sed -i=''` (so no `~/.sdirs=` backup), saves no longer glue onto a last line without a newline, `my_proj`-style names and prefix checks work, `list_bookmarks` only shows `DIR_` bookmarks, completions are evaluated when shown so deleted bookmarks disappear, and `touch` only runs if the file is missing. Load time about 41ms to 3ms. Since replaced by the upstream `techwizrd/fishmarks` Fisher plugin, which now does the same; only `open_bookmark`/`o` is kept locally (`functions/`, `completions/`).
 
 - `SSH_AUTH_SOCK` override: fish no longer sets it; the `com.1password.SSH_AUTH_SOCK` LaunchAgent links the 1Password socket to launchd's instead, so a forwarded agent over SSH is left alone.
 - macOS-only exports deployed on Linux: moved to `conf.d/01-macos.fish` (only the locale remains, see Medium).
