@@ -25,7 +25,7 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 - `.chezmoiscripts/run_after_03-vscode-cli-symlink.sh.tmpl`: Symlinks `/usr/local/bin/code` to the VS Code CLI. Only runs when VS Code is installed and the link is missing or wrong
 - `.chezmoiscripts/run_after_04-dropshare-ffmpeg.sh.tmpl`: Symlinks `/usr/local/bin/ffmpeg-static` to Homebrew's `ffmpeg`, which Dropshare uses to convert screen recordings. Only runs when Dropshare is installed and the link is missing or wrong
 
-- `.chezmoiscripts/run_onchange_after_01-brew-install.sh.tmpl`: Runs whenever `dot_brewfile.tmpl` or one of the Brewfiles in `.chezmoitemplates/` (`all`, `personal`, `work`) changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
+- `.chezmoiscripts/run_onchange_after_01-brew-install.sh.tmpl`: Runs whenever `dot_Brewfile.tmpl` or one of the Brewfiles in `.chezmoitemplates/` (`all`, `personal`, `work`) changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
 - `.chezmoiscripts/run_onchange_after_02-fisher-update.sh.tmpl`: Runs whenever `private_dot_config/fish/fish_plugins.tmpl` changes to run `fisher update`, which syncs plugins with the file: installs new ones, updates all of them and removes any no longer listed. Installs fisher itself on a new machine
 - `.chezmoiscripts/run_onchange_after_03-composer-install.sh.tmpl`: Runs whenever `dot_composer/composer.lock` changes to install new composer packages
 - `.chezmoiscripts/run_onchange_after_04-helm-plugins-install.sh.tmpl`: Runs whenever `dot_helmplugins` changes to install new helm plugins

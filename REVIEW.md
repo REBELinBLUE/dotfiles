@@ -1,6 +1,6 @@
 # Repo review: open items
 
-Review done 2026-12-09 by Opus 5.5, re-checked against the code 2026-12-14 (after the signing-key commits)
+Review done 2026-12-09 by Opus 5.5.
 
 No secrets found in tracked files or git history.
 
@@ -27,11 +27,7 @@ No secrets found in tracked files or git history.
   - `remove` with a path relative to the repo root skips `sync_back_includes` (line 562), so changed `.envrc` etc. are lost. Resolve the path from `git worktree list --porcelain` first.
   - `move -f x y` takes `-f` as the path (`cmd_move`, lines 493-509; completion offers `-f`). Parse options like `cmd_remove` does.
   - No check for a bare `.bare` setup (`repo_root`, lines 170-180), so in a normal clone it creates worktrees inside the working tree. Require `basename "$common_dir"` = `.bare`.
-  - Completion declares `--from=` style but script only accepts `--from <ref>`. Stale comment at `completions/worktree.fish:1`.
-
-- [ ] **`macos/defaults.sh` stops partway on a fresh Mac** (lines 162-165, 291)
-  `PlistBuddy Set` fails when the key or plist doesn't exist yet; `set -e` skips the rest. `killall Dock Finder SystemUIServer` fails if one isn't running.
-  Fix: `Set ... || Add ...`, `killall ... || true`.
+  - Stale comment at `completions/worktree.fish:1` ("worktree function (scripts/worktree.sh)"; it's now `~/.local/bin/worktree`). The earlier `--from=` vs `--from <ref>` mismatch couldn't be confirmed: the completion now uses `-l from -r` and handles `--from <ref>` itself.
 
 - [ ] **`00-defaults.fish` sets a locale the server may not have** (`conf.d/00-defaults.fish:3-5`)
   The macOS-only parts (Homebrew, `nvm_prefix`, `EDITOR`) have moved to `01-macos.fish`, which is ignored off macOS. `en_GB.UTF-8` is still set everywhere and may not be generated on the server.
@@ -39,18 +35,13 @@ No secrets found in tracked files or git history.
 
 ## Low
 
-- [x] **Cleanup depends on `old-stuff/`** (`run_onchange_before_01-cleanup.sh.tmpl:4`): hardcoded path; inline `e_arrow`/`e_warning`/`e_success` instead. (`macos/shells.sh` no longer sources it.)
-- [ ] **run_after link scripts skipped on first apply of a fresh Mac**: their `stat` checks run at render time, before `brew bundle`. Needs a second apply; document or move checks into shell.
 - [ ] **Composer token visible in `ps`** (`dot_composer/modify_private_auth.json.tmpl:9`): `--arg token` puts it on jq's command line. Export it and use `env.TOKEN` in jq.
 - [ ] **Git config**:
   - `pl` (line 198) hardcodes `master` for submodules.
 - [ ] **`sleepnas`** (`executable_sleepnas.tmpl:4`): `ssh nas "sudo halt &"` can fail silently; use `ssh -t nas sudo poweroff`.
 - [ ] **`php-switch`** (`executable_php-switch.tmpl:8-10`): no argument writes an empty `~/.php_version`.
-- [x] **`printf` with user text as format** (`conf.d/helpers.fish:5`, `old-stuff/scripts/utils/utils.sh`): use `printf '➜ %s\n'`.
-  Fixed in `helpers.fish` and in the cleanup script's inlined helpers. `old-stuff/` is left as is, nothing uses it now.
-- [ ] **`grc.fish:8`**: `head`/`tail` have no grc config, so only overhead; comment at line 6 ("conf.d runs before config.fish sets PATH") is stale now PATH is set in `conf.d/01-macos.fish`.
-- [ ] **1Password `plugins.sh`** (`config.fish:35-36`) would override `functions/aws.fish` if an aws plugin were ever added.
-
+- [ ] **1Password `plugins.sh`** (`config.fish:42-43`) would override `functions/aws.fish` if an aws plugin were ever added.
+- [ ] **`fish_plugins.tmpl`**: fisher rewrites it, expect drift.
 
 ## Not yet managed: suggested additions
 
@@ -60,11 +51,8 @@ Checked 2026-12-14 against `chezmoi unmanaged` on the work Mac.
 - [ ] **`~/.myclirc`**: the only changed setting is `table_format = ascii` (everything else is mycli's default or a newer setting left at its default; `[favorite_queries]` is empty). `[alias_dsn]` has 14 connections (incl. `nonprod_root`, `sec_root`), all with passwords in the DSN, so it can't be committed as is. Options:
   - Template it from 1Password: `dot_myclirc.tmpl` with `[main] table_format = ascii`, and the `[alias_dsn]` section inside `{{ if .secrets.onePasswordInstalled }}` with each line as `nonprod = {{ onepasswordRead .secrets.mycliNonprodDsn .secrets.onePasswordAccount }}` (or keep the DSN without the password in the template and read only the password). Add the `op://` references to `[data.secrets]` in `.chezmoi.toml.tmpl`, and ignore `.myclirc` outside the work machine. As a templated file chezmoi owns it, so new aliases go in the template, not the live file.
   - Or keep connections out of the file: a two-line `dot_myclirc` with just `table_format = ascii`, and passwords from mycli's `password_sources` (keychain via `use_keyring`, Vault, or a mysql login path) so the DSNs carry no passwords.
-  - Either way, `~/.myclirc` is currently `rwxr-xr-x`: `chmod 600` (chezmoi would apply this as `private_dot_myclirc`)
-  - [ ] **`fish_plugins.tmpl`**: fisher rewrites it, expect drift.
-.
+  - Either way, `~/.myclirc` is currently `rwxr-xr-x`: `chmod 600` (chezmoi would apply this as `private_dot_myclirc`).
 - [ ] **`~/.docker/daemon.json`**: `default-address-pools` (`10.10.0.0/16`, size 24), awkward to rediscover when Docker networks clash with a VPN. Add as `dot_docker/daemon.json`; `.docker/` is already ignored off macOS.
-- [ ] **`~/.zprofile`**: one line, `eval "$(/opt/homebrew/bin/brew shellenv)"`, so zsh login shells find Homebrew on a fresh Mac.
 - [ ] **`~/Library/Services/Claude - {ask,codeHere,send}.workflow`**: Quick Actions; add only if they were made by hand rather than installed by an app.
 - [ ] **`~/.config/gitup/bookmarks`**: only if GitUp is still in use.
 
