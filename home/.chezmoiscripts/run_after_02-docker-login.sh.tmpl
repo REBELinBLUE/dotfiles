@@ -1,5 +1,5 @@
 {{- /* Rendered only when the keychain has no Docker Hub credential; an empty script is skipped by apply and diff */ -}}
-{{- if and (eq .chezmoi.os "darwin") .secrets.onePasswordInstalled (lookPath "docker-credential-osxkeychain") -}}
+{{- if and (eq .chezmoi.os "darwin") (lookPath "op") (lookPath "docker-credential-osxkeychain") -}}
 {{- if not (hasKey (output "docker-credential-osxkeychain" "list" | fromJson) "https://index.docker.io/v1/") -}}
 #!/bin/bash
 # Log in to Docker Hub with credentials from 1Password

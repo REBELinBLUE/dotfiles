@@ -1,7 +1,7 @@
 [user]
     name = Stephen Ball
     email = stephen@rebelinblue.com
-{{- if .secrets.onePasswordInstalled }}
+{{- if lookPath "op" }}
     signingkey = {{ onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount | trim }}
 {{- end }}
 
@@ -65,7 +65,7 @@
     allowedSignersFile = ~/.ssh/allowed_signers
 
 [commit]
-    gpgsign = {{ .secrets.onePasswordInstalled }}
+    gpgsign = {{ lookPath "op" | ne "" }}
 
 [core]
     fsmonitor = true
@@ -151,8 +151,8 @@
     autocorrect = prompt
 
 [tag]
-    forceSignAnnotated = {{ .secrets.onePasswordInstalled }}
-    gpgsign = {{ .secrets.onePasswordInstalled }}
+    forceSignAnnotated = {{ lookPath "op" | ne "" }}
+    gpgsign = {{ lookPath "op" | ne "" }}
 
 [branch]
     sort = -committerdate

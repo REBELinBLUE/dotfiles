@@ -49,10 +49,6 @@ No secrets found in tracked files or git history.
   Fix: only set it if `locale -a` lists it, or move it to `01-macos.fish` / `01-server.fish`.
 
 
-- [ ] **`onePasswordInstalled` is fixed at `chezmoi init` time** (`home/.chezmoi.toml.tmpl:11`)
-  `lookPath "op"` runs when the config is generated and the result is stored in the chezmoi config file. On a fresh Mac `op` isn't installed at init, so it's stored as `false` and stays `false` after `01-brew-install` installs `op`: the secret files never appear until `chezmoi init` is re-run.
-  Now documented in the README and noted in a comment at line 10. Proper fix: call `lookPath "op"` in the templates themselves (e.g. a `.chezmoitemplates` partial).
-
 - [ ] **Fisher is never installed on Linux** (`run_onchange_after_02-fisher-update.sh.tmpl:1`)
   The whole script is inside `{{ if eq .chezmoi.os "darwin" }}`, so on Linux it renders empty and chezmoi skips it. `fish_plugins.tmpl` still lists `jorgebucaran/fisher`, `decors/fish-colored-man` and `techwizrd/fishmarks` for every OS, so a server gets the plugin list but no fisher and no plugins: no `s`/`g`/`p`/`d`/`l` bookmarks now that the local `marks.fish` is gone.
   Fix: drop the darwin wrapper and only prepend `/opt/homebrew/bin` to `PATH` on darwin.

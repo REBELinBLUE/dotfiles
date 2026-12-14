@@ -1,4 +1,4 @@
-{{- if .secrets.onePasswordInstalled -}}
+{{- if lookPath "op" -}}
 #!/bin/bash
 
 set -euo pipefail

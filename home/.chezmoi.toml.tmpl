@@ -3,12 +3,9 @@
 {{- else -}}
 {{- $machine := "server" -}}
 {{- $adminUser := "" -}}
-{{- $onePasswordInstalled := false -}}
 {{- if eq .chezmoi.os "darwin" -}}
 {{-   $machine = promptChoiceOnce . "machine" "Machine type" (list "work" "personal") "personal" -}}
 {{-   $adminUser = promptStringOnce . "adminUser" "Admin username for sudo tasks (blank if your own user is an admin)" -}}
-{{- /* This does mean chezmoi init will need to be run again when the op CLI is installed */ -}}
-{{-   $onePasswordInstalled = lookPath "op" | ne "" -}}
 {{- end -}}
 
 {{- if ne .chezmoi.os "windows" -}}
@@ -19,7 +16,6 @@
 {{ if eq .chezmoi.os "darwin" -}}
 [data.secrets]
     # 1Password vault references 
-    onePasswordInstalled = {{ $onePasswordInstalled }}
     onePasswordAccount = "my.1password.com"
     composerGithubToken = "op://Private/Github/OTHER TOKENS/Composer"
     dropsharePrivateKey = "op://Private/Dropshare Auth Key/private key"
