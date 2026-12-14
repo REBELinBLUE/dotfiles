@@ -48,14 +48,6 @@ No secrets found in tracked files or git history.
   The macOS-only parts (Homebrew, `nvm_prefix`, `EDITOR`) have moved to `01-macos.fish`, which is ignored off macOS. `en_GB.UTF-8` is still set everywhere and may not be generated on the server.
   Fix: only set it if `locale -a` lists it, or move it to `01-macos.fish` / `01-server.fish`.
 
-
-- [ ] **Fisher is never installed on Linux** (`run_onchange_after_02-fisher-update.sh.tmpl:1`)
-  The whole script is inside `{{ if eq .chezmoi.os "darwin" }}`, so on Linux it renders empty and chezmoi skips it. `fish_plugins.tmpl` still lists `jorgebucaran/fisher`, `decors/fish-colored-man` and `techwizrd/fishmarks` for every OS, so a server gets the plugin list but no fisher and no plugins: no `s`/`g`/`p`/`d`/`l` bookmarks now that the local `marks.fish` is gone.
-  Fix: drop the darwin wrapper and only prepend `/opt/homebrew/bin` to `PATH` on darwin.
-
-- [ ] **`dot_dircolors` has no modern TERM entries** (lines 30-69)
-  tmux, Ghostty, kitty, alacritty, wezterm get empty `LS_COLORS`. Add `TERM *color*`, `TERM tmux*`, `TERM xterm*`, `TERM alacritty`, `TERM wezterm`, `COLORTERM ?*`.
-
 ## Low
 
 - [ ] **brew-install swallows failures** (`run_onchange_after_01-brew-install.sh.tmpl:12`): `|| echo` means a partial failure (e.g. `mas` before App Store sign-in) is recorded as done and not retried until a Brewfile changes. Exit 1 after the message, as `06-nvm-lts-install` does. (The krewfile script has gone; krew plugins are now in `all.Brewfile`.)
