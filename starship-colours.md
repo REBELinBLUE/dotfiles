@@ -1,8 +1,7 @@
 # Starship prompt: matching the Afterglow terminal theme
 
 Notes on recolouring `home/private_dot_config/starship.toml` to match the
-iTerm [Afterglow theme](https://github.com/YabataDesign/afterglow-itermcolors)
-(a copy is in `old-stuff/prefs/Afterglow.itermcolors`). chezmoi installs it as
+iTerm [Afterglow theme](https://github.com/YabataDesign/afterglow-itermcolors). chezmoi installs it as
 `~/.config/starship.toml`, Starship's default config, so edits show after
 `chezmoi apply`.
 

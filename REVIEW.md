@@ -41,9 +41,6 @@ No secrets found in tracked files or git history.
   `PlistBuddy Set` fails when the key or plist doesn't exist yet; `set -e` skips the rest. `killall Dock Finder SystemUIServer` fails if one isn't running.
   Fix: `Set ... || Add ...`, `killall ... || true`.
 
-- [ ] **Global git ignore hides real files** (`home/private_dot_config/private_git/ignore:15-30`)
-  `*.sql`, `*.jar` (incl. `gradle-wrapper.jar`), `*.zip`, `*.gz`, `*.phar`, `*.log`. Keep only OS/editor junk globally.
-
 - [ ] **`00-defaults.fish` sets a locale the server may not have** (`conf.d/00-defaults.fish:3-5`)
   The macOS-only parts (Homebrew, `nvm_prefix`, `EDITOR`) have moved to `01-macos.fish`, which is ignored off macOS. `en_GB.UTF-8` is still set everywhere and may not be generated on the server.
   Fix: only set it if `locale -a` lists it, or move it to `01-macos.fish` / `01-server.fish`.
@@ -66,14 +63,6 @@ No secrets found in tracked files or git history.
 - [ ] **`grc.fish:8`**: `head`/`tail` have no grc config, so only overhead; comment at line 6 ("conf.d runs before config.fish sets PATH") is stale now PATH is set in `conf.d/01-macos.fish`.
 - [ ] **1Password `plugins.sh`** (`config.fish:35-36`) would override `functions/aws.fish` if an aws plugin were ever added.
 - [ ] **Startup caching**: starship init (~30ms, `config.fish:17`) and dircolors (~7ms, `conf.d/00-defaults.fish:14`) run every start; could cache.
-- [ ] **`dot_nanorc.tmpl`**: `minibar` needs nano 5.5+; check against the server's nano.
-- [ ] **`fish_plugins.tmpl`**: fisher rewrites it, expect drift.
-- [ ] **Stale references after the 12 Dec refactor**:
-  - `00-exports.fish` no longer exists but is named in `config.fish:1`, `run_onchange_after_06-nvm-lts-install.sh.tmpl:27` and `executable_nvm-lts-update.tmpl:23` (now `00-defaults.fish` / `01-macos.fish`).
-  - `.chezmoiignore.tmpl` still lists `.krewfile`, which is no longer managed.
-  - `run_onchange_after_load-launchagents.sh.tmpl` has no number, unlike the other scripts, so its order relative to them is alphabetical (after `06`, before `99`).
-  - `~/.config/fish/conf.d/00-exports.fish` is still on disk and still sourced by every shell: it was deleted from the repo (`f21b175`) but `.chezmoiremove.tmpl` is empty, so chezmoi never removed it. Add `.config/fish/conf.d/00-exports.fish` to `.chezmoiremove.tmpl`.
-  - `~/.sdirs=` is the stray backup from the old `marks.fish` `sed -i=''` bug (now fixed); it can be deleted.
 
 ## Not yet managed: suggested additions
 
@@ -83,7 +72,9 @@ Checked 2026-12-14 against `chezmoi unmanaged` on the work Mac.
 - [ ] **`~/.myclirc`**: the only changed setting is `table_format = ascii` (everything else is mycli's default or a newer setting left at its default; `[favorite_queries]` is empty). `[alias_dsn]` has 14 connections (incl. `nonprod_root`, `sec_root`), all with passwords in the DSN, so it can't be committed as is. Options:
   - Template it from 1Password: `dot_myclirc.tmpl` with `[main] table_format = ascii`, and the `[alias_dsn]` section inside `{{ if .secrets.onePasswordInstalled }}` with each line as `nonprod = {{ onepasswordRead .secrets.mycliNonprodDsn .secrets.onePasswordAccount }}` (or keep the DSN without the password in the template and read only the password). Add the `op://` references to `[data.secrets]` in `.chezmoi.toml.tmpl`, and ignore `.myclirc` outside the work machine. As a templated file chezmoi owns it, so new aliases go in the template, not the live file.
   - Or keep connections out of the file: a two-line `dot_myclirc` with just `table_format = ascii`, and passwords from mycli's `password_sources` (keychain via `use_keyring`, Vault, or a mysql login path) so the DSNs carry no passwords.
-  - Either way, `~/.myclirc` is currently `rwxr-xr-x`: `chmod 600` (chezmoi would apply this as `private_dot_myclirc`).
+  - Either way, `~/.myclirc` is currently `rwxr-xr-x`: `chmod 600` (chezmoi would apply this as `private_dot_myclirc`)
+  - [ ] **`fish_plugins.tmpl`**: fisher rewrites it, expect drift.
+.
 - [ ] **`~/.docker/daemon.json`**: `default-address-pools` (`10.10.0.0/16`, size 24), awkward to rediscover when Docker networks clash with a VPN. Add as `dot_docker/daemon.json`; `.docker/` is already ignored off macOS.
 - [ ] **`~/.zprofile`**: one line, `eval "$(/opt/homebrew/bin/brew shellenv)"`, so zsh login shells find Homebrew on a fresh Mac.
 - [ ] **`~/Library/Services/Claude - {ask,codeHere,send}.workflow`**: Quick Actions; add only if they were made by hand rather than installed by an app.
@@ -91,15 +82,3 @@ Checked 2026-12-14 against `chezmoi unmanaged` on the work Mac.
 
 Checked and not worth adding: `~/.config/pgcli/config` (identical to pgcli 4.7.1's default), VS Code settings (Settings Sync is on), anything with credentials (`.aws/`, `.kube/`, `.vault-token`, `.terraform.d/`, `.config/op/config`, GnuPG keyrings), app-written files (`.gnupg/pinentry-ide.sh`, JetBrains, Copilot, 1Password), and history/log files. `~/.local/bin/vaultutil` appears to be copied from a team repo, better kept there. `~/.local/bin/docker-credential-ecr-login-image-registry` locks on `$HOME/bin/aws-vault.lock`, a path from another setup; check it works and that `~/.docker/config.json` uses it before adding.
 
-## Resolved since 2026-12-09
-
-- `marks.fish` rewritten to parse `$SDIRS` in fish (`string match`) rather than sourcing it via `sed`/`env`/`cut`: no `sed -i=''` (so no `~/.sdirs=` backup), saves no longer glue onto a last line without a newline, `my_proj`-style names and prefix checks work, `list_bookmarks` only shows `DIR_` bookmarks, completions are evaluated when shown so deleted bookmarks disappear, and `touch` only runs if the file is missing. Load time about 41ms to 3ms. Since replaced by the upstream `techwizrd/fishmarks` Fisher plugin, which now does the same; only `open_bookmark`/`o` is kept locally (`functions/`, `completions/`).
-
-- `SSH_AUTH_SOCK` override: fish no longer sets it; the `com.1password.SSH_AUTH_SOCK` LaunchAgent links the 1Password socket to launchd's instead, so a forwarded agent over SSH is left alone.
-- macOS-only exports deployed on Linux: moved to `conf.d/01-macos.fish` (only the locale remains, see Medium).
-- Git config: `core.precomposeunicode = true`, `help.autocorrect = prompt`.
-- SSH signing: `gpg.ssh.allowedSignersFile` set, `~/.ssh/allowed_signers` generated from 1Password; commit and tag signing only enabled when `op` is installed; signing key trimmed. (`allowed_signers` lists one email per machine: git reports the first matching principal whatever the author email, so listing both wouldn't change the name shown.)
-- `__pycache__/` (from `starship-preview.py`) is in `.gitignore`.
-- `gist.fish` removed.
-- `macos/shells.sh` no longer sources `old-stuff/`.
-- README gaps: `adminUser` prompt, `macos/shells.sh`, `macos/key.sh` now documented; `macos/updates/` no longer exists; "as follow" fixed.
