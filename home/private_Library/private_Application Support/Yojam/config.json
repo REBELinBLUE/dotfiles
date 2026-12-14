@@ -175,19 +175,6 @@
   "globalRewriteRules" : [
     {
       "enabled" : false,
-      "id" : "A0000000-0000-0000-0000-000000000001",
-      "isRegex" : true,
-      "lastModifiedAt" : 809348193.779854,
-      "matchPattern" : "https:\/\/(www\\.)?twitter\\.com\/(.*)",
-      "name" : "Twitter to Nitter (defunct)",
-      "replacement" : "https:\/\/nitter.net\/$2",
-      "scope" : {
-        "type" : "global"
-      },
-      "urlNormalization" : "none"
-    },
-    {
-      "enabled" : false,
       "id" : "A0000000-0000-0000-0000-000000000002",
       "isRegex" : true,
       "lastModifiedAt" : 809348193.05999,
@@ -224,12 +211,26 @@
         "type" : "global"
       },
       "urlNormalization" : "none"
+    },
+    {
+      "enabled" : false,
+      "id" : "A0000000-0000-0000-0000-000000000001",
+      "isRegex" : true,
+      "matchPattern" : "https:\/\/(www\\.)?twitter\\.com\/(.*)",
+      "name" : "Twitter to Nitter (defunct)",
+      "replacement" : "https:\/\/nitter.net\/$2",
+      "scope" : {
+        "type" : "global"
+      },
+      "urlNormalization" : "none"
     }
   ],
   "globalUTMStripping" : true,
   "iCloudSync" : false,
   "launchAtLogin" : false,
-  "learnedDomainPreferences" : {},
+  "learnedDomainPreferences" : {
+
+  },
   "periodicRescanInterval" : 1800,
   "phoneClients" : [
     {
@@ -583,7 +584,7 @@
       "enabled" : true,
       "id" : "451385A0-E4AA-4E36-B848-6903561A0245",
       "isBuiltIn" : false,
-      "lastModifiedAt" : 818936396.528263,
+      "lastModifiedAt" : 818945474.483997,
       "matchType" : "domainSuffix",
       "name" : "InYourFace",
       "pattern" : "google.com",
@@ -608,7 +609,7 @@
       "enabled" : true,
       "id" : "6AF21C8A-1843-44FE-A097-E9519F056118",
       "isBuiltIn" : false,
-      "lastModifiedAt" : 818936397.858543,
+      "lastModifiedAt" : 818945475.314133,
       "matchType" : "domain",
       "name" : "Google Meet",
       "pattern" : "meet.google.com",
