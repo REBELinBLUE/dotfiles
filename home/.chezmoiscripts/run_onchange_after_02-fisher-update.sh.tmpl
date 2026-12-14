@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-{{- if eq .chezmoi.os "darwin" -}}
+{{ if eq .chezmoi.os "darwin" -}}
 export PATH="/opt/homebrew/bin:$PATH"
 {{ end -}}
 
