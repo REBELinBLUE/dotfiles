@@ -29,7 +29,6 @@ mas 'Refined GitHub', id: 1519867270
 mas 'Litterbox', id: 6805719216
 mas 'AmneziaWG', id: 6478942365
 mas 'NordVPN', id: 905953485
-mas 'WireGuard', id: 1451685025
 mas 'Infuse', id: 1136220934
 mas 'Crouton', id: 1461650987
 mas 'My Movies 3 - Movie & TV', id: 6762447508
@@ -38,3 +37,5 @@ mas 'Cardhop', id: 1290358394
 mas 'GarageBand', id: 682658836
 mas 'iMovie', id: 408981434
 mas 'The Camelizer', id: 1532579087
+mas 'Photomator', id: 1444636541
+mas 'JSON Peep', id: 1458969831

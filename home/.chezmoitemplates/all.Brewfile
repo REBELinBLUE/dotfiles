@@ -390,13 +390,12 @@ mas 'Keynote', id: 361285480
 mas 'Numbers', id: 361304891
 mas 'Pages', id: 361309726
 
-mas 'JSON Peep', id: 1458969831
 mas 'Parcel', id: 375589283
 mas 'Patterns', id: 429449079
-mas 'Photomator', id: 1444636541
 mas 'Pixelmator Pro', id: 1289583905
 mas 'Things', id: 904280696
 mas 'WhatsApp', id: 310633997
+mas 'WireGuard', id: 1451685025
 
 # VS Code extensions?
 # Casks for other apps?
