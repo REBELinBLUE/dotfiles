@@ -9,7 +9,7 @@ disable = [
     # would this conflict with extensions managed via setting sync or brew?
     #"vscode",
     "mas", # Not an admin user
-    #"containers" # causes allows alway dialog maybe
+    "containers" # causes allows alway dialog maybe
 ]
 
 # Update chezmoi first
