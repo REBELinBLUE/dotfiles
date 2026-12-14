@@ -85,230 +85,328 @@ EXEC                    00;32       # This is for files with execute permission.
 .bat 00;33
 
 ## Archives or compressed (red)
-.tar    01;31
-.tgz    01;31
+.7z     01;31  # p7zip
+.ace    01;31  # unace
+.apk    01;31  # rzip
 .arj    01;31
-.taz    01;31
-.lzh    01;31
-.lzma   01;31
-.tlz    01;31
-.txz    01;31
-.zip    01;31
-.z      01;31
-.Z      01;31
-.dz     01;31
-.gz     01;31
-.lz     01;31
-.xz     01;31
+.br     01;31
 .bz     01;31
 .bz2    01;31
 .bzip2  01;31
+.cab    01;31
+.cpio   01;31  # cpio
+.deb    01;31
+.dmg    01;31
+.dz     01;31
+.ear    01;31
+.gem    01;31  # rzip
+.gz     01;31
+.iso    01;31
+.jar    01;31
+.lz     01;31
+.lz4    01;31
+.lzh    01;31
+.lzma   01;31
+.pkg    01;31
+.rar    01;31  # rar
+.rpm    01;31
+.rz     01;31  # rzip
+.tar    01;31
+.taz    01;31
 .tbz    01;31
 .tbz2   01;31
+.tgz    01;31
+.tlz    01;31
+.txz    01;31
 .tz     01;31
-.deb    01;31
-.rpm    01;31
-.jar    01;31
-.rar    01;31  # rar
-.ace    01;31  # unace
+.tzst   01;31
+.war    01;31
+.whl    01;31
+.xz     01;31
+.Z      01;31
+.z      01;31
+.zip    01;31
 .zoo    01;31  # zoo
-.cpio   01;31  # cpio
-.7z     01;31  # p7zip
-.rz     01;31  # rzip
-.apk    01;31  # rzip
-.gem    01;31  # rzip
+.zst    01;31
 
 ## image formats (magenta)
-.jpg    00;35
-.JPG    00;35
-.jpeg   00;35
-.gif    00;35
+.ai     00;35
+.arw    00;35
+.avif   00;35
 .bmp    00;35
-.pbm    00;35
-.pgm    00;35
-.ppm    00;35
-.tga    00;35
-.xbm    00;35
-.xpm    00;35
-.tif    00;35
-.tiff   00;35
-.png    00;35
-.svg    00;35
-.svgz   00;35
-.mng    00;35
-.pcx    00;35
-.dl     00;35
-.xcf    00;35
-.xwd    00;35
-.yuv    00;35
 .cgm    00;35
+.CR2    00;35
+.cr2    00;35
+.dl     00;35
+.dng    00;35
 .emf    00;35
 .eps    00;35
-.CR2    00;35
+.gif    00;35
+.heic   00;35
+.heif   00;35
 .ico    00;35
+.jfif   00;35
+.jpeg   00;35
+.JPG    00;35
+.jpg    00;35
+.jxl    00;35
+.mng    00;35
+.nef    00;35
+.pbm    00;35
+.pcx    00;35
+.pgm    00;35
+.png    00;35
+.ppm    00;35
+.psd    00;35
+.raw    00;35
+.svg    00;35
+.svgz   00;35
+.tga    00;35
+.tif    00;35
+.tiff   00;35
+.webp   00;35
+.xbm    00;35
+.xcf    00;35
+.xpm    00;35
+.xwd    00;35
+.yuv    00;35
 
 ## Document files (green)
-.pdf    00;32
-.ps     00;32
-.txt    00;32
-.html   00;32
 .css    00;32
-.rst    00;32
-.md     00;32
-.patch  00;32
+.csv    00;32
 .diff   00;32
-.tex    00;32
-.xls    00;32
-.xlsx   00;32
 .doc    00;32
 .docx   00;32
-.ppt    00;32
-.pptx   00;32
-.key    00;32 # Keynote presentation
+.epub   00;32
+.html   00;32
+.md     00;32
+.mobi   00;32
+.numbers 00;32
+.odp    00;32 # OpenDocument presentation
 .ods    00;32 # OpenDocument spreadsheet
 .odt    00;32 # OpenDocument text document
+.pages  00;32
+.patch  00;32
+.pdf    00;32
+.ppt    00;32
+.pptx   00;32
+.ps     00;32
+.rst    00;32
+.rtf    00;32
+.tex    00;32
+.tsv    00;32
+.txt    00;32
+.xls    00;32
+.xlsx   00;32
 
 ## Template files (bright green)
-.pt     01;32 # Zope page template
-.tmpl   01;32
 .in     01;32
 .ots    01;32 # OpenDocument spreadsheet template
 .ott    01;32 # OpenDocument text document template
+.pt     01;32 # Zope page template
+.tmpl   01;32
 
 ## Audio formats (cyan)
 .aac    01;36
+.aiff   01;36
+.alac   01;36
 .au     01;36
+.axa    01;36
 .flac   01;36
+.m4a    01;36
+.m4p    01;36
 .mid    01;36
 .midi   01;36
 .mka    01;36
-.m4a    01;36
-.m4p    01;36
+.mp3    01;36
 .mpc    01;36
-.ogg    01;36
-.ra     01;36
-.wav    01;36
-.axa    01;36
 .oga    01;36
+.ogg    01;36
+.opus   01;36
+.ra     01;36
 .spx    01;36
+.wav    01;36
+.wma    01;36
 .xspf   01;36
 
 ## Video formats (as audio + bold)
-.mov    01;36
-.mpg    01;36
-.mpeg   01;36
-.m2v    01;36
-.mkv    01;36
-.ogm    01;36
-.mp4    01;36
-.m4v    01;36
-.mp4v   01;36
-.vob    01;36
-.qt     01;36
-.nuv    01;36
-.wmv    01;36
+.3gp    01;36
+.anx    01;36
 .asf    01;36
-.rm     01;36
-.rmvb   01;36
-.flc    01;36
 .avi    01;36
+.axv    01;36
+.divx   01;36
+.flc    01;36
 .fli    01;36
 .flv    01;36
 .gl     01;36
 .m2ts   01;36
-.divx   01;36
-.webm   01;36
-.axv    01;36
-.anx    01;36
+.m2v    01;36
+.m4v    01;36
+.mkv    01;36
+.mov    01;36
+.mp4    01;36
+.mp4v   01;36
+.mpeg   01;36
+.mpg    01;36
+.mts    01;36
+.nuv    01;36
+.ogm    01;36
 .ogv    01;36
 .ogx    01;36
+.qt     01;36
+.rm     01;36
+.rmvb   01;36
+.vob    01;36
+.webm   01;36
+.wmv    01;36
 
 ## Config files (cyan)
+.cfg        00;36
+.cnf        00;36
 .conf       00;36
 .config     00;36
-.cnf        00;36
-.cfg        00;36
 .ini        00;36
+.plist      00;36 # OSX properties
 .properties 00;36
+.vcl        00;36 # Varnish
 .yaml       00;36
 .yml        00;36
-.vcl        00;36 # Varnish
-.plist      00;36 # OSX properties
 
 ## Source code files (yellow)
-.c              00;33
-.cpp            00;33
-.py             00;33
-.coffesscript   00;33
-.js             00;33
-.rb             00;33
-.sh             00;33
-.zsh            00;33
-.env            00;33
 .bash           00;33
-.fish           00;33
-.php            00;33
-.java           00;33
-.pl             00;33
-.lua            00;33
+*Brewfile       00;33
+.c              00;33
+.cc             00;33
+.cjs            00;33
 .clj            00;33
+*CMakeLists.txt 00;33
+.coffee         00;33
+.cpp            00;33
 .cs             00;33 # csharp
+.dart           00;33
+*Dockerfile     00;33
+.dockerignore   00;33
+.editorconfig   00;33
+.env            00;33
+.ex             00;33
+.exs            00;33
+.fish           00;33
 .fs             00;33 # fsharp
 .fsx            00;33 # fsharp script
+*Gemfile        00;33
+.gitattributes  00;33
+.gitignore      00;33
 .go             00;33
+*go.mod         00;33
+*go.sum         00;33
+.h              00;33
+.hcl            00;33
+.hpp            00;33
+.hs             00;33
+.java           00;33
+.js             00;33
+.json5          00;33
+.jsonc          00;33
+.jsx            00;33
+*Justfile       00;33
+.kt             00;33
+.less           00;33
+.lock           00;33
+.lua            00;33
+.mjs            00;33
+.ndjson         00;33
+*package.json   00;33
+.php            00;33
+.pl             00;33
+*Procfile       00;33
+.ps1            00;33
+.py             00;33
+.r              00;33
+.rb             00;33
+.rs             00;33
+.sass           00;33
+.scala          00;33
+.scss           00;33
+.sh             00;33
+.swift          00;33
+.tf             00;33 # terraform
+.toml           00;33
+.ts             00;33
+.tsx            00;33
+*Vagrantfile    00;33
+.vue            00;33
+.zsh            00;33
 
 ## Data / database (green)
 .db     00;32
-.sql    00;32
 .json   00;32
+.sql    00;32
+.sqlite    00;32
 .xml    00;32
 
 ## Log files (black text on green background)
 .log    07;32
 
 ## Files of special interest (base1 + bold)
-.tex                01;37
-.rdf                01;37
-.owl                01;37
-.n3                 01;37
-.ttl                01;37
-.nt                 01;37
-.torrent            01;37
-.xml                01;37
-.xml.dist           01;37
+*build.xml          01;37
 *Makefile           01;37
 *makefile           01;37
-*Rakefile           01;37
-*build.xml          01;37
-*rc                 01;37
+.n3                 01;37
 .nfo                01;37
+.nt                 01;37
+.owl                01;37
+*Rakefile           01;37
+*rc                 01;37
+.rdf                01;37
 *README             01;37
-*README.txt         01;37
-*readme.txt         01;37
 *README.markdown    01;37
 *README.md          01;37
+*README.txt         01;37
+*readme.txt         01;37
+
+## Certificates / keys / secrets (red)
+.asc    00;31
+.cer    00;31
+.crt    00;31
+.gpg    00;31
+.key    00;31 # private key (also Keynote, but keys are more common)
+.p12    00;31
+.pem    00;31
+.pfx    00;31
 
 ## Machine generated files / non-important (bright black)
-.bak        01;30
+*#          01;30
+.a          01;30
 .aux        01;30
+.bak        01;30
+.bbl        01;30
+.blg        01;30
+.cache      01;30
+.class      01;30
+.dll        01;30
+.DS_Store   01;30
+.dylib      01;30
+.egg-info   01;30
+.incomplete 01;30
 .lof        01;30
 .lol        01;30
 .lot        01;30
-.out        01;30
-.toc        01;30
-.bbl        01;30
-.blg        01;30
-*~          01;30
-*#          01;30
-.part       01;30
-.incomplete 01;30
-.swp        01;30
-.tmp        01;30
-.temp       01;30
+.map        01;30
+.min.js     01;30
 .o          01;30
 .obj        01;30
+.old        01;30
+.orig       01;30
+.out        01;30
+.part       01;30
 .pyc        01;30
+.pyd        01;30
 .pyo        01;30
-.class      01;30
-.cache      01;30
-.egg-info   01;30
+.rej        01;30
+.so         01;30
+.swp        01;30
+.temp       01;30
+.tmp        01;30
+.toc        01;30
+*~          01;30

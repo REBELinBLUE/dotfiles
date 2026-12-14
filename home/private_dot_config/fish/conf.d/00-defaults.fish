@@ -8,9 +8,3 @@ set -xg LC_COLLATE C
 set -xg QUOTING_STYLE literal
 
 fish_add_path --global --path --move /usr/local/sbin
-
-if status is-interactive
-    if type -q dircolors
-        set -xg LS_COLORS (dircolors -b $HOME/.dircolors | string match -rg "LS_COLORS='(.*)'")
-    end
-end
