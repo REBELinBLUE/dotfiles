@@ -1,7 +1,9 @@
 [user]
     name = Stephen Ball
     email = stephen@rebelinblue.com
-    signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO97E4/hIR8khtqgkwpvzGhAdHYPx2vsodThUQxFM2XT
+{{- if .secrets.onePasswordInstalled }}
+    signingkey = {{ onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount }}
+{{- end }}
 
 [url "git@github.com:REBELinBLUE"]
     insteadOf = https://github.com/REBELinBLUE
@@ -60,9 +62,10 @@
 
 [gpg "ssh"]
     program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+    allowedSignersFile = ~/.ssh/allowed_signers
 
 [commit]
-    gpgsign = true
+    gpgsign = {{ .secrets.onePasswordInstalled }}
 
 [core]
     fsmonitor = true
