@@ -2,7 +2,7 @@
     name = Stephen Ball
     email = stephen@rebelinblue.com
 {{- if .secrets.onePasswordInstalled }}
-    signingkey = {{ onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount }}
+    signingkey = {{ onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount | trim }}
 {{- end }}
 
 [url "git@github.com:REBELinBLUE"]
@@ -151,8 +151,8 @@
     autocorrect = prompt
 
 [tag]
-    forceSignAnnotated = true
-    gpgsign = true
+    forceSignAnnotated = {{ .secrets.onePasswordInstalled }}
+    gpgsign = {{ .secrets.onePasswordInstalled }}
 
 [branch]
     sort = -committerdate
