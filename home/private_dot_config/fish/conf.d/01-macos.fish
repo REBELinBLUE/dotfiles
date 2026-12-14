@@ -17,7 +17,7 @@ set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
 
 if test -n "$MANPATH" 
-    set --xg MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH")
+    set -xg MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH")
 end
 
 if not set --query INFOPATH;
