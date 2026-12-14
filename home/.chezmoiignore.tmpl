@@ -38,6 +38,11 @@ Documents/
 .config/fish/completions/worktree.fish
 {{ end }}
 
+# Files only created on work machine
+{{ if ne .machine "work" }}
+Library/Application Support/Yojam/
+{{ end }}
+
 # Files only created on linux machines
 {{ if ne .machine "server" }}
 .ssh/authorized_keys

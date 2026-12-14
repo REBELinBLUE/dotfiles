@@ -373,7 +373,12 @@ cask 'font-fira-mono-nerd-font'
 # Fira Code patched with Nerd Fonts developer icons
 cask 'font-fira-code-nerd-font'
 
+# Command-line helper for the 1Password password manager
+cask '1password-cli@beta'
+
+#####################
 # Mac App Store apps
+#####################
 mas '1Password for Safari', id: 1569813296
 mas 'Fantastical', id: 975937182
 mas 'iA Writer', id: 775737590
@@ -385,19 +390,13 @@ mas 'Keynote', id: 361285480
 mas 'Numbers', id: 361304891
 mas 'Pages', id: 361309726
 
-#mas "Blackmagic Disk Speed Test", id: 425264550
-#mas "JSON Peep", id: 1458969831
-#mas "Luxafor", id: 1559879690
-#mas "Parcel", id: 375589283
-#mas "Patterns", id: 429449079
-#mas "Photomator", id: 1444636541
-#mas "Pixelmator Pro", id: 1289583905
-#mas "The Camelizer", id: 1532579087
-#mas "Things", id: 904280696
-#mas "WhatsApp", id: 310633997
-
-# Command-line helper for the 1Password password manager
-cask '1password-cli@beta'
+mas 'JSON Peep', id: 1458969831
+mas 'Parcel', id: 375589283
+mas 'Patterns', id: 429449079
+mas 'Photomator', id: 1444636541
+mas 'Pixelmator Pro', id: 1289583905
+mas 'Things', id: 904280696
+mas 'WhatsApp', id: 310633997
 
 # VS Code extensions?
 # Casks for other apps?

@@ -37,3 +37,4 @@ mas 'MoneyWiz', id: 1511185140
 mas 'Cardhop', id: 1290358394
 mas 'GarageBand', id: 682658836
 mas 'iMovie', id: 408981434
+mas 'The Camelizer', id: 1532579087
