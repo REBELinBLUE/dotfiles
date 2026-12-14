@@ -832,6 +832,8 @@
 	<false/>
 	<key>HideMenuBarInFullscreen</key>
 	<true/>
+	<key>HideTab</key>
+	<false/>
 	<key>HotkeyMigratedFromSingleToMulti</key>
 	<true/>
 	<key>IRMemory</key>
@@ -2159,6 +2161,7 @@
 	<key>ToolbeltTools</key>
 	<array>
 		<string>Session Status</string>
+		<string>Named Marks</string>
 	</array>
 	<key>VisualIndicatorForEsc</key>
 	<false/>
