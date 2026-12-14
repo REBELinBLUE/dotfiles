@@ -53,12 +53,17 @@ No secrets found in tracked files or git history.
   `lookPath "op"` runs when the config is generated and the result is stored in the chezmoi config file. On a fresh Mac `op` isn't installed at init, so it's stored as `false` and stays `false` after `01-brew-install` installs `op`: the secret files never appear until `chezmoi init` is re-run.
   Now documented in the README and noted in a comment at line 10. Proper fix: call `lookPath "op"` in the templates themselves (e.g. a `.chezmoitemplates` partial).
 
+- [ ] **Fisher is never installed on Linux** (`run_onchange_after_02-fisher-update.sh.tmpl:1`)
+  The whole script is inside `{{ if eq .chezmoi.os "darwin" }}`, so on Linux it renders empty and chezmoi skips it. `fish_plugins.tmpl` still lists `jorgebucaran/fisher`, `decors/fish-colored-man` and `techwizrd/fishmarks` for every OS, so a server gets the plugin list but no fisher and no plugins: no `s`/`g`/`p`/`d`/`l` bookmarks now that the local `marks.fish` is gone.
+  Fix: drop the darwin wrapper and only prepend `/opt/homebrew/bin` to `PATH` on darwin.
+
 - [ ] **`dot_dircolors` has no modern TERM entries** (lines 30-69)
   tmux, Ghostty, kitty, alacritty, wezterm get empty `LS_COLORS`. Add `TERM *color*`, `TERM tmux*`, `TERM xterm*`, `TERM alacritty`, `TERM wezterm`, `COLORTERM ?*`.
 
 ## Low
 
 - [ ] **brew-install swallows failures** (`run_onchange_after_01-brew-install.sh.tmpl:12`): `|| echo` means a partial failure (e.g. `mas` before App Store sign-in) is recorded as done and not retried until a Brewfile changes. Exit 1 after the message, as `06-nvm-lts-install` does. (The krewfile script has gone; krew plugins are now in `all.Brewfile`.)
+- [ ] **fisher-update skips silently if fish is missing** (`run_onchange_after_02-fisher-update.sh.tmpl:9`): `command -v fish >/dev/null || exit 0` succeeds, so if `brew bundle` failed to install fish (which the brew-install item above lets through) the hash is recorded and fisher isn't bootstrapped until `fish_plugins.tmpl` changes. Print a warning and `exit 1` so the next apply retries.
 - [ ] **brew-bundle hash uses raw templates** (`run_onchange_after_01-brew-install.sh.tmpl:3-6`): it hashes the four source files, so switching `machine` doesn't re-run. Hash the rendered file instead: `{{ includeTemplate "dot_brewfile.tmpl" . | sha256sum }}` (that already covers the `.chezmoitemplates` Brewfiles).
 - [ ] **Cleanup depends on `old-stuff/`** (`run_onchange_before_01-cleanup.sh.tmpl:4`): hardcoded path; inline `e_arrow`/`e_warning`/`e_success` instead. (`macos/shells.sh` no longer sources it.)
 - [ ] **Cleanup `rm -rI` doesn't prompt for a single file** (`run_onchange_before_01-cleanup.sh.tmpl:68`): the script's PATH gets BSD `/bin/rm`, which with `-I` only asks for a directory or more than three files, contrary to README. Use `rm -ri` or an explicit prompt.
