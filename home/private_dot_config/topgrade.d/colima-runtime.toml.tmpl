@@ -6,12 +6,9 @@ disable = ["colima"]
 [commands]
 "Colima runtime" = "colima status >/dev/null 2>&1 && colima update || true"
 
-
 {{ end }}
 {{- if lookPath "docker" }}
 [containers]
-# Specify the containers to ignore while updating (Wildcard supported)
 ignored_containers = ["*.ecr.eu-west-1.amazonaws.com/*"]
-
 system_prune = true
 {{ end }}
