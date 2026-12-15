@@ -397,8 +397,38 @@ mas 'Things', id: 904280696
 mas 'WireGuard', id: 1451685025
 
 # VS Code extensions?
-# Casks for other apps?
 
-cask "cyberduck"
-cask "shottr"
-cask "visual-studio-code"
+cask 'a-better-finder-attributes'
+cask 'cyberduck'
+cask 'hazel'
+cask 'imageoptim'
+cask 'keka'
+cask 'launchos'
+cask 'shottr'
+cask 'visual-studio-code'
+cask 'daisydisk'
+cask 'alfred'
+cask 'devutils'
+cask 'dropshare'
+cask 'iterm2'
+cask 'taphouse'
+cask 'name-mangler'
+cask 'moom'
+cask 'datagrip'
+cask 'phpstorm'
+cask 'onyx'
+cask 'rapidapi'
+cask 'kaleidoscope@3'
+cask 'monitorcontrol'
+cask 'muteme'
+cask 'domzilla-caffeine'
+cask 'sky'
+cask 'ghostty'
+
+# cask '1password' # Does not work outside of /Applications
+
+# Pkg files which can't be installed
+# cask 'logitune'
+# cask 'gpg-suite-no-mail'
+
+#- espressoFlow

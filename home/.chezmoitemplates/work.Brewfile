@@ -48,4 +48,12 @@ cask 'claude-code@latest'
 mas 'HEIC Converter', id: 1294126402
 mas 'InYourFace', id: 1476964367
 
-cask "yojam"
+cask 'yojam'
+cask 'fastmail'
+cask 'claude'
+cask 'intellij-idea'
+cask 'mimestream'
+
+# Pkg files which can't be installed
+# cask 'zoom' 
+# cask 'microsoft-teams'

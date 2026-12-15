@@ -40,3 +40,6 @@ mas 'The Camelizer', id: 1532579087
 mas 'Photomator', id: 1444636541
 mas 'JSON Peep', id: 1458969831
 mas 'WhatsApp', id: 310633997
+
+cask 'google-chrome' # Installed automatically on work machine
+# cask 'pique' # Pkg
