@@ -398,3 +398,5 @@ mas 'WireGuard', id: 1451685025
 
 # VS Code extensions?
 # Casks for other apps?
+
+cask "cyberduck", args: { appdir: "~/Applications" }
