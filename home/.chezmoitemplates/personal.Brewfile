@@ -25,6 +25,9 @@ brew 'yt-dlp'
 # CLI for the Linode API
 brew 'linode-cli'
 
+#####################
+# Mac App Store apps
+#####################
 mas 'Refined GitHub', id: 1519867270
 mas 'Litterbox', id: 6805719216
 mas 'AmneziaWG', id: 6478942365
@@ -41,5 +44,61 @@ mas 'Photomator', id: 1444636541
 mas 'JSON Peep', id: 1458969831
 mas 'WhatsApp', id: 310633997
 
+#############
+# Other apps
+#############
+# Web browser
 cask 'google-chrome' # Installed automatically on work machine
-# cask 'pique' # Pkg
+# Quick Look extension for syntax-highlighted file previews
+# cask 'pique' # Pkg, Installed automatically on work machine
+# Open-source BitTorrent client
+cask 'transmission'
+# Spreadsheet-database hybrid cloud collaboration
+cask 'airtable'
+# Tool to show live information about the batteries in various devices
+cask 'coconutbattery'
+# Open-source video transcoder
+cask 'handbrake-app'
+# iPhone management application
+cask 'imazing'
+# Free and open-source media player
+cask 'iina'
+# Utility to rip and copy DVD content
+cask 'mdrp'
+# Multimedia player
+cask 'vlc'
+# Instant messaging application focusing on security
+cask 'signal'
+# Home media player
+cask 'plex'
+# Imaging utility to install operating systems to a microSD card
+cask 'raspberry-pi-imager'
+# Android file transfer
+cask 'openmtp'
+# Computer backup restore client
+cask 'backblaze-restore'
+
+# Can no longer be installed by cask due to failing gatekeeper
+# Serial port terminal
+# cask 'coolterm'
+# Graphical MQTT client for browsing topics and inspecting messages
+# cask 'mqtt-explorer'
+
+# Pkg files which can't be installed as non admin user
+# Data backup and storage service
+# cask 'backblaze'
+# Update maps and software, sync with Garmin Connect and register your device
+# cask 'garmin-express'
+# Video and photo editor
+# cask 'insta360-studio'
+# Tool to format memory cards complying with the SD File System spec
+# cask 'sdformatter'
+
+# Not available in casks
+# Ejectify
+# Houdah geo
+# EspressoFlow Pro
+
+# iPad apps from Appstore, can't be installed using mas CLI
+# BG Stats
+# Firewalla

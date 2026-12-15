@@ -3,8 +3,6 @@
 tap 'lucagrulla/tap', trusted: true
 tap 'hashicorp/tap', trusted: true
 
-# FIXME: Run brew list --full-name -1 | grep /
-
 # KubeConfig Manager
 brew 'kubecm'
 # Docker Credential Helper for Amazon ECR
@@ -44,16 +42,29 @@ brew 'aws-nuke'
 # Terminal-based AI coding assistant
 cask 'claude-code@latest'
 
-# Mac AppStore apps only installed on my work machine
+#####################
+# Mac App Store apps
+#####################
+
 mas 'HEIC Converter', id: 1294126402
 mas 'InYourFace', id: 1476964367
 
+# Installed automatically but IT not 
+# listed brew bundle clean tries to remove it
+
+#############
+# Other apps
+#############
+
+# Open links in selected browser, profiles, or apps
 cask 'yojam'
-cask 'fastmail'
+# Anthropic's official Claude AI desktop app
 cask 'claude'
+# Java IDE by JetBrains
 cask 'intellij-idea'
+# Native app email client for Gmail
 cask 'mimestream'
 
-# Pkg files which can't be installed
+# Pkg files which can't be installed as non admin user
 # cask 'zoom' 
 # cask 'microsoft-teams'

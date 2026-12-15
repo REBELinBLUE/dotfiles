@@ -385,50 +385,86 @@ mas 'iA Writer', id: 775737590
 mas 'SnippetsLab', id: 1006087419
 mas 'reMarkable', id: 1276493162
 mas 'Unclutter', id: 577085396
-
 mas 'Keynote', id: 361285480
 mas 'Numbers', id: 361304891
 mas 'Pages', id: 361309726
-
 mas 'Parcel', id: 375589283
 mas 'Patterns', id: 429449079
 mas 'Pixelmator Pro', id: 1289583905
 mas 'Things', id: 904280696
 mas 'WireGuard', id: 1451685025
 
-# VS Code extensions?
-
+#############
+# Other apps
+#############
+# File and photo tweaking tool
 cask 'a-better-finder-attributes'
+# Server and cloud storage browser
 cask 'cyberduck'
+# Automated organisation
 cask 'hazel'
+# Tool to optimise images to a smaller size
 cask 'imageoptim'
+# File archiver
 cask 'keka'
+# Launchpad alternative
 cask 'launchos'
+# Screenshot measurement and annotation tool
 cask 'shottr'
+# Open-source code editor
 cask 'visual-studio-code'
+# Disk space visualiser
 cask 'daisydisk'
+# Application launcher and productivity software
 cask 'alfred'
+# All-in-one toolbox for developers
 cask 'devutils'
+# File sharing solution
 cask 'dropshare'
+# Terminal emulator as alternative to Apple's Terminal app
 cask 'iterm2'
+# Native GUI for Homebrew package management
 cask 'taphouse'
+# Multi-file renaming tool
 cask 'name-mangler'
+# Utility to move and zoom windows—on one display
 cask 'moom'
+# Databases and SQL IDE
 cask 'datagrip'
+# PHP IDE by JetBrains
 cask 'phpstorm'
+# Verify system files structure, run miscellaneous maintenance and more
 cask 'onyx'
+# HTTP client that helps testing and describing APIs
 cask 'rapidapi'
+# Spot and merge differences in text and image files or folders
 cask 'kaleidoscope@3'
+# HTTP debugging proxy
+cask 'proxyman'
+# Tool to control external monitor brightness & volume
 cask 'monitorcontrol'
+# Companion application to MuteMe
 cask 'muteme'
+# Utility that prevents the system from going to sleep
 cask 'domzilla-caffeine'
+# Bluesky Social client
 cask 'sky'
+# Terminal emulator that uses platform-native UI and GPU acceleration
 cask 'ghostty'
+# PDF reader, editor and annotator
+cask 'pdf-expert'
+# API documentation browser and code snippet manager
+cask 'dash'
+# Email client
+cask 'fastmail'
 
-# cask '1password' # Does not work outside of /Applications
+# Password manager
+# cask '1password', args: { appdir: "/Applications" } # Does not work outside of /Applications
 
-# Pkg files which can't be installed
+# Pkg files which can't be installed as non admin user
+# Optimise your webcam, headset, and Logi Dock for video meetings
 # cask 'logitune'
+# Tools to protect your files
 # cask 'gpg-suite-no-mail'
 
-#- espressoFlow
+# VS Code extensions?
