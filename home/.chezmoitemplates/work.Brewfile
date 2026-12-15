@@ -47,3 +47,5 @@ cask 'claude-code@latest'
 # Mac AppStore apps only installed on my work machine
 mas 'HEIC Converter', id: 1294126402
 mas 'InYourFace', id: 1476964367
+
+cask "yojam"
