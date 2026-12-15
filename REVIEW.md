@@ -16,9 +16,6 @@ No secrets found in tracked files or git history.
 
 ## Medium
 
-- [ ] **Bookmarks saved with `s`/`d` are reverted by chezmoi** (`home/dot_sdirs.tmpl`)
-  `~/.sdirs` is a managed template, so a bookmark saved or deleted in the shell shows as a diff and is undone by the next `chezmoi apply`. Either save bookmarks in the template, or make it a `modify_` script / `create_` file (the TODO at the top of the template) so only the shared bookmarks are enforced.
-
 - [ ] **Git aliases that can delete work** (`home/private_dot_config/private_git/config.tmpl`)
   - `wash` (line 236): starts with `git reset --hard HEAD`, discarding uncommitted changes; `git branch | grep -v '^*'` keeps `+ ` lines (branches in other worktrees), then `git branch -D +` errors; also force-deletes every unmerged branch. Use `git for-each-ref --format='%(refname:short)' refs/heads | grep -vxE 'main|master' | xargs git branch -d`.
   - `done` (line 239): force-deletes `@{-1}` even when already on main. Capture current branch, refuse on main/master, use `-d`.

@@ -1,0 +1,16 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Manage a few bookmarks in ~/.sdirs, keeping any others added by hand */ -}}
+{{- $lines := list (printf "export DIR_dotfiles=%q" "$HOME/.local/share/chezmoi") -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $lines = append $lines (printf "export DIR_workspace=%q" "/Volumes/Workspace") -}}
+{{-   $lines = append $lines (printf "export DIR_icloud=%q" "$HOME/Library/Mobile Documents/com~apple~CloudDocs") -}}
+{{- end -}}
+{{- if eq .machine "personal" -}}
+{{-   $lines = append $lines (printf "export DIR_podcasts=%q" "$HOME/Library/Group Containers/243LU875E5.groups.com.apple.podcasts/Library/Cache") -}}
+{{- end -}}
+{{- range splitList "\n" .chezmoi.stdin -}}
+{{-   if and (trim .) (not (regexMatch "^export DIR_(dotfiles|workspace|icloud|podcasts)=" .)) -}}
+{{-     $lines = append $lines . -}}
+{{-   end -}}
+{{- end -}}
+{{ join "\n" $lines }}
