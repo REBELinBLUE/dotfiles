@@ -6,14 +6,17 @@
 # (compared against `dircolors -b` from coreutils 9.12)
 #
 #  * Basic file types (the NORMAL..EXEC block below): changed lines are marked
-#    "CHANGED" with the default value. In short, directories, symlinks,
-#    executables, sockets and doors are plain (00) instead of bold (01), and
-#    orphaned/missing links, capability files and other-writable dirs use
-#    different colours.
+#    "CHANGED" with the default value. In short, directories and executables
+#    are plain (00) instead of bold (01), symlinks are underlined cyan,
+#    sockets and doors are bold magenta on black (like the other special
+#    files), and orphaned/missing links, capability files and other-writable
+#    dirs use different colours.
 #  * File extensions: heavily customised and grouped into the "##" sections
 #    below (archives, images, documents, templates, audio, video, config,
-#    source code, data, logs, special files, machine-generated files). The
-#    built-in defaults colour far fewer extensions.
+#    source code, data, logs, special files, secrets, machine-generated
+#    files). The built-in defaults colour far fewer extensions.
+#  * Extensions and "*" suffixes match case-insensitively (coreutils 9.2+),
+#    so each only needs listing once.
 #  * Unchanged from the defaults: FIFO, BLK, CHR, SETUID, SETGID,
 #    STICKY_OTHER_WRITABLE, STICKY.
 # ---------------------------------------------------------------------------
@@ -49,26 +52,27 @@ TERM xterm*
 # Below are the color init strings for the basic file types. A color init
 # string consists of one or more of the following numeric codes:
 # Attribute codes:
-# 00=none 01=bold 04=underscore 05=blink 07=reverse 08=concealed
+# 00=none 01=bold 03=italic 04=underscore 05=blink 07=reverse 08=concealed
 # Text color codes:
 # 30=black 31=red 32=green 33=yellow 34=blue 35=magenta 36=cyan 37=white
+# 90-97 are the bright versions of 30-37 (90=bright black, i.e. grey)
 # Background color codes:
 # 40=black 41=red 42=green 43=yellow 44=blue 45=magenta 46=cyan 47=white
 
 NORMAL                  00          # global default, although everything should be something. CHANGED: default has no entry (unset)
-FILE                    01;34       # normal file. CHANGED: default has no entry (unset)
+FILE                    00          # normal file. CHANGED: default has no entry (unset)
 RESET                   00          # reset to "normal" color. CHANGED: default is 0 (same colour, written 00)
 DIR                     00;34       # directory. CHANGED: default 01;34 (bold blue)
-LINK                    00;36       # symbolic link. CHANGED: default 01;36 (bold cyan). (If you set this to 'target' instead of a
+LINK                    04;36       # symbolic link. CHANGED: default 01;36 (bold cyan). (If you set this to 'target' instead of a
                                     # numerical value, the color is as for the file pointed to.)
 MULTIHARDLINK           00;37       # regular file with more than one link. CHANGED: default 00
 FIFO                    40;33       # pipe (default)
-SOCK                    00;35       # socket. CHANGED: default 01;35 (bold magenta)
-DOOR                    00;35       # door. CHANGED: default 01;35 (bold magenta)
+SOCK                    40;35;01    # socket. CHANGED: default 01;35 (bold magenta)
+DOOR                    40;35;01    # door. CHANGED: default 01;35 (bold magenta)
 BLK                     40;33;01    # block device driver (default)
 CHR                     40;33;01    # character device driver (default)
-ORPHAN                  00;05;37;41 # orphaned syminks. CHANGED: default 40;31;01 (bold red on black)
-MISSING                 00;05;37;41 # ... and the files they point to. CHANGED: default 00
+ORPHAN                  01;37;41    # orphaned symlinks. CHANGED: default 40;31;01 (bold red on black)
+MISSING                 01;37;41    # ... and the files they point to. CHANGED: default 00
 SETUID                  37;41       # file that is setuid (u+s) (default)
 SETGID                  30;43       # file that is setgid (g+s) (default)
 CAPABILITY              30;41       # file with capability. CHANGED: default 00
@@ -77,17 +81,17 @@ OTHER_WRITABLE          04;34       # dir that is other-writable (o+w) and not s
 STICKY                  37;44       # dir with the sticky bit set (+t) and not other-writable (default)
 EXEC                    00;32       # This is for files with execute permission. CHANGED: default 01;32 (bold green)
 
-# If you use DOS-style suffixes, you may want to uncomment the following:
-.cmd 00;33 # executables (yellow)
+## DOS/Windows executables (yellow)
+.cmd 00;33
 .exe 00;33
 .com 00;33
 .btm 00;33
 .bat 00;33
 
-## Archives or compressed (red)
+## Archives or compressed (bold red)
 .7z     01;31  # p7zip
 .ace    01;31  # unace
-.apk    01;31  # rzip
+.apk    01;31  # Android package
 .arj    01;31
 .br     01;31
 .bz     01;31
@@ -99,7 +103,7 @@ EXEC                    00;32       # This is for files with execute permission.
 .dmg    01;31
 .dz     01;31
 .ear    01;31
-.gem    01;31  # rzip
+.gem    01;31  # Ruby gem
 .gz     01;31
 .iso    01;31
 .jar    01;31
@@ -123,7 +127,6 @@ EXEC                    00;32       # This is for files with execute permission.
 .war    01;31
 .whl    01;31
 .xz     01;31
-.Z      01;31
 .z      01;31
 .zip    01;31
 .zoo    01;31  # zoo
@@ -135,7 +138,6 @@ EXEC                    00;32       # This is for files with execute permission.
 .avif   00;35
 .bmp    00;35
 .cgm    00;35
-.CR2    00;35
 .cr2    00;35
 .dl     00;35
 .dng    00;35
@@ -147,7 +149,6 @@ EXEC                    00;32       # This is for files with execute permission.
 .ico    00;35
 .jfif   00;35
 .jpeg   00;35
-.JPG    00;35
 .jpg    00;35
 .jxl    00;35
 .mng    00;35
@@ -199,14 +200,14 @@ EXEC                    00;32       # This is for files with execute permission.
 .xls    00;32
 .xlsx   00;32
 
-## Template files (bright green)
+## Template files (bold green)
 .in     01;32
 .ots    01;32 # OpenDocument spreadsheet template
 .ott    01;32 # OpenDocument text document template
 .pt     01;32 # Zope page template
 .tmpl   01;32
 
-## Audio formats (cyan)
+## Audio formats (bold cyan)
 .aac    01;36
 .aiff   01;36
 .alac   01;36
@@ -229,7 +230,7 @@ EXEC                    00;32       # This is for files with execute permission.
 .wma    01;36
 .xspf   01;36
 
-## Video formats (as audio + bold)
+## Video formats (bold cyan, same as audio)
 .3gp    01;36
 .anx    01;36
 .asf    01;36
@@ -269,6 +270,7 @@ EXEC                    00;32       # This is for files with execute permission.
 .ini        00;36
 .plist      00;36 # OSX properties
 .properties 00;36
+.toml       00;36
 .vcl        00;36 # Varnish
 .yaml       00;36
 .yml        00;36
@@ -288,7 +290,6 @@ EXEC                    00;32       # This is for files with execute permission.
 *Dockerfile     00;33
 .dockerignore   00;33
 .editorconfig   00;33
-.env            00;33
 .ex             00;33
 .exs            00;33
 .fish           00;33
@@ -306,16 +307,12 @@ EXEC                    00;32       # This is for files with execute permission.
 .hs             00;33
 .java           00;33
 .js             00;33
-.json5          00;33
-.jsonc          00;33
 .jsx            00;33
 *Justfile       00;33
 .kt             00;33
 .less           00;33
-.lock           00;33
 .lua            00;33
 .mjs            00;33
-.ndjson         00;33
 *package.json   00;33
 .php            00;33
 .pl             00;33
@@ -331,7 +328,6 @@ EXEC                    00;32       # This is for files with execute permission.
 .sh             00;33
 .swift          00;33
 .tf             00;33 # terraform
-.toml           00;33
 .ts             00;33
 .tsx            00;33
 *Vagrantfile    00;33
@@ -341,72 +337,84 @@ EXEC                    00;32       # This is for files with execute permission.
 ## Data / database (green)
 .db     00;32
 .json   00;32
+.json5  00;32
+.jsonc  00;32
+.ndjson 00;32
 .sql    00;32
-.sqlite    00;32
+.sqlite 00;32
 .xml    00;32
 
-## Log files (black text on green background)
+## Log files (reverse video green)
 .log    07;32
 
-## Files of special interest (base1 + bold)
+## Files of special interest (bold white)
 *build.xml          01;37
 *Makefile           01;37
-*makefile           01;37
 .n3                 01;37
 .nfo                01;37
 .nt                 01;37
 .owl                01;37
 *Rakefile           01;37
-*rc                 01;37
+.bashrc             01;37
+.curlrc             01;37
+.gemrc              01;37
+.inputrc            01;37
+.irbrc              01;37
+.npmrc              01;37
+.psqlrc             01;37
+.vimrc              01;37
+.wgetrc             01;37
+.zshrc              01;37
 .rdf                01;37
 *README             01;37
 *README.markdown    01;37
 *README.md          01;37
 *README.txt         01;37
-*readme.txt         01;37
 
 ## Certificates / keys / secrets (red)
 .asc    00;31
 .cer    00;31
 .crt    00;31
+.env    00;31 # usually holds secrets
 .gpg    00;31
 .key    00;31 # private key (also Keynote, but keys are more common)
 .p12    00;31
 .pem    00;31
 .pfx    00;31
 
-## Machine generated files / non-important (bright black)
-*#          01;30
-.a          01;30
-.aux        01;30
-.bak        01;30
-.bbl        01;30
-.blg        01;30
-.cache      01;30
-.class      01;30
-.dll        01;30
-.DS_Store   01;30
-.dylib      01;30
-.egg-info   01;30
-.incomplete 01;30
-.lof        01;30
-.lol        01;30
-.lot        01;30
-.map        01;30
-.min.js     01;30
-.o          01;30
-.obj        01;30
-.old        01;30
-.orig       01;30
-.out        01;30
-.part       01;30
-.pyc        01;30
-.pyd        01;30
-.pyo        01;30
-.rej        01;30
-.so         01;30
-.swp        01;30
-.temp       01;30
-.tmp        01;30
-.toc        01;30
-*~          01;30
+## Machine generated files / non-important (bright black / grey)
+*#          90
+.a          90
+.aux        90
+.bak        90
+.bbl        90
+.blg        90
+.cache      90
+.class      90
+.dll        90
+.DS_Store   90
+.dylib      90
+.egg-info   90
+.incomplete 90
+.lock       90 # lockfiles are generated
+.lof        90
+.lol        90
+.lot        90
+.map        90
+.min.js     90
+.o          90
+.obj        90
+.old        90
+.orig       90
+.out        90
+.part       90
+.pyc        90
+.pyd        90
+.pyo        90
+.rej        90
+.so         90
+.swp        90
+.temp       90
+.tmp        90
+.toc        90
+*~          90
