@@ -332,8 +332,6 @@ brew 'ansible-lint'
 
 # Batteries-included terminal file manager with rich previews
 brew 'elio'
-# PDF rendering library (based on the xpdf-3.0 code base)
-brew 'poppler'
 # SVG rendering tool and library
 brew 'resvg'
 # 7-Zip is a file archiver with a high compression ratio
