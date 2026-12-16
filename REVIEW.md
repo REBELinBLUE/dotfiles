@@ -6,10 +6,6 @@ No secrets found in tracked files or git history.
 
 ## High
 
-- [ ] **`macos/key.sh` wipes the YubiKey with no prompt, and is broken**
-  Executable, and first real action is `ykman openpgp reset -f` (line 10). `KEYID` never set (line 53 commented) so `gpg --edit-key $KEYID` runs empty. `no-greating` typo (line 36) makes gpg error. `unset $GNUPGHOME` (line 133) should be `unset GNUPGHOME`. `sudo cp -avi $GNUPGHOME ~/Scratch` (line 95) misses the `.asc` exports written to cwd, so line 136 finds nothing.
-  Fix: `chmod -x`, add a confirmation or `exit 1` guard before the reset, fix typo/unset/KEYID.
-
 - [ ] **Migrate from GPG Suite (MacGPG2) to Homebrew `gnupg`** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_99-gpgconf-restart.sh.tmpl`)
   The two-installs problem is gone: Homebrew `gnupg` only came in via `poppler` → `gpgme`, removed in `1f02241` (2026-12-16), so MacGPG2 2.2.41 is the only GnuPG. But GnuPG 2.2 is end of life (believed EOL end of 2024) and GPG Suite is still on it. GPG Suite isn't in the Brewfiles either (`cask 'gpg-suite-no-mail'` commented out, `all.Brewfile:466`), so a fresh Mac gets no GnuPG at all.
   Migration:
@@ -33,10 +29,6 @@ No secrets found in tracked files or git history.
   - `move -f x y` takes `-f` as the path (`cmd_move`, lines 493-509; completion offers `-f`). Parse options like `cmd_remove` does.
   - No check for a bare `.bare` setup (`repo_root`, lines 170-180), so in a normal clone it creates worktrees inside the working tree. Require `basename "$common_dir"` = `.bare`.
   - Stale comment at `completions/worktree.fish:1` ("worktree function (scripts/worktree.sh)"; it's now `~/.local/bin/worktree`). The earlier `--from=` vs `--from <ref>` mismatch couldn't be confirmed: the completion now uses `-l from -r` and handles `--from <ref>` itself.
-
-- [ ] **`00-defaults.fish` sets a locale the server may not have** (`conf.d/00-defaults.fish:3-5`)
-  The macOS-only parts (Homebrew, `nvm_prefix`, `EDITOR`) have moved to `01-macos.fish`, which is ignored off macOS. `en_GB.UTF-8` is still set everywhere and may not be generated on the server.
-  Fix: only set it if `locale -a` lists it, or move it to `01-macos.fish` / `01-server.fish`.
 
 ## Low
 

@@ -54,7 +54,7 @@ If `~/.config/extras.fish` exists, it will be sourced along with the other files
 - `private_dot_config/bat/themes/Afterglow.tmTheme`: bat theme with the same rules as the Afterglow theme VS Code uses, so files look the same in both. Only the background and gutter differ: they're the Afterglow terminal theme's
 - `macos/defaults.sh`: macOS defaults, optionally applied by `install.sh`
 - `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
-- `macos/key.sh`: YubiKey/GPG key setup notes. **Resets the YubiKey's OpenPGP applet, do not run as-is** (see `REVIEW.md`)
+- `yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey
 - `old-stuff/`: Legacy files from the old dotfiles, no longer used by anything
 
 ## TODO
