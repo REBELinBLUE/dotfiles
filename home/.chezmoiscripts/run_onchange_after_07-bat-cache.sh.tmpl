@@ -1,0 +1,11 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# Rebuild bat's cache so it picks up the themes in ~/.config/bat/themes
+# Afterglow.tmTheme: {{ include "private_dot_config/bat/themes/Afterglow.tmTheme" | sha256sum }}
+
+set -euo pipefail
+
+command -v bat >/dev/null || exit 0
+
+bat cache --build >/dev/null
+{{ end -}}
