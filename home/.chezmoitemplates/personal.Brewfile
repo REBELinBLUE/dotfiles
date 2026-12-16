@@ -83,6 +83,8 @@ cask 'backblaze-restore'
 # cask 'coolterm'
 # Graphical MQTT client for browsing topics and inspecting messages
 # cask 'mqtt-explorer'
+# Mp4 meta-data editor
+# cask 'metaz'
 
 # Pkg files which can't be installed as non admin user
 # Data backup and storage service
