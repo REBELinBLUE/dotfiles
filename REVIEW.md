@@ -20,10 +20,6 @@ No secrets found in tracked files or git history.
 
 ## Medium
 
-- [ ] **Git aliases that can delete work** (`home/private_dot_config/private_git/config.tmpl`)
-  - `wash` (line 236): starts with `git reset --hard HEAD`, discarding uncommitted changes; `git branch | grep -v '^*'` keeps `+ ` lines (branches in other worktrees), then `git branch -D +` errors; also force-deletes every unmerged branch. Use `git for-each-ref --format='%(refname:short)' refs/heads | grep -vxE 'main|master' | xargs git branch -d`.
-  - `done` (line 239): force-deletes `@{-1}` even when already on main. Capture current branch, refuse on main/master, use `-d`.
-
 - [ ] **`worktree` script** (`home/private_dot_local/private_bin/executable_worktree.tmpl`)
   - `remove` with a path relative to the repo root skips `sync_back_includes` (line 562), so changed `.envrc` etc. are lost. Resolve the path from `git worktree list --porcelain` first.
   - `move -f x y` takes `-f` as the path (`cmd_move`, lines 493-509; completion offers `-f`). Parse options like `cmd_remove` does.

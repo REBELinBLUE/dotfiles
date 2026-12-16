@@ -192,6 +192,7 @@
     # View the SHA, description, and history graph of the latest 30 commits
     l = log --format='%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --no-merges -n 30 --abbrev-commit --date=relative
 
+    # Print unstaged changes as a plain diff (no pager or colour), e.g. git patch > my.patch
     patch = !git --no-pager diff --no-color
 
     # Pull in remote changes for the current repository and all its submodules
@@ -232,8 +233,20 @@
     # Unstage changes
     unstage = reset --quiet HEAD --
 
-    # Switches to master/main, pulls, and removes all local branches not master/main
-    wash = !"git reset --hard HEAD && (git checkout master || git checkout main) && git pull && (git branch | grep -v '^*' | xargs git branch -D)"
+    # Name of the default branch (from origin/HEAD, falling back to main/master)
+    default-branch = "!b=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null) && echo \"${b#origin/}\" || { git show-ref --verify --quiet refs/heads/main && echo main || echo master; }"
 
-    # Switches to master/main, removes the previous branch then pulls
-    done = "!f() { git switch master || git checkout main && git branch -D $(git rev-parse --abbrev-ref @{-1}) && git pull; }; f"
+    # Switches to the default branch and pulls
+    switch-default = "!git switch \"$(git default-branch)\" && git pull"
+
+    # Discards all changes and untracked files (ignored files are kept), switches to the default
+    # branch, and deletes every other local branch
+    # (branches checked out in other worktrees are kept; refuses in a linked worktree)
+    nuke = "!f() { if [ \"$(git rev-parse --absolute-git-dir)\" != \"$(git rev-parse --path-format=absolute --git-common-dir)\" ]; then echo \"git nuke: in a linked worktree, use 'worktree remove' instead\" >&2; return 1; fi; d=$(git default-branch) && git reset --hard HEAD && git clean -fd && git switch-default && git for-each-ref --format='%(refname:short) %(worktreepath)' refs/heads | awk -v d=\"$d\" 'NF == 1 && $1 != d {print $1}' | xargs -r git branch -D; }; f"
+
+    # Deletes local branches whose upstream has been deleted (e.g. merged PRs)
+    gone = "!git fetch --prune && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | xargs -r git branch -D"
+
+    # Switches to the default branch (see switch-default) and deletes the branch you were on
+    # (refuses on the default branch or in a linked worktree)
+    done = "!f() { if [ \"$(git rev-parse --absolute-git-dir)\" != \"$(git rev-parse --path-format=absolute --git-common-dir)\" ]; then echo \"git done: in a linked worktree, use 'worktree remove' instead\" >&2; return 1; fi; b=$(git branch --show-current) && d=$(git default-branch) || return 1; if [ -z \"$b\" ] || [ \"$b\" = \"$d\" ]; then echo \"git done: not on a feature branch\" >&2; return 1; fi; git switch-default; [ \"$(git branch --show-current)\" != \"$b\" ] && git branch -D \"$b\"; }; f"
