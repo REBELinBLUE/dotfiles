@@ -89,6 +89,8 @@ cask 'rebelinblue/taps/coolterm'
 cask 'rebelinblue/taps/mqtt-explorer'
 # Mp4 meta-data editor
 cask 'rebelinblue/taps/metaz'
+
+# Custom cask
 # Photo geocoding and geotagging tool
 cask 'rebelinblue/taps/houdahgeo'
 
