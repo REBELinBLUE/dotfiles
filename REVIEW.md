@@ -10,9 +10,17 @@ No secrets found in tracked files or git history.
   Executable, and first real action is `ykman openpgp reset -f` (line 10). `KEYID` never set (line 53 commented) so `gpg --edit-key $KEYID` runs empty. `no-greating` typo (line 36) makes gpg error. `unset $GNUPGHOME` (line 133) should be `unset GNUPGHOME`. `sudo cp -avi $GNUPGHOME ~/Scratch` (line 95) misses the `.asc` exports written to cwd, so line 136 finds nothing.
   Fix: `chmod -x`, add a confirmation or `exit 1` guard before the reset, fix typo/unset/KEYID.
 
-- [ ] **Two GnuPG installs; wakeup restarts the wrong one** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_99-gpgconf-restart.sh.tmpl`)
-  `gpg` on PATH is Homebrew 2.5, but wakeup and `pinentry-program` use MacGPG2 2.2. Wakeup also uses `pkill -9 gpg-agent` rather than `gpgconf --kill`. Neither GPG Suite nor `pinentry-mac` is in the Brewfiles (only curses `pinentry`, `all.Brewfile:314`), so a fresh Mac has no working PIN entry.
-  Fix: pick one. For brew: add `pinentry-mac`, set `pinentry-program /opt/homebrew/bin/pinentry-mac`, wakeup uses `/opt/homebrew/bin/gpgconf --kill gpg-agent` then `--launch gpg-agent`, update the gpg onchange script path, and drop `/usr/local/MacGPG2/bin` from `PATH` in `conf.d/01-macos.fish:48-49`.
+- [ ] **Migrate from GPG Suite (MacGPG2) to Homebrew `gnupg`** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_99-gpgconf-restart.sh.tmpl`)
+  The two-installs problem is gone: Homebrew `gnupg` only came in via `poppler` → `gpgme`, removed in `1f02241` (2026-12-16), so MacGPG2 2.2.41 is the only GnuPG. But GnuPG 2.2 is end of life (believed EOL end of 2024) and GPG Suite is still on it. GPG Suite isn't in the Brewfiles either (`cask 'gpg-suite-no-mail'` commented out, `all.Brewfile:466`), so a fresh Mac gets no GnuPG at all.
+  Migration:
+  - Brewfile: add `brew 'gnupg'` and `brew 'pinentry-mac'` under `# Yubikey`. The commented `brew 'pinentry'` (`all.Brewfile:314`) can be deleted: it's the terminal pinentry, left over from `a7d2d42` in old-dotfiles (2020-08-27) where `pinentry-mac` was meant to be dropped.
+  - `gpg-agent.conf`: `pinentry-program /opt/homebrew/bin/pinentry-mac`. While there, fix the "cache PIN" comment (the TTLs cover passphrases, not the card PIN).
+  - `.wakeup`: switch the three MacGPG2 paths to `/opt/homebrew/bin/gpgconf` and `/opt/homebrew/bin/gpg`.
+  - `run_onchange_after_99-gpgconf-restart.sh.tmpl`: `gpgconf=/opt/homebrew/bin/gpgconf` (currently exits silently if the MacGPG2 path is missing).
+  - `conf.d/01-macos.fish:48-49`: drop `/usr/local/MacGPG2/bin` from `PATH`, and the commented MacGPG2 `MANPATH` line (`:96`). Remove the dead `gpgconf --launch` block in `config.fish:38-40`.
+  - `scdaemon.conf`: check the card works with Homebrew's scdaemon; consider dropping `reader-port` (name changes with enabled YubiKey interfaces).
+  - Uninstall GPG Suite properly (its uninstaller, not just deleting the app) so the `org.gpgtools.*` launchd jobs and `/usr/local/bin/gpg` → MacGPG2 symlink go. Keyrings in `~/.gnupg` are shared, so no key migration needed. Delete stray `~/.gnupg/gpg-agent.conf.bak` and `pinentry-ide.sh`.
+  - Test with the YubiKey plugged in: `gpg --card-status`, then sign and decrypt something.
 
 ## Medium
 

@@ -77,6 +77,8 @@ cask 'raspberry-pi-imager'
 cask 'openmtp'
 # Computer backup restore client
 cask 'backblaze-restore'
+# API documentation browser and code snippet manager
+cask 'dash'
 
 # Can no longer be installed by cask due to failing gatekeeper
 # Serial port terminal

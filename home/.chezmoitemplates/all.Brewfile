@@ -311,7 +311,11 @@ brew 'rust'
 # Yubikey
 ##########
 # Passphrase entry dialog utilizing the Assuan protocol
-brew 'pinentry'
+# brew 'pinentry' # Probably unused
+# GNU Privacy Guard (OpenPGP)
+# brew 'gnupg'
+# Pinetry for GPG on Mac
+# brew 'pinentry-mac'
 # Tool for managing your YubiKey configuration
 brew 'ykman'
 
@@ -450,9 +454,7 @@ cask 'sky'
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask 'ghostty'
 # PDF reader, editor and annotator
-cask 'pdf-expert'
-# API documentation browser and code snippet manager
-cask 'dash'
+
 # Email client
 cask 'fastmail'
 
