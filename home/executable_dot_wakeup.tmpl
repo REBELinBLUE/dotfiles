@@ -1,8 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-/usr/local/MacGPG2/bin/gpgconf --kill gpg-agent
-/usr/local/MacGPG2/bin/gpgconf --launch gpg-agent
-/usr/local/MacGPG2/bin/gpg --card-status > /dev/null
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+gpgconf --kill gpg-agent
+gpgconf --launch gpg-agent
+gpg --card-status > /dev/null
 
 {{- if eq .machine "work" }}
 # Only open MuteMe-Client on weekdays between 8am and 6pm on the work laptop

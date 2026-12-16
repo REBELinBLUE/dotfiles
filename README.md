@@ -33,7 +33,7 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 - `.chezmoiscripts/run_onchange_after_06-nvm-lts-install.sh.tmpl`: Runs once to install the latest Node LTS with nvm, make it the default and symlink it to `~/.nvm/default` for the fish `PATH`. Only runs again if the script itself changes
 - `.chezmoiscripts/run_onchange_after_07-bat-cache.sh.tmpl`: Runs whenever `private_dot_config/bat/themes/Afterglow.tmTheme` changes to rebuild bat's cache with `bat cache --build`, which bat needs before it can use a custom theme. macOS only
 - `.chezmoiscripts/run_onchange_after_load-launchagents.sh.tmpl`: Runs whenever the 1Password `SSH_AUTH_SOCK` LaunchAgent changes to reload it. The agent links the 1Password SSH agent socket to launchd's `SSH_AUTH_SOCK`, so GUI apps and terminals use it
-- `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless MacGPG2 is installed
+- `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless Homebrew `gnupg` is installed
 
 These scripts set up the initial applications, plugins etc, or install new ones when the relevant file changes. Updates are done by Topgrade. Apart from fisher, which syncs with its file, they never remove things, see the next section
 

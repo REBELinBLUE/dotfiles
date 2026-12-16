@@ -4,21 +4,7 @@ Review done 2026-12-09 by Opus 5.5.
 
 No secrets found in tracked files or git history.
 
-## High
-
-- [ ] **Migrate from GPG Suite (MacGPG2) to Homebrew `gnupg`** (`home/executable_dot_wakeup.tmpl:3-5`, `home/private_dot_gnupg/private_gpg-agent.conf:3`, `run_onchange_after_99-gpgconf-restart.sh.tmpl`)
-  The two-installs problem is gone: Homebrew `gnupg` only came in via `poppler` → `gpgme`, removed in `1f02241` (2026-12-16), so MacGPG2 2.2.41 is the only GnuPG. But GnuPG 2.2 is end of life (believed EOL end of 2024) and GPG Suite is still on it. GPG Suite isn't in the Brewfiles either (`cask 'gpg-suite-no-mail'` commented out, `all.Brewfile:466`), so a fresh Mac gets no GnuPG at all.
-  Migration:
-  - Brewfile: add `brew 'gnupg'` and `brew 'pinentry-mac'` under `# Yubikey`. The commented `brew 'pinentry'` (`all.Brewfile:314`) can be deleted: it's the terminal pinentry, left over from `a7d2d42` in old-dotfiles (2020-08-27) where `pinentry-mac` was meant to be dropped.
-  - `gpg-agent.conf`: `pinentry-program /opt/homebrew/bin/pinentry-mac`. While there, fix the "cache PIN" comment (the TTLs cover passphrases, not the card PIN).
-  - `.wakeup`: switch the three MacGPG2 paths to `/opt/homebrew/bin/gpgconf` and `/opt/homebrew/bin/gpg`.
-  - `run_onchange_after_99-gpgconf-restart.sh.tmpl`: `gpgconf=/opt/homebrew/bin/gpgconf` (currently exits silently if the MacGPG2 path is missing).
-  - `conf.d/01-macos.fish:48-49`: drop `/usr/local/MacGPG2/bin` from `PATH`, and the commented MacGPG2 `MANPATH` line (`:96`). Remove the dead `gpgconf --launch` block in `config.fish:38-40`.
-  - `scdaemon.conf`: check the card works with Homebrew's scdaemon; consider dropping `reader-port` (name changes with enabled YubiKey interfaces).
-  - Uninstall GPG Suite properly (its uninstaller, not just deleting the app) so the `org.gpgtools.*` launchd jobs and `/usr/local/bin/gpg` → MacGPG2 symlink go. Keyrings in `~/.gnupg` are shared, so no key migration needed. Delete stray `~/.gnupg/gpg-agent.conf.bak` and `pinentry-ide.sh`.
-  - Test with the YubiKey plugged in: `gpg --card-status`, then sign and decrypt something.
-
-## Not yet managed: suggested additions
+## Suggested additions
 
 Checked 2026-12-14 against `chezmoi unmanaged` on the work Mac.
 

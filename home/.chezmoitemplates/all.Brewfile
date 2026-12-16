@@ -311,11 +311,11 @@ brew 'rust'
 # Yubikey
 ##########
 # Passphrase entry dialog utilizing the Assuan protocol
-# brew 'pinentry' # Probably unused
+brew 'pinentry'
 # GNU Privacy Guard (OpenPGP)
-# brew 'gnupg'
+brew 'gnupg'
 # Pinetry for GPG on Mac
-# brew 'pinentry-mac'
+brew 'pinentry-mac'
 # Tool for managing your YubiKey configuration
 brew 'ykman'
 
@@ -465,7 +465,5 @@ cask 'fastmail'
 # Pkg files which can't be installed as non admin user
 # Optimise your webcam, headset, and Logi Dock for video meetings
 # cask 'logitune'
-# Tools to protect your files
-# cask 'gpg-suite-no-mail'
 
 # VS Code extensions?

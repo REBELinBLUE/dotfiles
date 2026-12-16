@@ -35,10 +35,6 @@ if status is-interactive
         end
     end
 
-    # if type -q gpgconf
-    #     gpgconf --launch gpg-agent
-    # end
-
     if test -e $HOME/.config/op/plugins.sh
         source $HOME/.config/op/plugins.sh
     end

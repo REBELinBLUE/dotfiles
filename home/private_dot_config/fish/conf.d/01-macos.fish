@@ -51,10 +51,6 @@ set -xg nvm_prefix $HOMEBREW_PREFIX/opt/nvm
 # shells don't duplicate entries. --global --path edits PATH directly instead of
 # the universal fish_user_paths.
 fish_add_path --global --path --append \
-            /usr/local/MacGPG2/bin
-            # FIXME: Do we need this along with the cli version?
-
-fish_add_path --global --path --append \
             $HOME/.local/bin \
             $HOME/.nvm/default/bin \
             $HOME/.krew/bin \
@@ -98,7 +94,6 @@ fish_add_path --global --path --move \
 #                $HOMEBREW_PREFIX/opt/mysql-client@8.4/share/man \
 #                $HOMEBREW_PREFIX/opt/postgresql@16/share/man \
 #                $HOMEBREW_PREFIX/share/man \
-#                /usr/local/MacGPG2/share/man \
 #                "" # Trailing ':' makes man also search its default dirs
 
 # Turn off noise from terragrunt
