@@ -44,6 +44,11 @@ Documents/
 .config/fish/completions/worktree.fish
 {{ end }}
 
+# Files only created when a work GitHub org is set
+{{ if not .workGithubOrg }}
+.config/git/work
+{{ end }}
+
 # Files only created on linux machines
 {{ if ne .machine "server" }}
 .ssh/authorized_keys

@@ -7,15 +7,17 @@
 
 [url "git@github.com:REBELinBLUE"]
     insteadOf = https://github.com/REBELinBLUE
+{{- if .workGithubOrg }}
 
-[url "git@github.com:work-org"]
-    insteadOf = https://github.com/work-org
+[url "git@github.com:{{ .workGithubOrg }}"]
+    insteadOf = https://github.com/{{ .workGithubOrg }}
 
-[includeIf "hasconfig:remote.*.url:git@github.com:work-org/**"]
+[includeIf "hasconfig:remote.*.url:git@github.com:{{ .workGithubOrg }}/**"]
     path = ~/.config/git/work
 
-[includeIf "hasconfig:remote.*.url:https://github.com/work-org/**"]
+[includeIf "hasconfig:remote.*.url:https://github.com/{{ .workGithubOrg }}/**"]
     path = ~/.config/git/work
+{{- end }}
 
 [apply]
     # Detect whitespace errors when applying a patch
