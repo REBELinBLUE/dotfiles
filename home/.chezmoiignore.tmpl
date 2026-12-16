@@ -2,7 +2,6 @@
 # Files only created on macOS machines
 {{ if ne .chezmoi.os "darwin" }}
 .Brewfile
-.krewfile
 .helmplugins
 .httpieplugins
 .sleep
@@ -14,6 +13,7 @@
 .composer/
 .docker/
 .gnupg/
+.homebrew/
 Library/
 Documents/
 .config/iterm2/ # FIXME: Move this maybe?
