@@ -39,6 +39,9 @@ brew 'aws-vault'
 # Nuke a whole AWS account and delete all its resources
 brew 'aws-nuke'
 
+# Feature-rich interactive Jira CLI
+brew 'jira-cli'
+
 # Terminal-based AI coding assistant
 cask 'claude-code@latest'
 
@@ -68,3 +71,6 @@ cask 'mimestream'
 # Pkg files which can't be installed as non admin user
 # cask 'zoom' 
 # cask 'microsoft-teams'
+
+# Not available in casks
+# k8sman
