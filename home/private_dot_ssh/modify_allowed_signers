@@ -4,13 +4,14 @@
   hand) and append my own signing key if an identical line isn't present.
 */ -}}
 {{- $out := .chezmoi.stdin -}}
-{{- $email := "" -}}
+{{- $emailRef := "" -}}
 {{- if eq .machine "work" -}}
-{{-   $email = "stephen@work.example" -}}
+{{-   $emailRef = .secrets.workEmail -}}
 {{- else if eq .machine "personal" -}}
-{{-   $email = "stephen@rebelinblue.com" -}}
+{{-   $emailRef = .secrets.personalEmail -}}
 {{- end -}}
-{{- if and $email (lookPath "op") -}}
+{{- if and $emailRef (lookPath "op") -}}
+{{-   $email := onepasswordRead $emailRef .secrets.onePasswordAccount | trim -}}
 {{-   $key := onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount | trim -}}
 {{-   $line := printf "%s namespaces=\"git\" %s" $email $key -}}
 {{-   if not (has $line (splitList "\n" $out)) -}}

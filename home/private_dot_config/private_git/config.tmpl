@@ -1,7 +1,7 @@
 [user]
     name = Stephen Ball
-    email = stephen@rebelinblue.com
 {{- if lookPath "op" }}
+    email = {{ onepasswordRead .secrets.personalEmail .secrets.onePasswordAccount | trim }}
     signingkey = {{ onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount | trim }}
 {{- end }}
 

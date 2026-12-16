@@ -15,6 +15,12 @@ fish -c '
         or exit 1
     end
 
+    # Temporary fix for https://github.com/techwizrd/fishmarks/issues/28
+    # fishmarks conf.d does a top-level `return` when this is set, and fisher
+    # sources it mid-update: that return aborts fisher, leaving later plugins
+    # (fish-nvm, bass) deleted and never reinstalled
+    set --erase __fishmarks_conf_loaded
+
     fisher update
 '
 {{ end -}}

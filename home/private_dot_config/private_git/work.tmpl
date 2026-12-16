@@ -1,0 +1,4 @@
+[user]
+{{- if lookPath "op" }}
+    email = {{ onepasswordRead .secrets.workEmail .secrets.onePasswordAccount | trim }}
+{{- end }}
