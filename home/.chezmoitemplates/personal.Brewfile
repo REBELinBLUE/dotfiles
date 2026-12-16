@@ -1,3 +1,5 @@
+tap 'rebelinblue/taps', trusted: true
+
 # Additional brewfile only for personal Mac
 # Unified display of technical and tag data for audio/video
 brew 'media-info'
@@ -82,11 +84,13 @@ cask 'dash'
 
 # Can no longer be installed by cask due to failing gatekeeper
 # Serial port terminal
-# cask 'coolterm'
+cask 'rebelinblue/taps/coolterm'
 # Graphical MQTT client for browsing topics and inspecting messages
-# cask 'mqtt-explorer'
+cask 'rebelinblue/taps/mqtt-explorer'
 # Mp4 meta-data editor
-# cask 'metaz'
+cask 'rebelinblue/taps/metaz'
+# Photo geocoding and geotagging tool
+cask 'rebelinblue/taps/houdahgeo'
 
 # Pkg files which can't be installed as non admin user
 # Data backup and storage service
@@ -100,7 +104,6 @@ cask 'dash'
 
 # Not available in casks
 # Ejectify
-# Houdah geo
 # EspressoFlow Pro
 
 # iPad apps from Appstore, can't be installed using mas CLI

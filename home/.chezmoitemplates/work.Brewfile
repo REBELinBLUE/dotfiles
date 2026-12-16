@@ -49,8 +49,8 @@ cask 'claude-code@latest'
 mas 'HEIC Converter', id: 1294126402
 mas 'InYourFace', id: 1476964367
 
-# Installed automatically but IT not 
-# listed brew bundle clean tries to remove it
+# Installed automatically by IT, if not listed
+# brew bundle clean tries to remove it
 
 #############
 # Other apps

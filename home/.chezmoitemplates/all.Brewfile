@@ -2,18 +2,6 @@
 
 tap 'warrensbox/tap', trusted: true
 
-#tap 'little-angry-clouds/homebrew-my-brews', trusted: true
-#tap '1password/tap', trusted: { casks: ['1password-cli@beta'] }
-#tap 'derailed/popeye', trusted: true
-#tap 'alehouse/homebrew-unofficial'
-#tap 'wagoodman/dive', trusted: true
-#tap 'derailed/k9s', trusted: true
-#tap "alehouse/unofficial", trusted: true
-#tap "arttor/tap", trusted: true
-#tap 'fairwindsops/tap', trusted: true
-#tap "golangci/tap", trusted: true
-#tap "thecasualcoder/stable", trusted: true
-
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 
