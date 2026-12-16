@@ -3,11 +3,12 @@
 
 set -euo pipefail
 
-github_token={{ onepasswordRead .secrets.composerGithubToken .secrets.onePasswordAccount | squote }}
+export COMPOSER_GITHUB_TOKEN={{ onepasswordRead .secrets.composerGithubToken .secrets.onePasswordAccount | squote }}
 
+# Token goes via the environment, not argv, so it isn't visible in ps.
 # Match JSON formatting (tab indent, no trailing newline)
-out="$(jq -n -e --tab --arg token "$github_token" \
-  '(try input catch {}) // {} | .["github-oauth"]["github.com"] = $token')"
+out="$(jq -n -e --tab \
+  '(try input catch {}) // {} | .["github-oauth"]["github.com"] = env.COMPOSER_GITHUB_TOKEN')"
 
 printf '%s' "$out"
 {{- end -}}

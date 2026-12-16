@@ -18,16 +18,6 @@ No secrets found in tracked files or git history.
   - Uninstall GPG Suite properly (its uninstaller, not just deleting the app) so the `org.gpgtools.*` launchd jobs and `/usr/local/bin/gpg` → MacGPG2 symlink go. Keyrings in `~/.gnupg` are shared, so no key migration needed. Delete stray `~/.gnupg/gpg-agent.conf.bak` and `pinentry-ide.sh`.
   - Test with the YubiKey plugged in: `gpg --card-status`, then sign and decrypt something.
 
-## Low
-
-- [ ] **Composer token visible in `ps`** (`dot_composer/modify_private_auth.json.tmpl:9`): `--arg token` puts it on jq's command line. Export it and use `env.TOKEN` in jq.
-- [ ] **Git config**:
-  - `pl` (line 198) hardcodes `master` for submodules.
-- [ ] **`sleepnas`** (`executable_sleepnas.tmpl:4`): `ssh nas "sudo halt &"` can fail silently; use `ssh -t nas sudo poweroff`.
-- [ ] **`php-switch`** (`executable_php-switch.tmpl:8-10`): no argument writes an empty `~/.php_version`.
-- [ ] **1Password `plugins.sh`** (`config.fish:42-43`) would override `functions/aws.fish` if an aws plugin were ever added.
-- [ ] **`fish_plugins.tmpl`**: fisher rewrites it, expect drift.
-
 ## Not yet managed: suggested additions
 
 Checked 2026-12-14 against `chezmoi unmanaged` on the work Mac.

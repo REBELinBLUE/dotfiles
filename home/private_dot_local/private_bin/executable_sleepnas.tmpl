@@ -1,5 +1,6 @@
 {{- if eq .machine "personal" -}}
 #!/usr/bin/env bash
 
-ssh nas "sudo halt &"
+# -t so sudo can prompt for a password; errors (no route, bad sudo) now show and fail
+exec ssh -t nas "sudo /sbin/poweroff"
 {{ end -}}

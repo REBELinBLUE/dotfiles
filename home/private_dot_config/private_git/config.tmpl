@@ -196,7 +196,7 @@
     patch = !git --no-pager diff --no-color
 
     # Pull in remote changes for the current repository and all its submodules
-    pl = !"git pull; git submodule foreach git pull origin master"
+    pl = !"git pull && git submodule foreach 'git pull origin \"$(git default-branch)\"'"
 
     # Interactive rebase with the given number of latest commits
     reb = "!r() { git rebase --interactive HEAD~$1; }; r"

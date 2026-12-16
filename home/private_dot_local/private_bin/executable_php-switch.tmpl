@@ -2,10 +2,22 @@
 #!/usr/bin/env bash
 # Switch the symlinked PHP version
 
-set -e
+set -euo pipefail
+
+if [ $# -ne 1 ] || [ -z "$1" ]; then
+    echo "usage: $(basename "$0") <version>  (e.g. 8.3)" >&2
+    exit 1
+fi
 
 # FIXME: See if we can deprecate this
+# brew-php-switcher exits 0 even when it fails, so check the linked php instead
 brew-php-switcher "$1" -s
+
+active="$(/opt/homebrew/bin/php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null || true)"
+if [ "$active" != "$1" ]; then
+    echo "php-switch: switch to $1 failed (active: ${active:-none})" >&2
+    exit 1
+fi
 
 echo "$1" > "$HOME/.php_version"
 {{ end -}}
