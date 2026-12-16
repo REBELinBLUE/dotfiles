@@ -15,7 +15,6 @@ end
 set -xg HOMEBREW_PREFIX "/opt/homebrew"
 set -xg HOMEBREW_CELLAR "$HOMEBREW_PREFIX/Cellar"
 set -xg HOMEBREW_REPOSITORY "$HOMEBREW_PREFIX"
-set -xg HOMEBREW_CASK_OPTS "--appdir=$HOME/Applications"
 
 if test -n "$MANPATH" 
     set -xg MANPATH (string replace --regex '^:*(.*?):*$' ':$1' -- "$MANPATH")
