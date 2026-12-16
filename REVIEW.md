@@ -18,14 +18,6 @@ No secrets found in tracked files or git history.
   - Uninstall GPG Suite properly (its uninstaller, not just deleting the app) so the `org.gpgtools.*` launchd jobs and `/usr/local/bin/gpg` → MacGPG2 symlink go. Keyrings in `~/.gnupg` are shared, so no key migration needed. Delete stray `~/.gnupg/gpg-agent.conf.bak` and `pinentry-ide.sh`.
   - Test with the YubiKey plugged in: `gpg --card-status`, then sign and decrypt something.
 
-## Medium
-
-- [ ] **`worktree` script** (`home/private_dot_local/private_bin/executable_worktree.tmpl`)
-  - `remove` with a path relative to the repo root skips `sync_back_includes` (line 562), so changed `.envrc` etc. are lost. Resolve the path from `git worktree list --porcelain` first.
-  - `move -f x y` takes `-f` as the path (`cmd_move`, lines 493-509; completion offers `-f`). Parse options like `cmd_remove` does.
-  - No check for a bare `.bare` setup (`repo_root`, lines 170-180), so in a normal clone it creates worktrees inside the working tree. Require `basename "$common_dir"` = `.bare`.
-  - Stale comment at `completions/worktree.fish:1` ("worktree function (scripts/worktree.sh)"; it's now `~/.local/bin/worktree`). The earlier `--from=` vs `--from <ref>` mismatch couldn't be confirmed: the completion now uses `-l from -r` and handles `--from <ref>` itself.
-
 ## Low
 
 - [ ] **Composer token visible in `ps`** (`dot_composer/modify_private_auth.json.tmpl:9`): `--arg token` puts it on jq's command line. Export it and use `env.TOKEN` in jq.

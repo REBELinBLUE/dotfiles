@@ -1,4 +1,4 @@
-# Completions for the worktree function (scripts/worktree.sh)
+# Completions for the worktree script (~/.local/bin/worktree)
 
 set -l __worktree_commands init add list move remove prune repair help
 

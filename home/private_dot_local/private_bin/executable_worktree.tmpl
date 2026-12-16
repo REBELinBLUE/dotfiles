@@ -22,7 +22,7 @@ Usage:
                                                         copies gitignored files listed in .worktreeinclude;
                                                         --verbose lists each path copied)
   worktree list [args]                              List worktrees (git worktree list)
-  worktree move <worktree> <new-path>               Move a worktree (git worktree move)
+  worktree move [-f] <worktree> <new-path>          Move a worktree (git worktree move)
   worktree remove [--delete-branch] [--verbose] <path> [args]
                                                     Remove a worktree (git worktree remove);
                                                         --delete-branch also deletes its local branch;
@@ -173,6 +173,12 @@ repo_root() {
 
     if [ -z "$common_dir" ]; then
         err "Not inside a worktree setup. Run this from the repo folder or one of its worktrees."
+        exit 1
+    fi
+
+    # A normal clone would have worktrees created inside its working tree
+    if [ "$(basename "$common_dir")" != ".bare" ]; then
+        err "Not a worktree setup (no .bare folder). Use 'worktree init' to set one up."
         exit 1
     fi
 
@@ -491,26 +497,60 @@ cmd_list() {
 }
 
 cmd_move() {
-    if [ -z "$1" ] || [ -z "$2" ]; then
+    local opts=() src="" dest="" arg
+
+    # Options (e.g. -f, given twice to move a locked worktree) can come anywhere
+    for arg in "$@"; do
+        if [[ "$arg" == -* ]]; then
+            opts+=("$arg")
+        elif [ -z "$src" ]; then
+            src=$arg
+        elif [ -z "$dest" ]; then
+            dest=$arg
+        else
+            err "Too many arguments."
+            echo "Usage: worktree move [-f] <worktree> <new-path>" >&2
+            exit 1
+        fi
+    done
+
+    if [ -z "$src" ] || [ -z "$dest" ]; then
         err "Missing worktree or new path."
-        echo "Usage: worktree move <worktree> <new-path>" >&2
+        echo "Usage: worktree move [-f] <worktree> <new-path>" >&2
         exit 1
     fi
 
     ROOT=$(repo_root) || exit 1
-    OLD_PATH=$(abs_path "$1")
+    OLD_PATH=$(resolve_worktree "$src" "$ROOT")
 
-    git worktree move "$@" || exit 1
+    git worktree move "${opts[@]}" "$src" "$dest" || exit 1
 
     # Tidy up folders left empty by the move (e.g. feature/ after moving feature/x)
     [ -n "$OLD_PATH" ] && remove_empty_parents "$(dirname "$OLD_PATH")" "$ROOT"
 
-    echo "Moved $1 to $2"
+    echo "Moved $src to $dest"
 }
 
 # Print the paths in 'git worktree list --porcelain' output $1, one per line
 worktree_paths() {
     awk '/^worktree /{print substr($0, 10)}' <<<"$1"
+}
+
+# Print the registered worktree that path $1 refers to, trying it relative to the current
+# folder and then to the repo root $2 (git accepts both, e.g. feat/x from inside main/)
+resolve_worktree() {
+    local registered candidate
+    registered=$(worktree_paths "$(git worktree list --porcelain)")
+
+    for candidate in "$1" "$2/$1"; do
+        candidate=$(abs_path "${candidate%/}") || continue
+        if grep -qxF -- "$candidate" <<<"$registered"; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+
+    return 1
 }
 
 # Look up the branch for worktree path $1 in 'git worktree list --porcelain' output $2
@@ -558,8 +598,10 @@ cmd_remove() {
 
     ROOT=$(repo_root) || exit 1
 
-    if [ -d "$WORKTREE_PATH" ]; then
-        sync_back_includes "$ROOT" "$WORKTREE_PATH"
+    # Resolve the path the way git does, so feat/x from inside main/ still gets the offer
+    SYNC_PATH=$(resolve_worktree "$WORKTREE_PATH" "$ROOT")
+    if [ -n "$SYNC_PATH" ] && [ -d "$SYNC_PATH" ]; then
+        sync_back_includes "$ROOT" "$SYNC_PATH"
     fi
 
     BEFORE=$(git worktree list --porcelain)
