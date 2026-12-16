@@ -454,6 +454,7 @@ cask 'sky'
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask 'ghostty'
 # PDF reader, editor and annotator
+cask 'pdf-expert'
 
 # Email client
 cask 'fastmail'
