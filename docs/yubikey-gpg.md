@@ -5,7 +5,7 @@
 
 Steps for creating a new GPG key (a certify-only master key plus signing, encryption and authentication subkeys) and moving the subkeys onto a YubiKey.
 
-Most steps are interactive, so run them by hand rather than as a script. For a longer explanation of each step, and of the other YubiKey features (FIDO2, PIV, SSH), see [The Paranoid Lunatic's Guide to Yubikey](https://github.com/work-org/new-docs/blob/master/The%20Paranoid%20Lunatic's%20Guide%20to%20Yubikey.md).
+Most steps are interactive, so run them by hand rather than as a script.
 
 Based on [DataDog/yubikey](https://github.com/DataDog/yubikey) and [drduh/YubiKey-Guide](https://github.com/drduh/YubiKey-Guide/tree/1ad37577db92726eadde4dc302a6f982ba7e82dc#create-temporary-working-directory-for-gpg).
 

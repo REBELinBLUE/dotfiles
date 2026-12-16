@@ -8,6 +8,7 @@
 [url "git@github.com:REBELinBLUE"]
     insteadOf = https://github.com/REBELinBLUE
 
+{{- if eq .machine "work" }}
 [url "git@github.com:work-org"]
     insteadOf = https://github.com/work-org
 
@@ -16,6 +17,7 @@
 
 [includeIf "hasconfig:remote.*.url:https://github.com/work-org/**"]
     path = ~/.config/git/work
+{{- end }}
 
 [apply]
     # Detect whitespace errors when applying a patch
