@@ -1,8 +1,0 @@
-{{- if lookPath "op" -}}
-{{-   $key := onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount | trim -}}
-{{-   if eq .machine "work" -}}
-stephen@work.example namespaces="git" {{ $key }}
-{{   else if eq .machine "personal" -}}
-stephen@rebelinblue.com namespaces="git" {{ $key }}
-{{   end -}}
-{{- end -}}

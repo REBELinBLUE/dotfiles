@@ -1,0 +1,23 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Keep whatever is already in allowed_signers (e.g. colleagues' keys added by
+  hand) and append my own signing key if an identical line isn't present.
+*/ -}}
+{{- $out := .chezmoi.stdin -}}
+{{- $email := "" -}}
+{{- if eq .machine "work" -}}
+{{-   $email = "stephen@work.example" -}}
+{{- else if eq .machine "personal" -}}
+{{-   $email = "stephen@rebelinblue.com" -}}
+{{- end -}}
+{{- if and $email (lookPath "op") -}}
+{{-   $key := onepasswordRead .secrets.gitSigningKey .secrets.onePasswordAccount | trim -}}
+{{-   $line := printf "%s namespaces=\"git\" %s" $email $key -}}
+{{-   if not (has $line (splitList "\n" $out)) -}}
+{{-     if and $out (not (hasSuffix "\n" $out)) -}}
+{{-       $out = print $out "\n" -}}
+{{-     end -}}
+{{-     $out = print $out $line "\n" -}}
+{{-   end -}}
+{{- end -}}
+{{- $out -}}
