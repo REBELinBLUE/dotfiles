@@ -36,11 +36,9 @@ if [[ "$machine" == "work" ]]; then
   dockutil --add ~/Applications/PhpStorm.app --no-restart
   dockutil --add ~/Applications/IntelliJ\ IDEA.app --no-restart
   dockutil --add ~/Applications/DataGrip.app --no-restart
-  dockutil --add ~/Applications/k8sman.app --no-restart
+  dockutil --add ~/Applications/k8sman.app
 else
-  dockutil --add /Applications/MoneyWiz.app --no-restart
+  dockutil --add /Applications/MoneyWiz.app
 fi
-
-killall Dock
 
 brew uninstall dockutil
