@@ -1,0 +1,5 @@
+[core]
+    sshCommand = yubikey-notify-ssh
+
+[gpg]
+    program = yubikey-notify-sign

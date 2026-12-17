@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+
+# notify-send shim for macOS using terminal-notifier.
+
+usage() {
+  cat <<'EOF'
+Usage: notify-send [OPTION...] SUMMARY [BODY]
+
+Options:
+  -u, --urgency=LEVEL     low (silent), normal, or critical (ignores Do Not Disturb)
+  -a, --app-name=APP      use APP as the title; SUMMARY becomes the subtitle
+  -i, --icon=FILE         show FILE as the notification image
+  -t, --expire-time=TIME  accepted and ignored
+  -c, --category=TYPE     accepted and ignored
+  -h, --hint=HINT         accepted and ignored
+  -v, --version           print version and exit
+  -?, --help              show this help and exit
+EOF
+}
+
+urgency=normal app= icon=
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -u|--urgency)  urgency=$2; shift 2 ;;
+    --urgency=*)   urgency=${1#*=}; shift ;;
+    -a|--app-name) app=$2; shift 2 ;;
+    --app-name=*)  app=${1#*=}; shift ;;
+    -i|--icon)     icon=$2; shift 2 ;;
+    --icon=*)      icon=${1#*=}; shift ;;
+    -t|--expire-time|-c|--category|-h|--hint) shift 2 ;;
+    --expire-time=*|--category=*|--hint=*)    shift ;;
+    -v|--version)  echo "notify-send (macOS shim)"; exit 0 ;;
+    -\?|--help)    usage; exit 0 ;;
+    --)            shift; break ;;
+    -?*)           echo "notify-send: unknown option $1" >&2; usage >&2; exit 1 ;;
+    *)             break ;;
+  esac
+done
+
+case $# in
+  1) summary=$1 body= ;;
+  2) summary=$1 body=$2 ;;
+  0) echo "notify-send: no summary specified" >&2; usage >&2; exit 1 ;;
+  *) echo "notify-send: too many arguments" >&2; exit 1 ;;
+esac
+
+# Work out title / subtitle / message from what we were given.
+if [[ -n $app ]]; then
+  title=$app subtitle=$summary message=${body:-$summary}
+  [[ -z $body ]] && subtitle=
+elif [[ -n $body ]]; then
+  title=$summary subtitle= message=$body
+else
+  title= subtitle= message=$summary
+fi
+
+if ! command -v terminal-notifier >/dev/null; then
+  echo "notify-send: terminal-notifier not found (brew install terminal-notifier)" >&2
+  exit 1
+fi
+
+# A leading backslash stops terminal-notifier treating text starting with "-" as an option.
+args=(-message "\\$message")
+[[ -n $title ]]            && args+=(-title "\\$title")
+[[ -n $subtitle ]]         && args+=(-subtitle "\\$subtitle")
+[[ $urgency != low ]]      && args+=(-sound default)
+[[ $urgency == critical ]] && args+=(-ignoreDnD)
+[[ -f $icon ]]             && args+=(-contentImage "$icon")
+exec terminal-notifier "${args[@]}"

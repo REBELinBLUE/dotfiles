@@ -52,7 +52,7 @@ When removing things from dotfiles
 - `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
 - `macos/dock.sh`: Resets the Dock to the work or personal set of apps, using chezmoi's `machine` value or a `work`/`personal` argument (run manually)
 - `docs/yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey
-- `old-stuff/`: Legacy files from the old dotfiles, no longer used by anything
+- `old-stuff/`: Legacy files, no longer used by anything but kept around as they are interesting...
 
 ## TODO
 
