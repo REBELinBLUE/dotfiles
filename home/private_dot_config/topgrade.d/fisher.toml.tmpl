@@ -1,0 +1,13 @@
+{{- if lookPath "fish" -}}
+# Topgrade's built-in fisher update lives in the "shell" step, which runs
+# `fish -c "fisher update"`. That fish sources conf.d first, so fishmarks sets
+# __fishmarks_conf_loaded; when fisher re-sources conf.d mid-update the
+# fishmarks top-level `return` aborts fisher. Same workaround as
+# run_onchange_after_02-fisher-update.sh.tmpl, see
+# https://github.com/techwizrd/fishmarks/issues/28
+[misc]
+disable = ["shell"]
+
+[commands]
+"Fisher" = "fish -c 'set --erase __fishmarks_conf_loaded; fisher update'"
+{{ end }}
