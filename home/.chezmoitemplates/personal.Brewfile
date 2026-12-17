@@ -89,6 +89,8 @@ cask 'rebelinblue/taps/coolterm'
 cask 'rebelinblue/taps/mqtt-explorer'
 # Mp4 meta-data editor
 cask 'rebelinblue/taps/metaz'
+# Software for espress display
+cask 'rebelinblue/taps/espressoflo-pro'
 
 
 # Pkg files which can't be installed as non admin user
@@ -104,7 +106,6 @@ cask 'rebelinblue/taps/metaz'
 # Not available in casks
 # Ejectify
 # HoudhaGeo 7.2
-# EspressoFlow Pro
 
 # iPad apps from Appstore, can't be installed using mas CLI
 # BG Stats
