@@ -2341,7 +2341,7 @@
 			<key>Columns</key>
 			<integer>80</integer>
 			<key>Command</key>
-			<string>controller</string>
+			<string>ssh controller</string>
 			<key>Cursor Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -2374,7 +2374,7 @@
 				<real>0.08235294371843338</real>
 			</dict>
 			<key>Custom Command</key>
-			<string>SSH</string>
+			<string>Yes</string>
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Default Bookmark</key>
@@ -3248,6 +3248,8 @@
 			<integer>0</integer>
 			<key>Rows</key>
 			<integer>25</integer>
+			<key>Run Command In Login Shell</key>
+			<false/>
 			<key>Screen</key>
 			<integer>-1</integer>
 			<key>Scrollback Lines</key>
@@ -3611,7 +3613,7 @@
 			<key>Columns</key>
 			<integer>80</integer>
 			<key>Command</key>
-			<string>linode</string>
+			<string>ssh linode</string>
 			<key>Cursor Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -3644,7 +3646,7 @@
 				<real>0.08235294371843338</real>
 			</dict>
 			<key>Custom Command</key>
-			<string>SSH</string>
+			<string>Yes</string>
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Default Bookmark</key>
@@ -6147,7 +6149,7 @@
 			<key>Columns</key>
 			<integer>80</integer>
 			<key>Command</key>
-			<string>master</string>
+			<string>ssh master</string>
 			<key>Cursor Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -6180,7 +6182,7 @@
 				<real>0.08235294371843338</real>
 			</dict>
 			<key>Custom Command</key>
-			<string>SSH</string>
+			<string>Yes</string>
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Default Bookmark</key>
@@ -7417,7 +7419,7 @@
 			<key>Columns</key>
 			<integer>80</integer>
 			<key>Command</key>
-			<string>node-1</string>
+			<string>ssh node-1</string>
 			<key>Cursor Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -7450,7 +7452,7 @@
 				<real>0.08235294371843338</real>
 			</dict>
 			<key>Custom Command</key>
-			<string>SSH</string>
+			<string>Yes</string>
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Default Bookmark</key>
@@ -8687,7 +8689,7 @@
 			<key>Columns</key>
 			<integer>80</integer>
 			<key>Command</key>
-			<string>node-2</string>
+			<string>ssh node-2</string>
 			<key>Cursor Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -8720,7 +8722,7 @@
 				<real>0.08235294371843338</real>
 			</dict>
 			<key>Custom Command</key>
-			<string>SSH</string>
+			<string>Yes</string>
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Default Bookmark</key>
@@ -9957,7 +9959,7 @@
 			<key>Columns</key>
 			<integer>80</integer>
 			<key>Command</key>
-			<string>node-3</string>
+			<string>ssh node-3</string>
 			<key>Cursor Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -9990,7 +9992,7 @@
 				<real>0.08235294371843338</real>
 			</dict>
 			<key>Custom Command</key>
-			<string>SSH</string>
+			<string>Yes</string>
 			<key>Custom Directory</key>
 			<string>No</string>
 			<key>Default Bookmark</key>
