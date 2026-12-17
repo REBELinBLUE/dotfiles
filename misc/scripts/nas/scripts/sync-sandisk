@@ -5,30 +5,36 @@ set -eu
 SRC_ROOT="/mnt/md0/media"
 DST_ROOT="/mnt/usb/usbshare1/Media"
 
-mkdir -p /mnt/usb/usbshare1/media/Downloads/
-for D in /mnt/usb/usbshare1/Media/Downloads/*; do
-    if [ -d "${D}" ]; then
-        echo "${D}"
+mountpoint -q /mnt/usb/usbshare1 || { echo "/mnt/usb/usbshare1 is not mounted" >&2; exit 1; }
+
+sync_dir() {
+    rsync --exclude=".plexignore" \
+          -r -v \
+          --times \
+          --size-only \
+          --progress \
+          --no-perms \
+          --no-group \
+          --no-owner "$1/" "$2/"
+}
+
+# Only sync the Downloads/TV folders that already exist on the destination
+for SECTION in Downloads TV; do
+    mkdir -p "${DST_ROOT}/${SECTION}"
+    for D in "${DST_ROOT}/${SECTION}"/*; do
+        [ -d "${D}" ] || continue
         NAME=$(basename "${D}")
 
-        rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/Downloads/${NAME}/" "${D}/"
-    fi
-done
+        if [ ! -d "${SRC_ROOT}/${SECTION}/${NAME}" ]; then
+            echo "Skipping ${SECTION}/${NAME}: not found in ${SRC_ROOT}" >&2
+            continue
+        fi
 
-mkdir -p /mnt/usb/usbshare1/media/TV/
-for D in /mnt/usb/usbshare1/Media/TV/*; do
-    if [ -d "${D}" ]; then
         echo "${D}"
-        NAME=$(basename "${D}")
-
-        rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/TV/${NAME}/" "${D}/"
-    fi
+        sync_dir "${SRC_ROOT}/${SECTION}/${NAME}" "${D}"
+    done
 done
 
-rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/Jo/" "/mnt/usb/usbshare1/Media/Jo/"
-rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/Movies/" "/mnt/usb/usbshare1/Media/Movies/"
+sync_dir "${SRC_ROOT}/Movies" "${DST_ROOT}/Movies"
 
-
-find "${DST_ROOT}" -type d | while IFS= read -r d; do
-  [ -z "$(ls -A "$d" 2>/dev/null)" ] && rmdir "$d"
-done
+find "${DST_ROOT}" -mindepth 1 -depth -type d -empty -delete

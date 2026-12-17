@@ -1,4 +1,15 @@
 #!/bin/sh
 
-rsync --exclude .plexignore --times --size-only -r -av --progress /mnt/md0/media/TV/ /mnt/usb/usbshare2/TV/
-rsync --exclude .plexignore -r -av --progress /mnt/md0/media/TV/ /mnt/usb/usbshare2/TV/
+mountpoint -q /mnt/usb/usbshare2 || { echo "/mnt/usb/usbshare2 is not mounted" >&2; exit 1; }
+
+rsync --exclude .plexignore \
+    --times \
+    --size-only \
+    -r -av \
+    --progress \
+    /mnt/md0/media/TV/ /mnt/usb/usbshare2/TV/
+
+rsync --exclude .plexignore \
+    -r -av \
+    --progress \
+    /mnt/md0/media/TV/ /mnt/usb/usbshare2/TV/
