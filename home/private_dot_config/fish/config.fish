@@ -42,4 +42,9 @@ if status is-interactive
     if test -e $HOME/.iterm2_shell_integration.fish
         source $HOME/.iterm2_shell_integration.fish
     end
+
+    # Load any additional scripts
+    if test -e $HOME/.config/extras.fish
+        source $HOME/.config/extras.fish
+    end
 end
