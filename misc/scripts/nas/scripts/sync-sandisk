@@ -1,0 +1,34 @@
+#!/bin/sh
+
+set -eu
+
+SRC_ROOT="/mnt/md0/media"
+DST_ROOT="/mnt/usb/usbshare1/Media"
+
+mkdir -p /mnt/usb/usbshare1/media/Downloads/
+for D in /mnt/usb/usbshare1/Media/Downloads/*; do
+    if [ -d "${D}" ]; then
+        echo "${D}"
+        NAME=$(basename "${D}")
+
+        rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/Downloads/${NAME}/" "${D}/"
+    fi
+done
+
+mkdir -p /mnt/usb/usbshare1/media/TV/
+for D in /mnt/usb/usbshare1/Media/TV/*; do
+    if [ -d "${D}" ]; then
+        echo "${D}"
+        NAME=$(basename "${D}")
+
+        rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/TV/${NAME}/" "${D}/"
+    fi
+done
+
+rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/Jo/" "/mnt/usb/usbshare1/Media/Jo/"
+rsync --exclude=".plexignore" -r -v --times --size-only --progress --no-perms --no-group --no-owner "/mnt/md0/media/Movies/" "/mnt/usb/usbshare1/Media/Movies/"
+
+
+find "${DST_ROOT}" -type d | while IFS= read -r d; do
+  [ -z "$(ls -A "$d" 2>/dev/null)" ] && rmdir "$d"
+done

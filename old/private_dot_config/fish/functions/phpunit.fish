@@ -4,12 +4,12 @@ function phpunit -d "Runs PHPUnit" --wraps=phpunit
     if [ $status -eq 0 ]
         set TITLE "Success"
         set MESSAGE "Tests ran succesfully"
-        set IMAGE "$HOME/.local/share/chezmoi/old-stuff/icons/Success.icns"
+        set IMAGE "$HOME/.local/share/chezmoi/misc/icons/Success.icns"
         set SOUND "Glass"
     else if [ $status -eq 1 ]; or [ $status -eq 2 ]
         set TITLE "Failed"
         set MESSAGE "Tests are broken"
-        set IMAGE "$HOME/.local/share/chezmoi/old-stuff/icons/Failed.icns"
+        set IMAGE "$HOME/.local/share/chezmoi/misc/icons/Failed.icns"
         set SOUND "Basso"
     else
         return $status

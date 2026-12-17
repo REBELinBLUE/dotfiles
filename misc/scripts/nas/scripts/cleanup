@@ -1,0 +1,8 @@
+#!/bin/sh
+
+DIR=/mnt/md0/media
+#DIR=/mnt/usb/usbshare1
+
+find $DIR -type f -name '._*' -exec rm -f {} \;
+
+find $DIR -type f -name '.DS_Store' -exec rm -f {} \;
