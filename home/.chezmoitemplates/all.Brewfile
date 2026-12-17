@@ -1,6 +1,7 @@
 # Taps
 
 tap 'warrensbox/tap', trusted: true
+tap 'rebelinblue/taps', trusted: true
 
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
@@ -443,9 +444,11 @@ cask 'sky'
 cask 'ghostty'
 # PDF reader, editor and annotator
 cask 'pdf-expert'
-
 # Email client
 cask 'fastmail'
+
+# Software for espresso display
+cask 'rebelinblue/taps/espressoflow-pro'
 
 # Password manager
 # cask '1password', args: { appdir: "/Applications" } # Does not work outside of /Applications

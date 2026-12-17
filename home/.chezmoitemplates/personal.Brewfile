@@ -1,5 +1,3 @@
-tap 'rebelinblue/taps', trusted: true
-
 # Additional brewfile only for personal Mac
 # Unified display of technical and tag data for audio/video
 brew 'media-info'
@@ -89,9 +87,6 @@ cask 'rebelinblue/taps/coolterm'
 cask 'rebelinblue/taps/mqtt-explorer'
 # Mp4 meta-data editor
 cask 'rebelinblue/taps/metaz'
-# Software for espress display
-cask 'rebelinblue/taps/espressoflo-pro'
-
 
 # Pkg files which can't be installed as non admin user
 # Data backup and storage service
