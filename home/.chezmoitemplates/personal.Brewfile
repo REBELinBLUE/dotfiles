@@ -90,9 +90,6 @@ cask 'rebelinblue/taps/mqtt-explorer'
 # Mp4 meta-data editor
 cask 'rebelinblue/taps/metaz'
 
-# Custom cask
-# Photo geocoding and geotagging tool
-cask 'rebelinblue/taps/houdahgeo'
 
 # Pkg files which can't be installed as non admin user
 # Data backup and storage service
@@ -106,6 +103,7 @@ cask 'rebelinblue/taps/houdahgeo'
 
 # Not available in casks
 # Ejectify
+# HoudhaGeo 7.2
 # EspressoFlow Pro
 
 # iPad apps from Appstore, can't be installed using mas CLI
