@@ -1,26 +1,32 @@
-function phpunit -d "Runs PHPUnit" --wraps=phpunit
-    php (which phpunit) "$argv"
-
-    if [ $status -eq 0 ]
-        set TITLE "Success"
-        set MESSAGE "Tests ran succesfully"
-        set IMAGE "$HOME/.local/share/chezmoi/misc/icons/Success.icns"
-        set SOUND "Glass"
-    else if [ $status -eq 1 ]; or [ $status -eq 2 ]
-        set TITLE "Failed"
-        set MESSAGE "Tests are broken"
-        set IMAGE "$HOME/.local/share/chezmoi/misc/icons/Failed.icns"
-        set SOUND "Basso"
-    else
-        return $status
+function phpunit -d "Runs PHPUnit with a desktop notification"
+    set -l bin vendor/bin/phpunit
+    test -x $bin; or set bin (command -s phpunit)
+    if test -z "$bin"
+        echo "phpunit: not found" >&2
+        return 127
     end
 
-    set -l PREFIX (brew --prefix terminal-notifier)
+    php $bin $argv
+    set -l rc $status
 
-    eval $PREFIX/bin/terminal-notifier -activate "com.googlecode.iTerm2" \
-                                       -contentImage "$IMAGE" \
-                                       -title "PHPUnit" \
-                                       -subtitle "$TITLE" \
-                                       -sound "$SOUND" \
-                                       -message "$MESSAGE"
+    set -l icons $HOME/.local/share/chezmoi/misc/icons
+    switch $rc
+        case 0
+            set -f subtitle Success; set -f message "Tests ran successfully"
+            set -f image $icons/Success.icns; set -f sound Glass
+        case 1 2
+            set -f subtitle Failed; set -f message "Tests are broken"
+            set -f image $icons/Failed.icns; set -f sound Basso
+        case '*'
+            set -f subtitle Error; set -f message "PHPUnit exited with $rc"
+            set -f image $icons/Failed.icns; set -f sound Basso
+    end
+
+    if command -q terminal-notifier
+        terminal-notifier -activate com.googlecode.iTerm2 \
+            -contentImage $image -title PHPUnit -subtitle $subtitle \
+            -sound $sound -message $message >/dev/null
+    end
+
+    return $rc
 end
