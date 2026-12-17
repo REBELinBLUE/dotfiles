@@ -44,10 +44,6 @@ When removing things from dotfiles
 - `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
 - `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins & httpie plugins to be removed, or paths to be deleted (asks for confirmation). It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only). Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
 
-### Adding custom variables & functions to fish
-
-If `~/.config/extras.fish` exists, it will be sourced along with the other files. You can use this to add a few custom functions, or to add variables you don’t want to commit to a public repository.
-
 ### Other files
 
 - `.chezmoiexternal.toml`: Clones nano syntax highlighting into `~/.local/share/nano-highlight`, refreshed weekly
