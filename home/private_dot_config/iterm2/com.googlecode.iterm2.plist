@@ -833,7 +833,7 @@
 	<key>HideMenuBarInFullscreen</key>
 	<true/>
 	<key>HideTab</key>
-	<false/>
+	<true/>
 	<key>HotkeyMigratedFromSingleToMulti</key>
 	<true/>
 	<key>IRMemory</key>
@@ -2151,6 +2151,8 @@
 	<key>TabStyleWithAutomaticOption</key>
 	<integer>5</integer>
 	<key>TabViewType</key>
+	<integer>2</integer>
+	<key>TerminalVMargin</key>
 	<integer>2</integer>
 	<key>ToolbeltTools</key>
 	<array>
