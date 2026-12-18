@@ -1,0 +1,16 @@
+# vi: ft=dosini
+# Only the settings that differ from mycli's defaults: mycli loads its own
+# myclirc first and applies this file on top.
+[main]
+
+# Show result sets vertically (like \G) when they're too wide for the window
+auto_vertical_output = True
+
+# Skip the version, help and goodbye text
+less_chatty = True
+
+# Plain ASCII tables, which paste cleanly (default: mysql_unicode)
+table_format = ascii
+
+# Completions insert keywords in upper case (default: auto)
+keyword_casing = upper

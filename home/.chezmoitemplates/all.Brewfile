@@ -267,6 +267,8 @@ brew 'fd'
 brew 'watch'
 # Simplistic interactive filtering tool
 brew 'peco'
+# Command-line fuzzy finder (used by the db fish function)
+brew 'fzf'
 # Shortcut for the 'ps aux | grep' idiom
 brew 'psgrep'
 # Search tool like grep and The Silver Searcher

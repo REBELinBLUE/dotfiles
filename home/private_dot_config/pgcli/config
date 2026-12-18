@@ -1,0 +1,13 @@
+# vi: ft=dosini
+# Only the settings that differ from pgcli's defaults: pgcli loads its own
+# pgclirc first and applies this file on top.
+[main]
+
+# Use expanded output (like \x auto) when results are too wide for the window
+auto_expand = True
+
+# Skip the version, help and goodbye text
+less_chatty = True
+
+# Completions insert keywords in upper case (default: auto)
+keyword_casing = upper
