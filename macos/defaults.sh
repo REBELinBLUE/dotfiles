@@ -42,7 +42,7 @@ defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
 defaults write com.apple.SoftwareUpdate ScheduleFrequency -int 1
 
 # Disable Resume system-wide
-defaults write com.apple.systempreferences NSQuitAlwaysKeepsWindows -bool false
+defaults write NSGlobalDomain NSQuitAlwaysKeepsWindows -bool false
 
 # Disable smart quotes as they’re annoying when typing code
 defaults write NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled -bool false
@@ -63,6 +63,12 @@ defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
 # Hide Siri from menu bar
 defaults write com.apple.Siri StatusMenuVisible -bool false
+
+# Hide the input source (keyboard layout) menu from the menu bar
+defaults write com.apple.TextInputMenu visible -bool false
+
+# Menu bar: show battery percentage
+defaults -currentHost write com.apple.controlcenter BatteryShowPercentage -bool true
 
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
@@ -89,6 +95,16 @@ defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryCli
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.threeFingerHorizSwipeGesture -int 2
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerHorizSwipeGesture -int 2
 
+# Trackpad: disable three-finger tap to look up
+defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerTapGesture -int 0
+defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerTapGesture -int 0
+
+# Trackpad: enable the App Exposé gesture
+defaults write com.apple.dock showAppExposeGestureEnabled -bool true
+
+# Don't turn dictation on automatically
+defaults write com.apple.HIToolbox AppleDictationAutoEnable -int 0
+
 # Set language and text formats
 defaults write NSGlobalDomain AppleLanguages -array "en-GB"
 defaults write NSGlobalDomain AppleLocale -string "en_GB"
@@ -106,6 +122,9 @@ defaults write com.apple.screensaver askForPasswordDelay -int 0
 
 # Save screenshots in PNG format (other options: BMP, GIF, JPG, PDF, TIFF)
 defaults write com.apple.screencapture type -string "png"
+
+# Show mouse clicks in screen recordings
+defaults write com.apple.screencapture showsClicks -bool true
 
 ###############################################################################
 # Photos                                                                      #
@@ -193,8 +212,8 @@ defaults write com.apple.dock show-process-indicators -bool true
 # Minimize windows into their application’s icon
 defaults write com.apple.dock minimize-to-application -bool true
 
-# Automatically hide and show the Dock
-defaults write com.apple.dock autohide -bool true
+# Keep the Dock visible (don't automatically hide it)
+defaults write com.apple.dock autohide -bool false
 
 # Make Dock icons of hidden applications translucent
 defaults write com.apple.dock showhidden -bool true
@@ -251,9 +270,13 @@ defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string
 # Terminal                                                                    #
 ###############################################################################
 
+# Import the Afterglow profile (font and colours), then use it for new and startup windows
 # open -g -a /System/Applications/Utilities/Terminal.app $HOME/.local/share/chezmoi/mac/prefs/IR_Black.terminal
-# open -g -a /System/Applications/Utilities/Terminal.app $HOME/.local/share/chezmoi/mac/prefs/Afterglow.terminal
-# FIXME: Set default profile and font
+
+open -g -a /System/Applications/Utilities/Terminal.app "$HOME/.local/share/chezmoi/macos/prefs/Afterglow.terminal"
+
+defaults write com.apple.terminal "Default Window Settings" -string "Afterglow"
+defaults write com.apple.terminal "Startup Window Settings" -string "Afterglow"
 
 # Only use UTF-8 in Terminal.app
 defaults write com.apple.terminal StringEncodings -array 4

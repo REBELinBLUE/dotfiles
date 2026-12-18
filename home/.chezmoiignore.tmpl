@@ -10,6 +10,7 @@
 .tfswitch.toml
 .tgswitch.toml
 .zprofile
+.zshrc
 .composer/
 .docker/
 .gnupg/
@@ -42,6 +43,11 @@ Documents/
 {{ if ne .machine "personal" }}
 .get_iplayer/
 .config/tvnamer/
+{{ end }}
+
+# Files only created on work machine
+{{ if ne .machine "work" }}
+.config/fish/conf.d/02-work.fish
 {{ end }}
 
 # Files only created when a work GitHub org is set
