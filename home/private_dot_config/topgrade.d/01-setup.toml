@@ -6,10 +6,8 @@ disable = [
     "jetbrains_phpstorm", 
     "jetbrains_idea", 
     "jetbrains_datagrip",
-    # would this conflict with extensions managed via setting sync or brew?
-    #"vscode",
-    "mas", # Not an admin user
-    #"containers" # causes allows alway dialog maybe, causes a lot of noise as it tries to update all containers including locally built ones
+    # Not an admin user
+    "mas",
 ]
 
 # Update chezmoi first
