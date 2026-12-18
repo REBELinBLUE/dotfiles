@@ -22,7 +22,7 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 
 - `.chezmoiscripts/run_after_01-hide-opt.sh.tmpl`: Hides `/opt` in Finder. Only runs when `/opt` exists and isn't already hidden
 - `.chezmoiscripts/run_after_02-docker-login.sh.tmpl`: Logs in to Docker Hub using credentials from 1Password. Only runs when the macOS keychain has no Docker Hub credential
-- `.chezmoiscripts/run_after_04-dropshare-ffmpeg.sh.tmpl`: Symlinks `/usr/local/bin/ffmpeg-static` to Homebrew's `ffmpeg`, which Dropshare uses to convert screen recordings. Only runs when Dropshare is installed and the link is missing or wrong
+- `.chezmoiscripts/run_after_03-dropshare-ffmpeg.sh.tmpl`: Symlinks `/usr/local/bin/ffmpeg-static` to Homebrew's `ffmpeg`, which Dropshare uses to convert screen recordings. Only runs when Dropshare is installed and the link is missing or wrong
 
 - `.chezmoiscripts/run_onchange_after_01-brew-install.sh.tmpl`: Runs whenever `private_dot_homebrew/Brewfile.tmpl` (`~/.homebrew/Brewfile`, which `brew bundle --global` finds) or one of the Brewfiles in `.chezmoitemplates/` (`all`, `personal`, `work`) changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
 - `.chezmoiscripts/run_onchange_after_02-fisher-update.sh.tmpl`: Runs whenever `private_dot_config/fish/fish_plugins.tmpl` changes to run `fisher update`, which syncs plugins with the file: installs new ones, updates all of them and removes any no longer listed. Installs fisher itself on a new machine

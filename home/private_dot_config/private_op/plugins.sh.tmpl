@@ -1,8 +1,6 @@
 export OP_PLUGIN_ALIASES_SOURCED=1
-{{- if eq .machine "personal" }}
 alias gh="OP_ACCOUNT=my.1password.com op plugin run -- gh"
+{{- if eq .machine "personal" }}
 alias linode-cli="op plugin run -- linode-cli"
 alias linode="op plugin run -- linode-cli"
-{{- else if eq .machine "work" }}
-alias gh="OP_ACCOUNT=my.1password.com op plugin run -- gh"
 {{- end }}
