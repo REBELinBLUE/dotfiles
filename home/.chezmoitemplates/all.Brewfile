@@ -328,8 +328,6 @@ brew 'ansible'
 # Checks ansible playbooks for practices and behaviour
 brew 'ansible-lint'
 
-# Batteries-included terminal file manager with rich previews
-brew 'elio'
 # SVG rendering tool and library
 brew 'resvg'
 # 7-Zip is a file archiver with a high compression ratio

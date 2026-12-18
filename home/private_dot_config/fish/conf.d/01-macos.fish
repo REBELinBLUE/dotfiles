@@ -114,5 +114,3 @@ set -xg NPM_CONFIG_LOGLEVEL "error"
 
 # Fix behat colours
 # set -xg BEHAT_PARAMS '{"formatters": {"pretty": {"output_styles": {"comment": ["blue"]}}}}'
-
-command -v elio >/dev/null && eval "$(elio shell init fish)"

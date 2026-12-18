@@ -3,7 +3,8 @@
 # What gets installed is in packages.yaml and .chezmoitemplates/*.Brewfile
 remove:
   # Homebrew formulae and casks (uninstalled with --zap)
-  brew: []
+  brew:
+    - elio
 
   # Helm plugin names
   helm:

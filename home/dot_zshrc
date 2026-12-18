@@ -2,5 +2,3 @@ HOMEBREW_COMMAND_NOT_FOUND_HANDLER="/opt/homebrew/Library/Homebrew/command-not-f
 if [ -f "$HOMEBREW_COMMAND_NOT_FOUND_HANDLER" ]; then
   source "$HOMEBREW_COMMAND_NOT_FOUND_HANDLER"
 fi
-
-command -v elio >/dev/null && eval "$(elio shell init zsh)"
