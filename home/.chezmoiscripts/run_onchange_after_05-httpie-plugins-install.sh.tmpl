@@ -1,7 +1,7 @@
-{{- if eq .chezmoi.os "darwin" -}}
+{{- if and (eq .chezmoi.os "darwin") .packages.httpie -}}
 #!/usr/bin/env bash
-# .httpieplugins: {{ include "dot_httpieplugins" | sha256sum }}
-# Install missing HTTPie plugins with HTTPie's own plugin manager (into ~/.config/httpie/plugins, for brew's httpie)
+# Install missing HTTPie plugins from .chezmoidata/packages.yaml with HTTPie's own plugin
+# manager (into ~/.config/httpie/plugins, for brew's httpie)
 
 set -euo pipefail
 
@@ -9,22 +9,18 @@ export PATH="/opt/homebrew/bin:$PATH"
 
 command -v httpie >/dev/null || exit 0
 
-httpieplugins_file="${HOME}/.httpieplugins"
-
-if [[ ! -f "$httpieplugins_file" ]]; then
-    exit 0
-fi
+plugins=(
+{{- range .packages.httpie }}
+    {{ . | quote }}
+{{- end }}
+)
 
 installed=$(httpie cli plugins list)
 
-while IFS= read -r plugin; do
-    # Skip comments and empty lines
-    [[ "$plugin" =~ ^[[:space:]]*# ]] && continue
-    [[ -z "$plugin" ]] && continue
-
+for plugin in "${plugins[@]}"; do
     if ! grep -q "^${plugin}[[:space:](]" <<<"$installed"; then
         echo "Installing HTTPie plugin $plugin..."
         httpie cli plugins install "$plugin"
     fi
-done < "$httpieplugins_file"
+done
 {{ end -}}

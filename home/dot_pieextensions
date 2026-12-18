@@ -1,6 +1,0 @@
-# PHP extensions installed with PIE into every Homebrew PHP version by
-# .chezmoiscripts/run_onchange_after_09-pie-extensions-install.sh.tmpl
-# One PIE package per line (vendor/package, optionally :constraint). Find them with `pie search`
-# The package name after the / must match the extension name
-xdebug/xdebug
-pecl/pcov

@@ -9,38 +9,48 @@ set -euo pipefail
 
 export PATH="/opt/homebrew/bin:$PATH"
 
-# FIXME: Would brew bundle clean --file=~/.Brewfile work for removing these packages?
+# Lists come from .chezmoidata/remove.yaml
+# FIXME: Would brew bundle cleanup --global --force work for removing these packages?
 # Homebrew packages to remove
 packages_to_remove=(
-
+{{- range .remove.brew }}
+    {{ . | quote }}
+{{- end }}
 )
 
 # Paths to remove
 paths_to_remove=(
-    # Left over config from brew install
-    # "$HOME/.gist"
-    # Left over repo from helm plugins
-    # "$HOME/Library/caches/helm/plugins/https-github.com-databus23-helm-diff/"
+{{- range .remove.paths }}
+    {{ . | quote }}
+{{- end }}
 )
 
 # Helm plugins to remove
 helm_plugins_to_remove=(
-    "diff"
+{{- range .remove.helm }}
+    {{ . | quote }}
+{{- end }}
 )
 
 # HTTPie plugins to remove
 httpie_plugins_to_remove=(
-    # "httpie-oauth"
+{{- range .remove.httpie }}
+    {{ . | quote }}
+{{- end }}
 )
 
 # PHP extensions to remove with PIE, from every Homebrew PHP version (vendor/package)
 pie_extensions_to_remove=(
-    # "pecl/pcov"
+{{- range .remove.pie }}
+    {{ . | quote }}
+{{- end }}
 )
 
 # Global npm packages to remove
 npm_packages_to_remove=(
-    "eslint"
+{{- range .remove.npm }}
+    {{ . | quote }}
+{{- end }}
 )
 
 # Remove Homebrew packages
@@ -99,15 +109,23 @@ fi
 
 # Remove paths
 for path in ${paths_to_remove[@]+"${paths_to_remove[@]}"}; do
+    path="${path/#\~/$HOME}"
     if [ -e "$path" ] || [ -L "$path" ]; then
         e_arrow "Removing $path..."
         rm -rI "$path"
     fi
 done
 
-if ! brew bundle cleanup --file=~/.Brewfile > /dev/null; then
+# Embedded rather than read from ~/.homebrew/Brewfile, which isn't written until after
+# this script runs. Also makes this script rerun whenever the Brewfile changes
+brewfile=$(cat <<'BREWFILE'
+{{ includeTemplate "private_dot_homebrew/Brewfile.tmpl" . }}
+BREWFILE
+)
+
+if ! brew bundle cleanup --file=- <<<"$brewfile" > /dev/null; then
     e_warning 'Unlisted Homebrew packages found.'
-    brew bundle cleanup --file=~/.Brewfile < /dev/null || true
+    brew bundle cleanup --file=- <<<"$brewfile" || true
 fi
 
 e_success "Cleanup complete"

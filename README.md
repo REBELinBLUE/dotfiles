@@ -24,17 +24,19 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 - `.chezmoiscripts/run_after_02-docker-login.sh.tmpl`: Logs in to Docker Hub using credentials from 1Password. Only runs when the macOS keychain has no Docker Hub credential
 - `.chezmoiscripts/run_after_04-dropshare-ffmpeg.sh.tmpl`: Symlinks `/usr/local/bin/ffmpeg-static` to Homebrew's `ffmpeg`, which Dropshare uses to convert screen recordings. Only runs when Dropshare is installed and the link is missing or wrong
 
-- `.chezmoiscripts/run_onchange_after_01-brew-install.sh.tmpl`: Runs whenever `dot_Brewfile.tmpl` or one of the Brewfiles in `.chezmoitemplates/` (`all`, `personal`, `work`) changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
+- `.chezmoiscripts/run_onchange_after_01-brew-install.sh.tmpl`: Runs whenever `private_dot_homebrew/Brewfile.tmpl` (`~/.homebrew/Brewfile`, which `brew bundle --global` finds) or one of the Brewfiles in `.chezmoitemplates/` (`all`, `personal`, `work`) changes to run `brew bundle` to install new software. Updates are done by topgrade. Does not remove things which have been removed from the file (see below)
 - `.chezmoiscripts/run_onchange_after_02-fisher-update.sh.tmpl`: Runs whenever `private_dot_config/fish/fish_plugins.tmpl` changes to run `fisher update`, which syncs plugins with the file: installs new ones, updates all of them and removes any no longer listed. Installs fisher itself on a new machine
 - `.chezmoiscripts/run_onchange_after_03-composer-install.sh.tmpl`: Runs whenever `dot_composer/composer.lock` changes to install new composer packages
-- `.chezmoiscripts/run_onchange_after_04-helm-plugins-install.sh.tmpl`: Runs whenever `dot_helmplugins` changes to install new helm plugins
-- `.chezmoiscripts/run_onchange_after_05-httpie-plugins-install.sh.tmpl`: Runs whenever `dot_httpieplugins` changes to install new HTTPie plugins
+- `.chezmoiscripts/run_onchange_after_04-helm-plugins-install.sh.tmpl`: Runs whenever `packages.helm` in `.chezmoidata/packages.yaml` changes to install new helm plugins
+- `.chezmoiscripts/run_onchange_after_05-httpie-plugins-install.sh.tmpl`: Runs whenever `packages.httpie` in `.chezmoidata/packages.yaml` changes to install new HTTPie plugins
 - `.chezmoiscripts/run_onchange_after_06-nvm-lts-install.sh.tmpl`: Runs once to install the latest Node LTS with nvm, make it the default and symlink it to `~/.nvm/default` for the fish `PATH`. Only runs again if the script itself changes
 - `.chezmoiscripts/run_onchange_after_07-bat-cache.sh.tmpl`: Runs whenever `private_dot_config/bat/themes/Afterglow.tmTheme` changes to rebuild bat's cache with `bat cache --build`, which bat needs before it can use a custom theme. macOS only
-- `.chezmoiscripts/run_onchange_after_08-npm-install.sh.tmpl`: Runs whenever `dot_npmfile` changes to install new global npm packages into the default nvm Node. `nvm-lts-update` carries them over when a new LTS is installed
-- `.chezmoiscripts/run_onchange_after_09-pie-extensions-install.sh.tmpl`: Runs whenever `dot_pieextensions` changes to install new PHP extensions with PIE into every Homebrew PHP version (`php`, `php@8.4`, ...). Topgrade upgrades them with `~/.local/bin/pie-upgrade`. Failures (often an extension not supporting a new PHP version yet) are only warnings, so change the file to retry
+- `.chezmoiscripts/run_onchange_after_08-npm-install.sh.tmpl`: Runs whenever `packages.npm` in `.chezmoidata/packages.yaml` changes to install new global npm packages into the default nvm Node. `nvm-lts-update` carries them over when a new LTS is installed
+- `.chezmoiscripts/run_onchange_after_09-pie-extensions-install.sh.tmpl`: Runs whenever `packages.pie` in `.chezmoidata/packages.yaml` changes to install new PHP extensions with PIE into every Homebrew PHP version (`php`, `php@8.4`, ...). Topgrade upgrades them with `~/.local/bin/pie-upgrade`. Failures (often an extension not supporting a new PHP version yet) are only warnings, so change the list to retry
 - `.chezmoiscripts/run_onchange_after_load-launchagents.sh.tmpl`: Runs whenever the 1Password `SSH_AUTH_SOCK` LaunchAgent changes to reload it. The agent links the 1Password SSH agent socket to launchd's `SSH_AUTH_SOCK`, so GUI apps and terminals use it
 - `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless Homebrew `gnupg` is installed
+
+The helm, HTTPie, npm and PIE scripts build their lists from `.chezmoidata/packages.yaml` when rendered, so no list file is written to `~`, and editing a list changes the script, which makes chezmoi rerun it.
 
 These scripts set up the initial applications, plugins etc, or install new ones when the relevant file changes. Updates are done by Topgrade. Apart from fisher, which syncs with its file, they never remove things, see the next section
 
@@ -43,7 +45,7 @@ These scripts set up the initial applications, plugins etc, or install new ones 
 When removing things from dotfiles
 
 - `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
-- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins, httpie plugins, PHP extensions & global npm packages to be removed, or paths to be deleted (asks for confirmation). It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only). Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
+- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the lists in `.chezmoidata/remove.yaml` to cause brew packages, helm plugins, httpie plugins, PHP extensions & global npm packages to be removed, or paths to be deleted (asks for confirmation). Reruns whenever those lists change. It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only), so it reruns whenever the Brewfile changes. Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
 
 ### Other files
 

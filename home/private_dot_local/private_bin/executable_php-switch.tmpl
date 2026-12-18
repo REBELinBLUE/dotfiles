@@ -18,6 +18,4 @@ if [ "$active" != "$1" ]; then
     echo "php-switch: switch to $1 failed (active: ${active:-none})" >&2
     exit 1
 fi
-
-echo "$1" > "$HOME/.php_version"
 {{ end -}}

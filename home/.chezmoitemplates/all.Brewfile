@@ -87,13 +87,16 @@ brew 'virtualenv'
 # Switch Apache / Valet / CLI configs between PHP versions
 brew 'brew-php-switcher'
 # General-purpose scripting language
-brew 'php'
+# Not linked: php@8.5 below is the `php` on PATH (composer and psysh run with it)
+brew 'php', link: false
 # General-purpose scripting language
 brew 'php@8.2'
 # General-purpose scripting language
 brew 'php@8.3'
 # General-purpose scripting language
 brew 'php@8.4'
+# General-purpose scripting language, linked as `php` (php-switch changes it until the next brew bundle)
+brew 'php@8.5', link: true
 # PHP Installer for Extensions
 brew 'pie'
 # Dependency Manager for PHP
