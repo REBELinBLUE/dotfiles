@@ -1,0 +1,5 @@
+{{- if lookPath "pie" }}
+# Upgrades PIE-installed PHP extensions in every Homebrew PHP version
+[commands]
+"PHP Extensions" = "~/.local/bin/pie-upgrade"
+{{ end }}

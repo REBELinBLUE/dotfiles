@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Upgrade PIE-installed PHP extensions in every Homebrew PHP version (run by topgrade)
+
+set -uo pipefail
+
+export PATH="/opt/homebrew/bin:$PATH"
+# Homebrew's PHP uses an external pcre2, so ext/pcre/php_pcre.h includes "pcre2.h", but
+# php-config doesn't add its include dir, and /opt/homebrew/include isn't searched by default
+export CPPFLAGS="-I/opt/homebrew/opt/pcre2/include${CPPFLAGS:+ $CPPFLAGS}"
+
+status=0
+
+for formula in $(brew list --formula | grep -E '^php(@[0-9.]+)?$'); do
+    prefix="/opt/homebrew/opt/$formula"
+
+    # Skip versions with no loaded PIE extensions: `pie upgrade` fails on those, including
+    # ones where an install failed (e.g. a new PHP an extension doesn't support yet)
+    pie show --no-interaction --with-php-config="$prefix/bin/php-config" 2>/dev/null | grep -q '(from 🥧' || continue
+
+    echo "Upgrading PHP extensions for $formula..."
+    pie upgrade --no-interaction \
+        --with-php-config="$prefix/bin/php-config" \
+        --with-phpize-path="$prefix/bin/phpize" || status=1
+done
+
+exit $status

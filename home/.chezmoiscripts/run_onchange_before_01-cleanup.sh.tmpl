@@ -33,6 +33,16 @@ httpie_plugins_to_remove=(
     # "httpie-oauth"
 )
 
+# PHP extensions to remove with PIE, from every Homebrew PHP version (vendor/package)
+pie_extensions_to_remove=(
+    # "pecl/pcov"
+)
+
+# Global npm packages to remove
+npm_packages_to_remove=(
+    "eslint"
+)
+
 # Remove Homebrew packages
 for package in ${packages_to_remove[@]+"${packages_to_remove[@]}"}; do
     if brew list "$package" &>/dev/null; then
@@ -59,6 +69,30 @@ if command -v httpie >/dev/null 2>&1; then
         if grep -q "^${plugin}[[:space:](]" <<<"$installed"; then
             e_arrow "Removing HTTPie plugin $plugin..."
             httpie cli plugins uninstall "$plugin"
+        fi
+    done
+fi
+
+# Remove PHP extensions
+if command -v pie >/dev/null 2>&1; then
+    for formula in $(brew list --formula | grep -E '^php(@[0-9.]+)?$'); do
+        prefix="/opt/homebrew/opt/$formula"
+        for package in ${pie_extensions_to_remove[@]+"${pie_extensions_to_remove[@]}"}; do
+            if pie show --with-php-config="$prefix/bin/php-config" 2>/dev/null | grep -q "$package"; then
+                e_arrow "Removing PHP extension $package from $formula..."
+                pie uninstall --no-interaction --with-php-config="$prefix/bin/php-config" "$package"
+            fi
+        done
+    done
+fi
+
+# Remove global npm packages (from the default nvm Node)
+npm_bin="$HOME/.nvm/default/bin"
+if [ -x "$npm_bin/npm" ]; then
+    for package in ${npm_packages_to_remove[@]+"${npm_packages_to_remove[@]}"}; do
+        if PATH="$npm_bin:$PATH" npm ls --global --depth=0 "$package" &>/dev/null; then
+            e_arrow "Removing npm package $package..."
+            PATH="$npm_bin:$PATH" npm uninstall --global "$package"
         fi
     done
 fi

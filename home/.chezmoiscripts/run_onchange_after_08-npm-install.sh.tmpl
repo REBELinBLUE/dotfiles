@@ -1,0 +1,35 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# .npmfile: {{ include "dot_npmfile" | sha256sum }}
+# Install missing global npm packages into the default nvm Node (set up by 06-nvm-lts-install)
+
+set -euo pipefail
+
+export PATH="$HOME/.nvm/default/bin:/opt/homebrew/bin:$PATH"
+
+command -v npm >/dev/null || exit 0
+
+npmfile="${HOME}/.npmfile"
+
+if [[ ! -f "$npmfile" ]]; then
+    exit 0
+fi
+
+while IFS= read -r package; do
+    # Skip comments and empty lines
+    [[ "$package" =~ ^[[:space:]]*# ]] && continue
+    [[ -z "$package" ]] && continue
+
+    # Strip any @version, keeping the leading @ of a scoped package
+    if [[ "$package" == @* ]]; then
+        name="@$(cut -d@ -f2 <<<"$package")"
+    else
+        name="${package%%@*}"
+    fi
+
+    if ! npm ls --global --depth=0 "$name" >/dev/null 2>&1; then
+        echo "Installing npm package $package..."
+        npm install --global "$package"
+    fi
+done < "$npmfile"
+{{ end -}}

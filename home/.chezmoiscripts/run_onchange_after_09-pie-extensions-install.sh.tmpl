@@ -1,0 +1,51 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/usr/bin/env bash
+# .pieextensions: {{ include "dot_pieextensions" | sha256sum }}
+# Install missing PHP extensions with PIE into every Homebrew PHP version (php, php@8.4, ...)
+
+set -uo pipefail
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+command -v pie >/dev/null || exit 0
+
+pieextensions_file="${HOME}/.pieextensions"
+
+if [[ ! -f "$pieextensions_file" ]]; then
+    exit 0
+fi
+
+# Homebrew's PHP uses an external pcre2, so ext/pcre/php_pcre.h includes "pcre2.h", but
+# php-config doesn't add its include dir, and /opt/homebrew/include isn't searched by default
+export CPPFLAGS="-I/opt/homebrew/opt/pcre2/include${CPPFLAGS:+ $CPPFLAGS}"
+
+failed=()
+
+for formula in $(brew list --formula | grep -E '^php(@[0-9.]+)?$'); do
+    prefix="/opt/homebrew/opt/$formula"
+
+    while IFS= read -r package; do
+        # Skip comments and empty lines
+        [[ "$package" =~ ^[[:space:]]*# ]] && continue
+        [[ -z "$package" ]] && continue
+
+        # vendor/name:constraint -> name
+        extension="${package#*/}"
+        extension="${extension%%:*}"
+
+        if ! "$prefix/bin/php" -r "exit(extension_loaded('$extension') ? 0 : 1);" 2>/dev/null; then
+            echo "Installing PHP extension $package for $formula..."
+            pie install --no-interaction \
+                --with-php-config="$prefix/bin/php-config" \
+                --with-phpize-path="$prefix/bin/phpize" \
+                "$package" || failed+=("$package for $formula")
+        fi
+    done < "$pieextensions_file"
+done
+
+# Only warn: an extension often doesn't support a new PHP version yet, so retrying
+# on every apply would just fail again. Change .pieextensions to retry
+if (( ${#failed[@]} )); then
+    printf 'pie: failed to install %s\n' "${failed[@]}" >&2
+fi
+{{ end -}}

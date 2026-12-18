@@ -31,6 +31,8 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 - `.chezmoiscripts/run_onchange_after_05-httpie-plugins-install.sh.tmpl`: Runs whenever `dot_httpieplugins` changes to install new HTTPie plugins
 - `.chezmoiscripts/run_onchange_after_06-nvm-lts-install.sh.tmpl`: Runs once to install the latest Node LTS with nvm, make it the default and symlink it to `~/.nvm/default` for the fish `PATH`. Only runs again if the script itself changes
 - `.chezmoiscripts/run_onchange_after_07-bat-cache.sh.tmpl`: Runs whenever `private_dot_config/bat/themes/Afterglow.tmTheme` changes to rebuild bat's cache with `bat cache --build`, which bat needs before it can use a custom theme. macOS only
+- `.chezmoiscripts/run_onchange_after_08-npm-install.sh.tmpl`: Runs whenever `dot_npmfile` changes to install new global npm packages into the default nvm Node. `nvm-lts-update` carries them over when a new LTS is installed
+- `.chezmoiscripts/run_onchange_after_09-pie-extensions-install.sh.tmpl`: Runs whenever `dot_pieextensions` changes to install new PHP extensions with PIE into every Homebrew PHP version (`php`, `php@8.4`, ...). Topgrade upgrades them with `~/.local/bin/pie-upgrade`. Failures (often an extension not supporting a new PHP version yet) are only warnings, so change the file to retry
 - `.chezmoiscripts/run_onchange_after_load-launchagents.sh.tmpl`: Runs whenever the 1Password `SSH_AUTH_SOCK` LaunchAgent changes to reload it. The agent links the 1Password SSH agent socket to launchd's `SSH_AUTH_SOCK`, so GUI apps and terminals use it
 - `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless Homebrew `gnupg` is installed
 
@@ -41,7 +43,7 @@ These scripts set up the initial applications, plugins etc, or install new ones 
 When removing things from dotfiles
 
 - `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
-- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins & httpie plugins to be removed, or paths to be deleted (asks for confirmation). It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only). Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
+- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the arrays to cause brew packages, helm plugins, httpie plugins, PHP extensions & global npm packages to be removed, or paths to be deleted (asks for confirmation). It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only). Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
 
 ### Other files
 
