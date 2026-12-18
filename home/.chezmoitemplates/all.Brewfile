@@ -328,10 +328,6 @@ brew 'ansible'
 # Checks ansible playbooks for practices and behaviour
 brew 'ansible-lint'
 
-# SVG rendering tool and library
-brew 'resvg'
-# 7-Zip is a file archiver with a high compression ratio
-brew 'sevenzip' #7zip
 # Version control system designed to be a better CVS
 brew 'subversion'
 
