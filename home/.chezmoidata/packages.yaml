@@ -1,0 +1,32 @@
+# Packages installed outside Homebrew by the run_onchange_after scripts in .chezmoiscripts/.
+# Each script embeds its list, so editing one here makes chezmoi rerun that script.
+# Removing an entry doesn't uninstall it: add it to remove.yaml as well.
+# Homebrew packages are in .chezmoitemplates/*.Brewfile.
+packages:
+  # Helm plugins (04-helm-plugins-install): name: git URL
+  helm: {}
+    # cm-push: https://github.com/chartmuseum/helm-push
+    # diff: https://github.com/databus23/helm-diff
+
+  # HTTPie plugins (05-httpie-plugins-install)
+  httpie:
+    - httpie-oauth
+    - httpie-jwt-auth
+
+  # Global npm packages, in the default nvm Node (08-npm-install).
+  # Optionally with a version, e.g. eslint@9
+  npm:
+    - "@bchatard/alfred-jetbrains"
+    # - "eslint"
+    # - "create-project"
+    # - "npm-check"
+    # - "jscs"
+    # - "json5"
+    # - "markdownlint-cli"
+
+  # PHP extensions installed with PIE into every Homebrew PHP version (09-pie-extensions-install).
+  # PIE package (vendor/package, optionally :constraint), the part after / must be the extension name.
+  # Find them with `pie search`
+  pie:
+    - xdebug/xdebug
+    - pecl/pcov

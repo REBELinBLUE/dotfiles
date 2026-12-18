@@ -1,0 +1,29 @@
+# Removed by .chezmoiscripts/run_onchange_before_01-cleanup, which reruns whenever these change.
+# Entries can stay after they're gone: each one is only removed if it's still there.
+# What gets installed is in packages.yaml and .chezmoitemplates/*.Brewfile
+remove:
+  # Homebrew formulae and casks (uninstalled with --zap)
+  brew: []
+
+  # Helm plugin names
+  helm:
+    - diff
+
+  # HTTPie plugins
+  httpie: []
+    # - httpie-oauth
+
+  # Global npm packages, from the default nvm Node
+  npm:
+    - eslint
+
+  # PIE packages (vendor/package), from every Homebrew PHP version
+  pie: []
+    # - pecl/pcov
+
+  # Files and directories (asks for confirmation). ~/ is expanded to the home directory
+  paths: []
+    # Left over config from brew install
+    # - ~/.gist
+    # Left over repo from helm plugins
+    # - ~/Library/Caches/helm/plugins/https-github.com-databus23-helm-diff/
