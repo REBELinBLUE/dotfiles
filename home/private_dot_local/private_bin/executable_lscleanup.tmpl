@@ -1,5 +1,5 @@
 {{- if eq .chezmoi.os "darwin" -}}
-#!/bin/sh
+#!/usr/bin/env bash
 # Rebuild the Launch Services database (fixes duplicate "Open With" entries)
 
 lsregister=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister

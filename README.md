@@ -47,11 +47,13 @@ When removing things from dotfiles
 
 - `.chezmoiexternal.toml`: Clones nano syntax highlighting into `~/.local/share/nano-highlight`, refreshed weekly
 - `private_dot_config/bat/themes/Afterglow.tmTheme`: bat theme with the same rules as the Afterglow theme VS Code uses, so files look the same in both. Only the background and gutter differ: they're the Afterglow terminal theme's
+- `private_dot_config/fish/functions/mycli.fish`, `pgcli.fish`: Run with no arguments, pick a MySQL or PostgreSQL Database item from 1Password with fzf (via `__op_database.fish`) and connect to it, passing the password through the environment rather than the command line. Items tagged `cli-hidden` are left out. With arguments they run the real command unchanged. macOS only
+- `dot_docker/daemon.json`: Sets Docker's `default-address-pools` to `10.10.0.0/16` so container networks don't clash with the VPN
 - `macos/defaults.sh`: macOS defaults, optionally applied by `install.sh`
 - `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
 - `macos/dock.sh`: Resets the Dock to the work or personal set of apps, using chezmoi's `machine` value or a `work`/`personal` argument (run manually)
 - `docs/yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey
-- `old-stuff/`: Legacy files, no longer used by anything but kept around as they are interesting...
+- `old/`: Legacy files, no longer used by anything but kept around as they are interesting...
 
 ## TODO
 
