@@ -1,3 +1,4 @@
+# TODO: Look at moving these to a fisher plugin?
 function __op_database --argument-names type --description 'Pick a 1Password Database item of a type and print its connection details'
     # Used by the mycli and pgcli wrappers. Lists the Database items of the
     # given type (mysql or postgresql) in every signed-in 1Password account,
