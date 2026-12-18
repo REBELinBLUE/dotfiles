@@ -625,209 +625,99 @@
 		<dict>
 			<key>Action</key>
 			<integer>39</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
-		</dict>
-		<key>0x2d-0x1c0000-0x1b-0x1</key>
-		<dict>
-			<key>Action</key>
-			<integer>28</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>2</integer>
-			<key>Text</key>
-			<string>8FDBDC5C-FA1A-4E39-A2D7-96503BDEADBD</string>
-			<key>Version</key>
-			<integer>2</integer>
-		</dict>
-		<key>0x5c-0x1c0000-0x2a-0x1</key>
-		<dict>
-			<key>Action</key>
-			<integer>29</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>2</integer>
-			<key>Text</key>
-			<string>8FDBDC5C-FA1A-4E39-A2D7-96503BDEADBD</string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0x9-0x40000</key>
 		<dict>
 			<key>Action</key>
 			<integer>32</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf700-0x300000</key>
 		<dict>
 			<key>Action</key>
 			<integer>7</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf701-0x300000</key>
 		<dict>
 			<key>Action</key>
 			<integer>6</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
+		</dict>
+		<key>0xf702-0x300000</key>
+		<dict>
+			<key>Action</key>
 			<integer>2</integer>
+			<key>Text</key>
+			<string></string>
 		</dict>
 		<key>0xf702-0x320000</key>
 		<dict>
 			<key>Action</key>
 			<integer>33</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
-		<key>0xf702-0x380000-0x7b-0x1</key>
+		<key>0xf703-0x300000</key>
 		<dict>
 			<key>Action</key>
-			<integer>2</integer>
-			<key>Apply Mode</key>
 			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf703-0x320000</key>
 		<dict>
 			<key>Action</key>
 			<integer>34</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
-		</dict>
-		<key>0xf703-0x380000-0x7c-0x1</key>
-		<dict>
-			<key>Action</key>
-			<integer>0</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
-			<key>Text</key>
-			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf729-0x100000</key>
 		<dict>
 			<key>Action</key>
 			<integer>5</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf72b-0x100000</key>
 		<dict>
 			<key>Action</key>
 			<integer>4</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf72c-0x100000</key>
 		<dict>
 			<key>Action</key>
 			<integer>9</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf72c-0x20000</key>
 		<dict>
 			<key>Action</key>
 			<integer>9</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf72d-0x100000</key>
 		<dict>
 			<key>Action</key>
 			<integer>8</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 		<key>0xf72d-0x20000</key>
 		<dict>
 			<key>Action</key>
 			<integer>8</integer>
-			<key>Apply Mode</key>
-			<integer>0</integer>
-			<key>Escaping</key>
-			<integer>1</integer>
 			<key>Text</key>
 			<string></string>
-			<key>Version</key>
-			<integer>2</integer>
 		</dict>
 	</dict>
 	<key>HapticFeedbackForEsc</key>
