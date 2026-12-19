@@ -1,0 +1,64 @@
+{{ if ne .machine "server" }}
+conf.d/01-server.fish
+{{ end }}
+
+{{ if ne .machine "work" }}
+conf.d/02-work.fish
+{{ end }}
+
+# Files only created on macOS machines
+{{ if ne .chezmoi.os "darwin" }}
+conf.d/01-macos.fish
+functions/aws.fish
+functions/agg.fish
+functions/__op_database.fish
+functions/mycli.fish
+functions/pgcli.fish
+functions/kubectl.fish
+functions/terraform.fish
+functions/terragrunt.fish
+functions/o.fish
+functions/open_bookmark.fish
+completions/o.fish
+completions/open_bookmark.fish
+completions/worktree.fish
+{{ end }}
+
+# Owned by fisher (installed from fish_plugins by run_onchange_after_fisher)
+functions/fisher.fish
+completions/fisher.fish
+
+functions/man.fish
+
+functions/__nvm_run.fish
+functions/node.fish
+functions/npm.fish
+functions/npx.fish
+functions/nvm.fish
+functions/nvm_alias_command.fish
+functions/nvm_alias_function.fish
+functions/yarn.fish
+completions/nvm.fish
+
+functions/__bass.py
+functions/bass.fish
+
+conf.d/fishmarks.fish
+functions/_check_help.fish
+functions/_fishmarks_*.fish
+functions/bookmark_exists.fish
+functions/delete_bookmark.fish
+functions/fishmarks_doctor.fish
+functions/fishmarks_version.fish
+functions/go_to_bookmark.fish
+functions/list_bookmarks.fish
+functions/print_bookmark.fish
+functions/rename_bookmark.fish
+functions/save_bookmark.fish
+completions/bookmark_exists.fish
+completions/delete_bookmark.fish
+completions/go_to_bookmark.fish
+completions/print_bookmark.fish
+completions/rename_bookmark.fish
+
+fish_variables
