@@ -13,6 +13,10 @@ remove:
   helm:
     - diff
 
+  # Krew plugin names
+  krew: []
+    # - neat
+
   # HTTPie plugins
   httpie: []
     # - httpie-oauth

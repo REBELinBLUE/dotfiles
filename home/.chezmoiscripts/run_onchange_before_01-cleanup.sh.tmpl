@@ -32,6 +32,13 @@ helm_plugins_to_remove=(
 {{- end }}
 )
 
+# Krew plugins to remove
+krew_plugins_to_remove=(
+{{- range .remove.krew }}
+    {{ . | quote }}
+{{- end }}
+)
+
 # HTTPie plugins to remove
 httpie_plugins_to_remove=(
 {{- range .remove.httpie }}
@@ -68,6 +75,17 @@ if command -v helm >/dev/null 2>&1; then
         if grep -qx "$plugin" <<<"$installed"; then
             e_arrow "Removing helm plugin $plugin..."
             helm plugin uninstall "$plugin"
+        fi
+    done
+fi
+
+# Remove krew plugins
+if PATH="$HOME/.krew/bin:$PATH" kubectl krew version >/dev/null 2>&1; then
+    installed=$(PATH="$HOME/.krew/bin:$PATH" kubectl krew list)
+    for plugin in ${krew_plugins_to_remove[@]+"${krew_plugins_to_remove[@]}"}; do
+        if grep -qx "$plugin" <<<"$installed"; then
+            e_arrow "Removing krew plugin $plugin..."
+            PATH="$HOME/.krew/bin:$PATH" kubectl krew uninstall "$plugin"
         fi
     done
 fi

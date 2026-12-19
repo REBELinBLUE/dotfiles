@@ -45,14 +45,12 @@ These scripts set up the initial applications, plugins etc, or install new ones 
 When removing things from dotfiles
 
 - `.chezmoiremove.tmpl`: If a file is to be removed, add the paths to cause them to be removed from all machines.
-- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the lists in `.chezmoidata/remove.yaml` to cause brew packages, helm plugins, httpie plugins, PHP extensions & global npm packages to be removed, or paths to be deleted (asks for confirmation). Reruns whenever those lists change. It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only), so it reruns whenever the Brewfile changes. Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`. Krew plugins are `krew` entries in `all.Brewfile`, so `brew bundle cleanup` reports any no longer listed
+- `.chezmoiscripts/run_onchange_before_01-cleanup.sh.tmpl`: Add to the lists in `.chezmoidata/remove.yaml` to cause brew packages, helm plugins, krew plugins, httpie plugins, PHP extensions & global npm packages to be removed, or paths to be deleted (asks for confirmation). Reruns whenever those lists change. It also lists any installed Homebrew packages missing from the Brewfiles (`brew bundle cleanup`, report only), so it reruns whenever the Brewfile changes. Fisher plugins don't need adding here, just remove them from `fish_plugins.tmpl`.
 
 ### Other files
 
 - `.chezmoiexternal.toml`: Clones nano syntax highlighting into `~/.local/share/nano-highlight`, refreshed weekly
 - `private_dot_config/bat/themes/Afterglow.tmTheme`: bat theme with the same rules as the Afterglow theme VS Code uses, so files look the same in both. Only the background and gutter differ: they're the Afterglow terminal theme's
-- `private_dot_config/fish/functions/mycli.fish`, `pgcli.fish`: Run with no arguments, pick a MySQL or PostgreSQL Database item from 1Password with fzf (via `__op_database.fish`) and connect to it, passing the password through the environment rather than the command line. Items tagged `cli-hidden` are left out. With arguments they run the real command unchanged. macOS only
-- `dot_docker/daemon.json`: Sets Docker's `default-address-pools` to `10.10.0.0/16` so container networks don't clash with the VPN
 - `macos/defaults.sh`: macOS defaults, optionally applied by `install.sh`
 - `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
 - `macos/dock.sh`: Resets the Dock to the work or personal set of apps, using chezmoi's `machine` value or a `work`/`personal` argument (run manually)
