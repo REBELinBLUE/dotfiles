@@ -21,6 +21,7 @@ if status is-interactive
             mkdir -p (path dirname $starship_cache)
             starship init fish --print-full-init >$starship_cache
         end
+
         source $starship_cache
 
         if test "$TERM_PROGRAM" = vscode
@@ -47,4 +48,6 @@ if status is-interactive
     if test -e $HOME/.config/extras.fish
         source $HOME/.config/extras.fish
     end
+
+    # set fzf_diff_highlighter diff-so-fancy
 end
