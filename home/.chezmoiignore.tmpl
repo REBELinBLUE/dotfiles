@@ -1,11 +1,11 @@
 # Templated: paths here are target paths (relative to $HOME), not source names.
+
 # Files only created on macOS machines
 {{ if ne .chezmoi.os "darwin" }}
 .sleep
 .wakeup
 .npmrc
 .myclirc
-.config/pgcli/
 .tfswitch.toml
 .tgswitch.toml
 .zprofile
@@ -20,37 +20,19 @@ Documents/
 .config/git/
 .config/gh/
 .config/op/
+.config/pgcli/
 .config/bat/ # FIXME: Actually include this on servers
 .ssh/keys/
 .ssh/allowed_signers
 .local/state/asciinema/
 .local/bin/nvm-lts-update
 .local/bin/pie-upgrade
-.config/fish/conf.d/01-macos.fish
-.config/fish/functions/aws.fish
-.config/fish/functions/agg.fish
-.config/fish/functions/__op_database.fish
-.config/fish/functions/mycli.fish
-.config/fish/functions/pgcli.fish
-.config/fish/functions/kubectl.fish
-.config/fish/functions/terraform.fish
-.config/fish/functions/terragrunt.fish
-.config/fish/functions/o.fish
-.config/fish/functions/open_bookmark.fish
-.config/fish/completions/o.fish
-.config/fish/completions/open_bookmark.fish
-.config/fish/completions/worktree.fish
 {{ end }}
 
 # Files only created on personal machine
 {{ if ne .machine "personal" }}
 .get_iplayer/
 .config/tvnamer/
-{{ end }}
-
-# Files only created on work machine
-{{ if ne .machine "work" }}
-.config/fish/conf.d/02-work.fish
 {{ end }}
 
 # Files only created when a work GitHub org is set
@@ -61,52 +43,9 @@ Documents/
 # Files only created on linux machines
 {{ if ne .machine "server" }}
 .ssh/authorized_keys
-.config/fish/conf.d/01-server.fish
 {{ end }}
 
 # Files below are ignored everywhere, to prevent them from accidentally being added
-
-.config/fish/fish_variables
-
 .config/gitup/
-
-# Owned by fisher (installed from .config/fish/fish_plugins by run_onchange_after_fisher)
-.config/fish/functions/fisher.fish
-.config/fish/completions/fisher.fish
-
-.config/fish/functions/man.fish
-
-.config/fish/functions/__nvm_run.fish
-.config/fish/functions/node.fish
-.config/fish/functions/npm.fish
-.config/fish/functions/npx.fish
-.config/fish/functions/nvm.fish
-.config/fish/functions/nvm_alias_command.fish
-.config/fish/functions/nvm_alias_function.fish
-.config/fish/functions/yarn.fish
-.config/fish/completions/nvm.fish
-
-.config/fish/functions/__bass.py
-.config/fish/functions/bass.fish
-
-.config/fish/conf.d/fishmarks.fish
-.config/fish/functions/_check_help.fish
-.config/fish/functions/_fishmarks_*.fish
-.config/fish/functions/bookmark_exists.fish
-.config/fish/functions/delete_bookmark.fish
-.config/fish/functions/fishmarks_doctor.fish
-.config/fish/functions/fishmarks_version.fish
-.config/fish/functions/go_to_bookmark.fish
-.config/fish/functions/list_bookmarks.fish
-.config/fish/functions/print_bookmark.fish
-.config/fish/functions/rename_bookmark.fish
-.config/fish/functions/save_bookmark.fish
-.config/fish/completions/bookmark_exists.fish
-.config/fish/completions/delete_bookmark.fish
-.config/fish/completions/go_to_bookmark.fish
-.config/fish/completions/print_bookmark.fish
-.config/fish/completions/rename_bookmark.fish
-
-# Prevent sensitive or recreatable Composer files from being tracked
 .composer/vendor/
 .composer/cache/

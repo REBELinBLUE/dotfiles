@@ -48,10 +48,12 @@ import tomllib
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 RESET = "\x1b[0m"
 
-# The chezmoi source of the Starship config, next to this script: the file being
-# edited. The installed ~/.config copy only updates on `chezmoi apply`.
-DEFAULT_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                              "home", "private_dot_config", "starship.toml")
+# The chezmoi source of the Starship config, in the repo root above this script's
+# docs/ folder: the file being edited. The installed ~/.config copy only updates
+# on `chezmoi apply`.
+DEFAULT_CONFIG = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "home", "private_dot_config", "starship.toml")
 
 # Claude Code status line: (label, context used %, session cost in USD): one of
 # each usage colour for context (below 60%, 60%, 80%) and cost (below $1, $1,
