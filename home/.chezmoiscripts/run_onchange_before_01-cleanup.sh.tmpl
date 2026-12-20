@@ -10,7 +10,6 @@ set -euo pipefail
 export PATH="/opt/homebrew/bin:$PATH"
 
 # Lists come from .chezmoidata/remove.yaml
-# FIXME: Would brew bundle cleanup --global --force work for removing these packages?
 # Homebrew packages to remove
 packages_to_remove=(
 {{- range .remove.brew }}

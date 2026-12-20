@@ -264,8 +264,6 @@ brew 'htop'
 brew 'bat'
 # NCurses Disk Usage
 brew 'ncdu'
-# Simple, fast and user-friendly alternative to find
-brew 'fd'
 # Executes a program periodically, showing output fullscreen
 brew 'watch'
 # Simplistic interactive filtering tool
@@ -310,7 +308,7 @@ brew 'rust'
 brew 'pinentry'
 # GNU Privacy Guard (OpenPGP)
 brew 'gnupg'
-# Pinetry for GPG on Mac
+# Pinentry for GPG on Mac
 brew 'pinentry-mac'
 # Tool for managing your YubiKey configuration
 brew 'ykman'
