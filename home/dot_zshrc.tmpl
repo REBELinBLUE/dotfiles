@@ -1,4 +1,6 @@
+{{ if lookPath "/opt/homebrew/bin/brew" -}}
 HOMEBREW_COMMAND_NOT_FOUND_HANDLER="/opt/homebrew/Library/Homebrew/command-not-found/handler.sh"
 if [ -f "$HOMEBREW_COMMAND_NOT_FOUND_HANDLER" ]; then
   source "$HOMEBREW_COMMAND_NOT_FOUND_HANDLER"
 fi
+{{ end -}}
