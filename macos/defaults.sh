@@ -253,7 +253,8 @@ defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
 # open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/IR_Black.itermcolors
 # open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/Afterglow.itermcolors
 
-# Specify the preferences directory
+# Specify the preferences directory. The ~ is literal: iTerm2 expands it itself
+# shellcheck disable=SC2088
 defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/.config/iterm2/"
 
 # Tell iTerm2 to use the custom preferences in the directory

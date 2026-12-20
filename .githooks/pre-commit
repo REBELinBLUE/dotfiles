@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Lint the shell scripts before each commit (see scripts/lint.sh).
+# Enabled by run_once_after_10-git-hooks; skip a commit's check with `git commit --no-verify`.
+# Checks the working tree, not only what's staged.
+
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+for cmd in chezmoi shellcheck; do
+    if ! command -v "$cmd" >/dev/null; then
+        echo "pre-commit: $cmd is not installed, skipping lint" >&2
+        exit 0
+    fi
+done
+
+exec scripts/lint.sh

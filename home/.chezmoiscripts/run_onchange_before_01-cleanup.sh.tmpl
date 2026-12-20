@@ -105,7 +105,7 @@ if command -v pie >/dev/null 2>&1; then
     for formula in $(brew list --formula | grep -E '^php(@[0-9.]+)?$'); do
         prefix="/opt/homebrew/opt/$formula"
         for package in ${pie_extensions_to_remove[@]+"${pie_extensions_to_remove[@]}"}; do
-            if pie show --with-php-config="$prefix/bin/php-config" 2>/dev/null | grep -q "$package"; then
+            if grep -q "$package" <<<"$(pie show --with-php-config="$prefix/bin/php-config" 2>/dev/null)"; then
                 e_arrow "Removing PHP extension $package from $formula..."
                 pie uninstall --no-interaction --with-php-config="$prefix/bin/php-config" "$package"
             fi

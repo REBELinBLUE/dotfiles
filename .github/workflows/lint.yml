@@ -1,0 +1,44 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (${{ matrix.profile }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per machine profile, on the OS that profile runs on
+        include:
+          - profile: work
+            os: macos-latest
+          - profile: personal
+            os: macos-latest
+          - profile: server
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install chezmoi, shellcheck and fish (macOS)
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+        run: brew install chezmoi shellcheck fish
+
+      - name: Install chezmoi, shellcheck and fish (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck fish
+          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Lint shell scripts
+        run: scripts/lint.sh ${{ matrix.profile }}

@@ -35,6 +35,7 @@ Everything chezmoi manages is under `home/`, files follow a certain [naming conv
 - `.chezmoiscripts/run_onchange_after_09-pie-extensions-install.sh.tmpl`: Runs whenever `packages.pie` in `.chezmoidata/packages.yaml` changes to install new PHP extensions with PIE into every Homebrew PHP version (`php`, `php@8.4`, ...). Topgrade upgrades them with `~/.local/bin/pie-upgrade`. Failures (often an extension not supporting a new PHP version yet) are only warnings, so change the list to retry
 - `.chezmoiscripts/run_onchange_after_load-launchagents.sh.tmpl`: Runs whenever the 1Password `SSH_AUTH_SOCK` LaunchAgent changes to reload it. The agent links the 1Password SSH agent socket to launchd's `SSH_AUTH_SOCK`, so GUI apps and terminals use it
 - `.chezmoiscripts/run_onchange_after_99-gpgconf-restart.sh.tmpl`: Runs whenever `gpg.conf`, `dirmngr.conf`, `gpg-agent.conf` or `scdaemon.conf` changes to stop the GPG daemons with `gpgconf --kill all`, so they pick up the new config when next started. Does nothing unless Homebrew `gnupg` is installed
+- `.chezmoiscripts/run_once_after_10-git-hooks.sh`: Runs once to point this repo's `core.hooksPath` at `.githooks/`, which turns on the pre-commit lint (see Linting)
 
 The helm, HTTPie, npm and PIE scripts build their lists from `.chezmoidata/packages.yaml` when rendered, so no list file is written to `~`, and editing a list changes the script, which makes chezmoi rerun it.
 
@@ -56,6 +57,12 @@ When removing things from dotfiles
 - `macos/dock.sh`: Resets the Dock to the work or personal set of apps, using chezmoi's `machine` value or a `work`/`personal` argument (run manually)
 - `docs/yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey
 - `old/`: Legacy files, no longer used by anything but kept around as they are interesting...
+
+### Linting
+
+`scripts/lint.sh` checks every shell script in the repo with `bash -n` and `shellcheck --severity=warning`, and every fish file for syntax errors. Templates are first rendered with `chezmoi execute-template`, once for each machine profile (`work` and `personal` on macOS, `server` on Linux, or name them: `scripts/lint.sh server`). It also fails a script whose shebang isn't on the first line once rendered. Fish files (`*.fish`, `*.fish.tmpl` or a fish shebang) are checked with `fish --no-execute`, rendered per profile when they're templates; they're skipped with a warning if fish isn't installed. 1Password reads return placeholders from `scripts/op-stub`, so nothing asks you to sign in. `old/` is skipped.
+
+It runs from `.githooks/pre-commit` before each commit (skip it with `git commit --no-verify`), and from `.github/workflows/lint.yml` on macOS and Linux for pushes to `main` and for pull requests.
 
 ## TODO
 

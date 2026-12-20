@@ -1,0 +1,14 @@
+#!/bin/sh
+# Stand-in for the 1Password CLI, used by scripts/lint.sh so templates render
+# without signing in. Answers the calls chezmoi's onepasswordRead makes
+# (account list, signin, read) with placeholder values.
+
+case " $* " in
+  *" --version "*) echo 2.32.0 ;;
+  *" account list "*)
+    echo '[{"url":"my.1password.com","email":"lint@example.com","user_uuid":"LINT","account_uuid":"LINT"}]'
+    ;;
+  *" signin "*) echo lint-session ;;
+  *" read "*) printf 'lint-placeholder' ;;
+  *) echo '{}' ;;
+esac

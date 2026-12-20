@@ -15,7 +15,7 @@ for formula in $(brew list --formula | grep -E '^php(@[0-9.]+)?$'); do
 
     # Skip versions with no loaded PIE extensions: `pie upgrade` fails on those, including
     # ones where an install failed (e.g. a new PHP an extension doesn't support yet)
-    pie show --no-interaction --with-php-config="$prefix/bin/php-config" 2>/dev/null | grep -q '(from 🥧' || continue
+    grep -q '(from 🥧' <<<"$(pie show --no-interaction --with-php-config="$prefix/bin/php-config" 2>/dev/null)" || continue
 
     echo "Upgrading PHP extensions for $formula..."
     pie upgrade --no-interaction \
