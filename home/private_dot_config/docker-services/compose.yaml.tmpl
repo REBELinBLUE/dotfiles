@@ -23,6 +23,16 @@ services:
     volumes:
       - {{ joinPath .chezmoi.homeDir "Dropshare" }}:/config/files
       - {{ joinPath .chezmoi.homeDir ".ssh/keys/dropshare_key.pub" }}:/keys/dropshare.pub:ro
+
+  # Serves the uploaded files read-only at http://localhost:48213
+  dropshare-http:
+    image: halverneus/static-file-server:latest
+    container_name: dropshare-http
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:48213:8080
+    volumes:
+      - {{ joinPath .chezmoi.homeDir "Dropshare" }}:/web:ro
 {{- end }}
 
   dockhand:
