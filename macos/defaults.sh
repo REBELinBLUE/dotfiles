@@ -247,27 +247,6 @@ defaults write com.apple.TextEdit PlainTextEncoding -int 4
 defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
 
 ###############################################################################
-# iTerm 2                                                                     #
-###############################################################################
-
-# open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/IR_Black.itermcolors
-# open -g -a /Applications/iTerm.app $HOME/.dotfiles/prefs/Afterglow.itermcolors
-
-# Specify the preferences directory. The ~ is literal: iTerm2 expands it itself
-# shellcheck disable=SC2088
-defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/.config/iterm2/"
-
-# Tell iTerm2 to use the custom preferences in the directory
-defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
-
-# Save automatically
-defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile -bool true
-defaults write com.googlecode.iterm2 NoSyncNeverRemindPrefsChangesLostForFile_selection -int 2
-
-# Set the password manager
-defaults write com.googlecode.iterm2 NoSyncPasswordManagerDataSourceName -string "OnePassword"
-
-###############################################################################
 # Terminal                                                                    #
 ###############################################################################
 
@@ -281,53 +260,5 @@ defaults write com.apple.terminal "Startup Window Settings" -string "Afterglow"
 
 # Only use UTF-8 in Terminal.app
 defaults write com.apple.terminal StringEncodings -array 4
-
-###############################################################################
-# Cyberduck                                                                   #
-###############################################################################
-
-if [ -e /Applications/Cyberduck.app ]; then
-    defaults write ch.sudo.cyberduck browser.disconnect.bookmarks.show -bool true
-fi
-
-###############################################################################
-# Transmission                                                                #
-###############################################################################
-
-if [ -e /Applications/Transmission.app ]; then
-    # Use `~/Downloads/Torrents` to store incomplete downloads
-    defaults write org.m0k.transmission UseIncompleteDownloadFolder -bool true
-    defaults write org.m0k.transmission IncompleteDownloadFolder -string "$HOME/Downloads/Torrents"
-
-    # Don’t prompt for confirmation before downloading
-    defaults write org.m0k.transmission DownloadAsk -bool false
-
-    # Trash original torrent files
-    defaults write org.m0k.transmission DeleteOriginalTorrent -bool true
-
-    # Hide the donate message
-    defaults write org.m0k.transmission WarningDonate -bool false
-
-    # Hide the legal disclaimer
-    defaults write org.m0k.transmission WarningLegal -bool false
-fi
-
-###############################################################################
-# Hazel                                                                       #
-###############################################################################
-
-if [ -e "$HOME/Applications/Hazel.app" ] || [ -e /Applications/Hazel.app ]; then
-    # Trash: delete files that have been in the Trash for more than a week
-    defaults write com.noodlesoft.Hazel TrashPurgeOldFiles -bool true
-    defaults write com.noodlesoft.Hazel TrashMaximumFileAge -string "1 w"
-
-    # Trash: keep it under 1 GB, leaving oversized files as they are
-    defaults write com.noodlesoft.Hazel TrashMaintainMaxSize -bool true
-    defaults write com.noodlesoft.Hazel TrashMaximumSize -string "1 GB"
-    defaults write com.noodlesoft.Hazel TrashOversizeFileBehavior -bool true
-
-    # Turn on App Sweep, which offers to remove an app's support files when it's trashed
-    defaults write com.noodlesoft.Hazel TrashUninstallApps -bool true
-fi
 
 killall Dock Finder SystemUIServer

@@ -28,14 +28,14 @@ This has to be done by hand: Hazel has no command-line or AppleScript way to att
 
 ## Trash settings
 
-`macos/defaults.sh` sets these in Hazel's **Settings → Trash**:
+`macos/apps.sh` sets these in Hazel's **Settings → Trash**:
 
 - Delete files that have been in the Trash for more than 1 week
 - Keep the Trash under 1 GB, leaving oversized files as they are (they're still deleted after a week)
 - Delete files normally, not securely (Hazel's default; shredding does nothing on an SSD anyway)
 - App Sweep on, with multi-user sweep (Hazel's default)
 
-Quit Hazel before running `macos/defaults.sh`, or it may write over the new values when it next saves its settings. If you set them by hand instead, match the list above.
+The script quits Hazel first so it doesn't write over them; open it again afterwards. If you set them by hand instead, match the list above.
 
 ## Adding a new folder
 

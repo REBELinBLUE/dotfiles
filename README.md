@@ -54,6 +54,7 @@ When removing things from dotfiles
 - `.chezmoiexternal.toml`: Clones nano syntax highlighting into `~/.local/share/nano-highlight`, refreshed weekly
 - `private_dot_config/bat/themes/Afterglow.tmTheme`: bat theme with the same rules as the Afterglow theme VS Code uses, so files look the same in both. Only the background and gutter differ: they're the Afterglow terminal theme's
 - `macos/defaults.sh`: macOS defaults, optionally applied by `install.sh`
+- `macos/apps.sh`: Settings for apps that aren't part of macOS (iTerm2, Cyberduck, Transmission, Hazel's Trash settings, Shottr, Moom, Dropshare, LaunchOS, Caffeine, Yojam, SnippetsLab and Unclutter), optionally applied by `install.sh`. Each app is skipped if it isn't installed, and quit first if it's running so it doesn't write over them. Sandboxed apps (Shottr, Caffeine, SnippetsLab, Unclutter) are skipped with a message until they've been opened once, as macOS only creates the container they read settings from on first launch. Most Dropshare settings, including connections, are encrypted and have to be set up in the app
 - `macos/shells.sh`: Adds Homebrew's bash, fish and zsh to `/etc/shells` and makes fish the default shell (run manually, needs an admin user)
 - `macos/dock.sh`: Resets the Dock to the work or personal set of apps, using chezmoi's `machine` value or a `work`/`personal` argument (run manually)
 - `docs/yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey

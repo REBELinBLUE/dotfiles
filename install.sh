@@ -35,6 +35,13 @@ if [ "$(uname)" = Darwin ]; then
 
         success "macOS defaults applied"
     fi
+
+    read -p "Apply app settings? (y/N) " apply_apps
+    if [[ "$apply_apps" =~ ^[Yy] ]]; then
+        bash "$(chezmoi source-path)/../macos/apps.sh"
+
+        success "App settings applied"
+    fi
 fi
 
 echo ""
