@@ -1,0 +1,48 @@
+{{- /* Rendered only when the compose file changed since it was last applied, or a service's container is missing; an empty script is skipped by apply and diff */ -}}
+{{- if and (eq .chezmoi.os "darwin") (lookPath "colima") (lookPath "docker") -}}
+{{- $compose := includeTemplate "private_dot_config/docker-services/compose.yaml.tmpl" . -}}
+{{- $hash := $compose | sha256sum -}}
+{{- $services := keys ($compose | fromYaml).services | sortAlpha -}}
+{{- $stateFile := joinPath .chezmoi.homeDir ".local/state/docker-services/compose.sha256" -}}
+{{- $applied := output "/bin/sh" "-c" `cat "$1" 2>/dev/null || true` "sh" $stateFile | trim -}}
+{{- /* Empty when docker isn't reachable yet, so every service counts as missing and the script waits for colima */ -}}
+{{- $existing := output "/bin/sh" "-c" `docker ps -a --filter label=com.docker.compose.project=docker-services --format '{{ .Label "com.docker.compose.service" }}' 2>/dev/null || true` | splitList "\n" -}}
+{{- $missing := false -}}
+{{- range $services -}}{{- if not (has . $existing) -}}{{- $missing = true -}}{{- end -}}{{- end -}}
+{{- if or (ne $hash $applied) $missing -}}
+#!/usr/bin/env bash
+# Starts the containers in ~/.config/docker-services/compose.yaml on colima, recreating any whose config changed
+
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+compose_file="$HOME/.config/docker-services/compose.yaml"
+state_file={{ $stateFile | quote }}
+
+# Warn but don't fail the apply: until it succeeds this script renders again on the next apply, so it retries
+warn() { echo "docker-services: $1, will retry on next chezmoi apply" >&2; exit 0; }
+
+# colima runs as a brew service, so on a fresh install it may still be starting
+for _ in {1..30}; do
+  docker info > /dev/null 2>&1 && break
+  sleep 2
+done
+docker info > /dev/null 2>&1 || warn "docker is not reachable (is colima running?)"
+
+# Containers made with `docker run` before the compose file have the same names, which compose can't take over
+for name in {{ $services | join " " }}; do
+  if docker container inspect "$name" > /dev/null 2>&1 &&
+    [ "$(docker container inspect -f '{{ `{{ index .Config.Labels "com.docker.compose.project" }}` }}' "$name")" != docker-services ]; then
+    echo "Removing $name, which wasn't created by docker compose (its data is in a volume or ~/Dropshare)"
+    docker rm -f "$name" > /dev/null
+  fi
+done
+
+echo "Starting docker services"
+docker compose -f "$compose_file" up -d --remove-orphans --quiet-pull || warn "docker compose up failed"
+
+mkdir -p "$(dirname "$state_file")"
+echo {{ $hash | quote }} > "$state_file"
+{{ end -}}
+{{- end -}}

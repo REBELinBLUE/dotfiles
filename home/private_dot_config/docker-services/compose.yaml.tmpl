@@ -1,0 +1,40 @@
+# Long-running containers on colima, started by .chezmoiscripts/run_after_04-docker-services.sh
+# whenever this file changes or a container is missing
+
+name: docker-services
+
+services:
+{{- /* The Dropshare key (~/.ssh/keys/dropshare_key.pub) is only written when op is installed */ -}}
+{{- if lookPath "op" }}
+  # SSH/SFTP server for Dropshare uploads. ~/Dropshare is outside the folders colima's VM
+  # can't see (Desktop, Documents, ~/Library/Containers)
+  dropshare-sftp:
+    image: lscr.io/linuxserver/openssh-server:latest
+    container_name: dropshare-sftp
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:2222:2222
+    environment:
+      PUID: "{{ .chezmoi.uid }}"
+      PGID: "{{ .chezmoi.gid }}"
+      USER_NAME: dropshare
+      PUBLIC_KEY_FILE: /keys/dropshare.pub
+      PASSWORD_ACCESS: "false"
+    volumes:
+      - {{ joinPath .chezmoi.homeDir "Dropshare" }}:/config/files
+      - {{ joinPath .chezmoi.homeDir ".ssh/keys/dropshare_key.pub" }}:/keys/dropshare.pub:ro
+{{- end }}
+
+  dockhand:
+    image: fnsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    ports:
+      - 3000:3000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dockhand_data:/app/data
+
+volumes:
+  dockhand_data:
+    name: dockhand_data
