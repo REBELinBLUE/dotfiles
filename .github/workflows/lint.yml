@@ -22,8 +22,20 @@ jobs:
             os: macos-latest
           - profile: server
             os: ubuntu-latest
+          # Windows isn't supported: this checks the templates still render there
+          - profile: windows
+            os: windows-latest
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        # Git Bash on Windows: lint.sh is a bash script
+        shell: bash
     steps:
+      # Keep LF line endings: CRLF breaks bash -n and shellcheck
+      - name: Disable CRLF conversion (Windows)
+        if: runner.os == 'Windows'
+        run: git config --global core.autocrlf false
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install chezmoi, shellcheck and fish (macOS)
@@ -39,6 +51,10 @@ jobs:
           sudo apt-get install -y shellcheck fish
           sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install chezmoi and shellcheck (Windows)
+        if: runner.os == 'Windows'
+        run: choco install chezmoi shellcheck --no-progress -y
 
       - name: Lint shell scripts
         run: scripts/lint.sh ${{ matrix.profile }}

@@ -4,7 +4,8 @@
 #
 # Templates under home/ are rendered with `chezmoi execute-template` first, once
 # per machine profile, so each profile's branches are checked. Defaults to the
-# profiles this OS can have (darwin: work and personal, linux: server); pass
+# profiles this OS can have (darwin: work and personal, linux: server,
+# windows: windows); pass
 # profile names to choose. 1Password reads return placeholders (scripts/op-stub),
 # so nothing prompts for sign-in.
 #
@@ -25,6 +26,8 @@ if (( $# )); then
     profiles=("$@")
 elif [ "$(uname)" = Darwin ]; then
     profiles=(work personal)
+elif [[ "$(uname)" == MINGW* || "$(uname)" == MSYS* ]]; then
+    profiles=(windows)
 else
     profiles=(server)
 fi
