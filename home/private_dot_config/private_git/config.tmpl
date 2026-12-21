@@ -101,12 +101,26 @@
 [fetch]
     prune = true
 
+[transfer]
+    # Check every object fetched or cloned and reject malformed or corrupt ones.
+    # If an old repo then fails with an fsck error, allow that one fault, e.g.
+    # fetch.fsck.zeroPaddedFilemode = ignore
+    fsckObjects = true
+
 [push]
     default = simple
     autoSetupRemote = true
 
 [pull]
-    rebase = false
+    # Replay local commits on top of the remote ones instead of making a merge commit
+    rebase = true
+
+[rebase]
+    # git rebase -i moves fixup!/squash! commits (git commit --fixup=<sha>) under their target
+    autoSquash = true
+
+    # Stash uncommitted changes before a rebase and restore them after, instead of refusing
+    autoStash = true
 
 [diff]
     # Use more time to create better diffs
@@ -114,6 +128,10 @@
 
     # Diff will detect both renames and copies
     renames = copies
+
+    # Colour moved blocks of lines (magenta where they left, cyan where they arrived)
+    # instead of as a delete and an add
+    colorMoved = plain
 
     tool = Kaleidoscope
 
@@ -128,6 +146,9 @@
 [merge]
     # Include summaries of merged commits in newly created merge commit messages
     log = true
+
+    # Stash uncommitted changes before a merge (and git pull) and restore them after, instead of refusing
+    autoStash = true
 
     tool = Kaleidoscope
 
@@ -153,6 +174,8 @@
     autocorrect = prompt
 
 [tag]
+    # List tags by version, so v1.10 comes after v1.9 rather than after v1.1
+    sort = version:refname
     forceSignAnnotated = {{ lookPath "op" | ne "" }}
     gpgsign = {{ lookPath "op" | ne "" }}
 
