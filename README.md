@@ -62,7 +62,7 @@ When removing things from dotfiles
 
 `scripts/lint.sh` checks every shell script in the repo with `bash -n` and `shellcheck --severity=warning`, and every fish file for syntax errors. Templates are first rendered with `chezmoi execute-template`, once for each machine profile (`work` and `personal` on macOS, `server` on Linux, or name them: `scripts/lint.sh server`). It also fails a script whose shebang isn't on the first line once rendered. Fish files (`*.fish`, `*.fish.tmpl` or a fish shebang) are checked with `fish --no-execute`, rendered per profile when they're templates; they're skipped with a warning if fish isn't installed. 1Password reads return placeholders from `scripts/op-stub`, so nothing asks you to sign in. `old/` is skipped.
 
-It runs from `.githooks/pre-commit` before each commit (skip it with `git commit --no-verify`), and from `.github/workflows/lint.yml` for pushes to `main` and for pull requests, with one job per profile: `work` and `personal` on macOS, `server` on Linux and `windows` on Windows. Windows still isn't supported: that job only checks the templates render there.
+It runs from `.githooks/pre-commit` before each commit (skip it with `git commit --no-verify`), and from `.github/workflows/lint.yml` for pushes to `main` and for pull requests, with one job per profile: `work` and `personal` on macOS, `server` on Linux.
 
 ## TODO
 
