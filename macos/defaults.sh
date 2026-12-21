@@ -312,4 +312,22 @@ if [ -e /Applications/Transmission.app ]; then
     defaults write org.m0k.transmission WarningLegal -bool false
 fi
 
+###############################################################################
+# Hazel                                                                       #
+###############################################################################
+
+if [ -e "$HOME/Applications/Hazel.app" ] || [ -e /Applications/Hazel.app ]; then
+    # Trash: delete files that have been in the Trash for more than a week
+    defaults write com.noodlesoft.Hazel TrashPurgeOldFiles -bool true
+    defaults write com.noodlesoft.Hazel TrashMaximumFileAge -string "1 w"
+
+    # Trash: keep it under 1 GB, leaving oversized files as they are
+    defaults write com.noodlesoft.Hazel TrashMaintainMaxSize -bool true
+    defaults write com.noodlesoft.Hazel TrashMaximumSize -string "1 GB"
+    defaults write com.noodlesoft.Hazel TrashOversizeFileBehavior -bool true
+
+    # Turn on App Sweep, which offers to remove an app's support files when it's trashed
+    defaults write com.noodlesoft.Hazel TrashUninstallApps -bool true
+fi
+
 killall Dock Finder SystemUIServer
