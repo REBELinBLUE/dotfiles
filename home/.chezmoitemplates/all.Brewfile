@@ -458,4 +458,7 @@ cask 'rebelinblue/taps/espressoflow-pro'
 # Optimise your webcam, headset, and Logi Dock for video meetings
 # cask 'logitune'
 
+# Speech to text application
+cask 'handy' 
+
 # VS Code extensions?
