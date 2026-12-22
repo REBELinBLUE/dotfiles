@@ -5,9 +5,7 @@ disable = [
     # Causing "Cannot start the IDE" error
     "jetbrains_phpstorm", 
     "jetbrains_idea", 
-    "jetbrains_datagrip",
-    # Not an admin user
-    "mas",
+    "jetbrains_datagrip"
 ]
 
 # Update chezmoi first

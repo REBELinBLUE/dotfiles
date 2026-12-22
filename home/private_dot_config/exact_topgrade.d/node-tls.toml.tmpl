@@ -1,9 +1,9 @@
-{{- if lookPath "nvm" }}
+{{- if stat "/opt/homebrew/opt/nvm/nvm.sh" -}}
 [commands]
 "Node LTS" = "~/.local/bin/nvm-lts-update"
 {{ end}}
 
-{{- if lookPath "node" }}
+{{- if lookPath "node" -}}
 # FIXME: Why are we disabling node, and is it only needed if nvm is installed?
 [misc]
 #disable = ["node"]

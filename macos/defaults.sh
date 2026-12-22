@@ -4,6 +4,9 @@
 
 set -euo pipefail
 
+# Files this script uses (Terminal profiles) are in prefs/ next to it
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # Close any open System Settings panes, to prevent them from overriding
 # settings we're about to change
 osascript -e 'tell application "System Settings" to quit'
@@ -11,7 +14,7 @@ osascript -e 'tell application "System Settings" to quit'
 # Ask for the administrator password upfront
 sudo -v
 
-# Keep-alive: update existing `sudo` time stamp until `osx.sh` has finished
+# Keep-alive: update existing `sudo` time stamp until this script has finished
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 ###############################################################################
@@ -251,9 +254,9 @@ defaults write com.apple.TextEdit PlainTextEncodingForWrite -int 4
 ###############################################################################
 
 # Import the Afterglow profile (font and colours), then use it for new and startup windows
-# open -g -a /System/Applications/Utilities/Terminal.app $HOME/.local/share/chezmoi/mac/prefs/IR_Black.terminal
+# open -g -a /System/Applications/Utilities/Terminal.app "$script_dir/prefs/IR_Black.terminal"
 
-open -g -a /System/Applications/Utilities/Terminal.app "$HOME/.local/share/chezmoi/macos/prefs/Afterglow.terminal"
+open -g -a /System/Applications/Utilities/Terminal.app "$script_dir/prefs/Afterglow.terminal"
 
 defaults write com.apple.terminal "Default Window Settings" -string "Afterglow"
 defaults write com.apple.terminal "Startup Window Settings" -string "Afterglow"

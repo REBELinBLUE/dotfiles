@@ -1,17 +1,8 @@
 # Review
 
-## Fix
-
-- [ ] **Topgrade never updates Node LTS**: `exact_topgrade.d/node-tls.toml.tmpl` checks `lookPath "nvm"`, but nvm is a shell function and has no binary, so the `Node LTS` command is never written. `chezmoi cat ~/.config/topgrade.d/node-tls.toml` shows only the FIXME block. Check `stat "/opt/homebrew/opt/nvm/nvm.sh"` instead. While you're there: rename the file to `node-lts` and remove the empty `[misc]`/FIXME block
-- [ ] **NAS CA bundle fetched with `--insecure`**: `misc/scripts/nas/update.sh` downloads the file that becomes `/etc/ssl/certs/ca-certificates.crt` without checking TLS. Anyone in the path can swap in their own root CA. Download from `https://curl.se/ca/cacert.pem` with verification on. If the NAS's current bundle is too old for that, check the file against the published `.sha256` before installing it
-- [ ] **The colima home only works because of a hand-made symlink**: on work, fish sets `COLIMA_HOME=/Volumes/Workspace/.colima`, but the `colima` brew service doesn't read fish config, so it uses `~/.colima`. They match only because `~/.colima` was symlinked to `/Volumes/Workspace/.colima` by hand. On a new work Mac you'd get two colima instances, and `~/.ssh/config` would include the wrong `ssh_config`. Manage the link in chezmoi (a work-only `symlink_dot_colima.tmpl`) and drop `02-work.fish`'s `COLIMA_HOME`
-- [ ] **Server topgrade firmware config contradicts itself**: `firmware.toml.tmpl` disables the `firmware` step but also sets `[firmware] upgrade = false` ("just check and display"). Pick one: remove the disable to get the check, or remove the `[firmware]` table
-
 ## Tidy
 
-- [ ] `01-setup.toml` disables `mas` on every machine ("Not an admin user"), which makes `mas.toml.tmpl` (work only) redundant. Keep whichever matches intent
 - [ ] `functions/kubectl.fish` runs `kubecolor` unconditionally. Fall back to `command kubectl` when it's missing, as `grc.fish` does
-- [ ] `macos/defaults.sh` hardcodes `$HOME/.local/share/chezmoi/macos/prefs/Afterglow.terminal`. Use the script's own folder (`$(dirname "$0")/prefs`), as `install.sh` does with `chezmoi source-path`. The keep-alive comment still says `osx.sh`
 - [ ] `run_onchange_after_load-launchagents.sh.tmpl` is the only script without a number prefix
 - [ ] `all.Brewfile`: the `stern` comment is separated from `brew 'stern'` by a blank line, and `brew "kubernetes-cli" # kubectl?` has a stale comment
 
