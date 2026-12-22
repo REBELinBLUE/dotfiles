@@ -14,11 +14,14 @@ brew 'plantuml'
 # Sorting CSV files
 brew 'xan'
 # Framework for managing multi-language pre-commit hooks
-brew 'pre-commit' # FIXME: Might be unused now
+brew 'pre-commit'
 # Run local Kubernetes cluster in Docker
 brew 'kind' # Used for tests
 # Quickly rewrite git repository history
-brew 'git-filter-repo' # FIXME: Might be unused now
+brew 'git-filter-repo'
+
+# Pluggable Terraform linter
+cask 'terraform-linters/tap/tflint', trusted: true
 
 # HashiCorp Vault CLI tool
 brew 'hashicorp/tap/vault', trusted: true
