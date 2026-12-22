@@ -59,6 +59,7 @@ When removing things from dotfiles
 - `macos/dock.sh`: Resets the Dock to the work or personal set of apps, using chezmoi's `machine` value or a `work`/`personal` argument (run manually)
 - `docs/yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey
 - `docs/hazel.md`: How to connect Hazel to its rules, which sync through iCloud Drive rather than chezmoi
+- `docs/vorssaint.md`: Which installed apps Vorssaint could replace, and which it can't
 - `old/`: Legacy files, no longer used by anything but kept around as they are interesting...
 
 ### Linting

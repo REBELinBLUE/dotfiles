@@ -68,3 +68,6 @@ cask 'mimestream'
 
 # Not available in casks
 # k8sman
+
+# Speech to text application
+cask 'handy'
