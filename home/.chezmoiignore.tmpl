@@ -30,11 +30,6 @@ Documents/
 .local/bin/pie-upgrade
 {{ end }}
 
-# Dropshare stack only on a work machine with op, which writes its key (~/.ssh/keys/dropshare_key.pub)
-{{ if not (and (eq .machine "work") (lookPath "op")) }}
-.config/docker-services/dropshare/
-{{ end }}
-
 # Files only created on personal machine
 {{ if ne .machine "personal" }}
 .get_iplayer/

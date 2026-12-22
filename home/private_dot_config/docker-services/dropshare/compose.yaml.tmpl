@@ -1,3 +1,4 @@
+{{- if and (eq .machine "work") (lookPath "op") }}
 # SSH/SFTP server and read-only web server for Dropshare uploads
 # Started by .chezmoiscripts/run_after_04-docker-services.sh whenever this file changes or a container is missing.
 # Only on a work machine with op installed (the Dropshare key, ~/.ssh/keys/dropshare_key.pub, is only written then)
@@ -5,7 +6,6 @@
 name: dropshare
 
 services:
-  # ~/Dropshare is outside the folders colima's VM can't see (Desktop, Documents, ~/Library/Containers)
   dropshare-sftp:
     image: lscr.io/linuxserver/openssh-server:latest
     container_name: dropshare-sftp
@@ -31,3 +31,4 @@ services:
       - 127.0.0.1:48213:8080
     volumes:
       - {{ joinPath .chezmoi.homeDir "Dropshare" }}:/web:ro
+{{- end }}
