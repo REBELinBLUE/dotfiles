@@ -152,9 +152,8 @@ brew 'dive'
 # Kubernetes related
 #####################
 # Kubernetes command-line interface
-brew "kubernetes-cli" # kubectl?
+brew 'kubernetes-cli'
 # Tail multiple Kubernetes pods & their containers
-
 brew 'stern'
 # Colorize your kubectl output
 brew 'kubecolor'
