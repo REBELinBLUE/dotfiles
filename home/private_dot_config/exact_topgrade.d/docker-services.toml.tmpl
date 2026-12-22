@@ -1,6 +1,6 @@
 {{- if and (eq .chezmoi.os "darwin") (lookPath "colima") (lookPath "docker") }}
-# Pulls the images in ~/.config/docker-services/compose.yaml and recreates any container whose image changed.
+# Pulls the images of each stack in ~/.config/docker-services/*/compose.yaml and recreates any container whose image changed.
 # Skipped when colima isn't running, like the Colima runtime step. Pulls itself rather than relying on the containers step, so the order of the steps doesn't matter
 [commands]
-"Docker services" = "test -f ~/.config/docker-services/compose.yaml && docker info >/dev/null 2>&1 && docker compose -f ~/.config/docker-services/compose.yaml pull --quiet && docker compose -f ~/.config/docker-services/compose.yaml up -d --remove-orphans || true"
+"Docker services" = "docker info >/dev/null 2>&1 && for f in ~/.config/docker-services/*/compose.yaml; do [ -f \"$f\" ] && docker compose -f \"$f\" pull --quiet && docker compose -f \"$f\" up -d --remove-orphans; done; true"
 {{ end }}

@@ -1,23 +1,45 @@
-{{- /* Rendered only when the compose file changed since it was last applied, or a service's container is missing; an empty script is skipped by apply and diff */ -}}
+{{- /* Rendered only when a stack's compose file changed since it was last applied, a service's container is missing, or a stack that is no longer wanted still has containers; an empty script is skipped by apply and diff */ -}}
 {{- if and (eq .chezmoi.os "darwin") (lookPath "colima") (lookPath "docker") -}}
-{{- $compose := includeTemplate "private_dot_config/docker-services/compose.yaml.tmpl" . -}}
-{{- $hash := $compose | sha256sum -}}
-{{- $services := keys ($compose | fromYaml).services | sortAlpha -}}
+{{- /* Each stack is ~/.config/docker-services/<name>/compose.yaml, with `name: <name>` as its compose project. Keep in step with .chezmoiignore */ -}}
+{{- $wanted := list "dockhand" -}}
+{{- if and (eq .machine "work") (lookPath "op") -}}{{- $wanted = append $wanted "dropshare" -}}{{- end -}}
+{{- /* Every stack this script has ever managed: those not wanted here are taken down. docker-services was the single stack before the split */ -}}
+{{- $known := list "dockhand" "dropshare" "docker-services" -}}
 {{- $stateFile := joinPath .chezmoi.homeDir ".local/state/docker-services/compose.sha256" -}}
 {{- $applied := output "/bin/sh" "-c" `cat "$1" 2>/dev/null || true` "sh" $stateFile | trim -}}
 {{- /* Empty when docker isn't reachable yet, so every service counts as missing and the script waits for colima */ -}}
-{{- $existing := output "/bin/sh" "-c" `docker ps -a --filter label=com.docker.compose.project=docker-services --format '{{ .Label "com.docker.compose.service" }}' 2>/dev/null || true` | splitList "\n" -}}
+{{- $existing := output "/bin/sh" "-c" `docker ps -a --filter label=com.docker.compose.project --format '{{ .Label "com.docker.compose.project" }}/{{ .Label "com.docker.compose.service" }}' 2>/dev/null || true` | splitList "\n" -}}
+{{- $composes := "" -}}
 {{- $missing := false -}}
-{{- range $services -}}{{- if not (has . $existing) -}}{{- $missing = true -}}{{- end -}}{{- end -}}
-{{- if or (ne $hash $applied) $missing -}}
+{{- $services := list -}}
+{{- range $wanted -}}
+{{-   $stack := . -}}
+{{-   $compose := includeTemplate (printf "private_dot_config/docker-services/%s/compose.yaml.tmpl" $stack) $ -}}
+{{-   $composes = printf "%s\n---%s\n%s" $composes $stack $compose -}}
+{{-   range keys ($compose | fromYaml).services | sortAlpha -}}
+{{-     $services = append $services (printf "%s/%s" $stack .) -}}
+{{-     if not (has (printf "%s/%s" $stack .) $existing) -}}{{- $missing = true -}}{{- end -}}
+{{-   end -}}
+{{- end -}}
+{{- $retired := list -}}
+{{- range $known -}}
+{{-   $stack := . -}}
+{{-   if not (has $stack $wanted) -}}
+{{-     range $existing -}}{{- if hasPrefix (printf "%s/" $stack) . -}}{{- $retired = append $retired $stack -}}{{- end -}}{{- end -}}
+{{-   end -}}
+{{- end -}}
+{{- $retired = $retired | uniq -}}
+{{- $hash := $composes | sha256sum -}}
+{{- if or (ne $hash $applied) $missing $retired -}}
 #!/usr/bin/env bash
-# Starts the containers in ~/.config/docker-services/compose.yaml on colima, recreating any whose config changed
+# Starts the stacks in ~/.config/docker-services/*/compose.yaml on colima, recreating any container whose config changed,
+# and takes down stacks that are no longer wanted on this machine
 
 set -euo pipefail
 
 export PATH="/opt/homebrew/bin:$PATH"
 
-compose_file="$HOME/.config/docker-services/compose.yaml"
+stacks_dir="$HOME/.config/docker-services"
 state_file={{ $stateFile | quote }}
 
 # Warn but don't fail the apply: until it succeeds this script renders again on the next apply, so it retries
@@ -29,21 +51,26 @@ for _ in {1..30}; do
   sleep 2
 done
 docker info > /dev/null 2>&1 || warn "docker is not reachable (is colima running?)"
-
-# Containers made with `docker run` before the compose file have the same names, which compose can't take over
-# The list is rendered per machine and can be a single service
+{{ range $retired }}
+echo "Removing the {{ . }} stack, which is no longer wanted on this machine"
+docker compose -p {{ . | quote }} down --remove-orphans || warn "docker compose down {{ . }} failed"
+{{ end }}
+# Containers with the same name made outside the stack (by `docker run`, or by another stack before a service moved)
+# can't be taken over by compose. The list is rendered per machine and can be a single service
 # shellcheck disable=SC2043
-for name in {{ $services | join " " }}; do
+for service in {{ $services | join " " }}; do
+  stack="${service%%/*}"
+  name="${service#*/}"
   if docker container inspect "$name" > /dev/null 2>&1 &&
-    [ "$(docker container inspect -f '{{ `{{ index .Config.Labels "com.docker.compose.project" }}` }}' "$name")" != docker-services ]; then
-    echo "Removing $name, which wasn't created by docker compose (its data is in a volume or ~/Dropshare)"
+    [ "$(docker container inspect -f '{{ `{{ index .Config.Labels "com.docker.compose.project" }}` }}' "$name")" != "$stack" ]; then
+    echo "Removing $name, which wasn't created by the $stack stack (its data is in a volume or ~/Dropshare)"
     docker rm -f "$name" > /dev/null
   fi
 done
-
-echo "Starting docker services"
-docker compose -f "$compose_file" up -d --remove-orphans --quiet-pull || warn "docker compose up failed"
-
+{{ range $wanted }}
+echo "Starting the {{ . }} stack"
+docker compose -f "$stacks_dir/{{ . }}/compose.yaml" up -d --remove-orphans --quiet-pull || warn "docker compose up {{ . }} failed"
+{{ end }}
 mkdir -p "$(dirname "$state_file")"
 echo {{ $hash | quote }} > "$state_file"
 {{ end -}}
