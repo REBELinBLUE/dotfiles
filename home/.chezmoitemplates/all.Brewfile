@@ -451,6 +451,9 @@ cask 'fastmail'
 # Software for espresso display
 cask 'rebelinblue/taps/espressoflow-pro'
 
+# Finder sidebar icon customiser
+cask 'sidebarfavorites-manager'
+
 # Password manager
 # cask '1password', args: { appdir: "/Applications" } # Does not work outside of /Applications
 
