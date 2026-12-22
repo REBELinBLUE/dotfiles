@@ -5,9 +5,9 @@
 # fishmarks top-level `return` aborts fisher. Same workaround as
 # run_onchange_after_02-fisher-update.sh.tmpl, see
 # https://github.com/techwizrd/fishmarks/issues/28
-#[misc]
-#disable = ["shell"]
+[misc]
+disable = ["shell"]
 
-#[commands]
-#"Fisher" = "fish -c 'set --erase __fishmarks_conf_loaded; fisher update'"
+[commands]
+"Fisher" = "fish -c 'set --erase __fishmarks_conf_loaded; fisher update'"
 {{ end }}
