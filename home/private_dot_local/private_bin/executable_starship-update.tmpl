@@ -1,17 +1,22 @@
-{{- if and (eq .machine "server") (lookPath "starship") -}}
+{{- if eq .machine "server" -}}
 #!/usr/bin/env bash
+# Update starship to the latest release (run by topgrade's Starship step).
+# Does nothing if starship isn't installed: checked here rather than in the
+# template so the script always renders for servers and CI lints it
 
 set -uo pipefail
 
 RELEASE_URL="https://github.com/starship/starship/releases/latest"
 INSTALL_URL="https://starship.rs/install.sh"
 
+command -v starship >/dev/null || exit 0
+
 CURRENT=$(starship --version | head -n 1 | grep -oE '[0-9]+\.[0-9]+\.[0-9]+')
 LATEST=$(curl -sIL -o /dev/null -w '%{url_effective}' "$RELEASE_URL" | sed 's|.*/v||')
 
 if [ -n "$LATEST" ] && [ "$CURRENT" != "$LATEST" ]; then
   echo "Updating Starship from $CURRENT to $LATEST..."
-  
-  curl -fsSL https://starship.rs/install.sh | sh -s -- -y
+
+  curl -fsSL "$INSTALL_URL" | sh -s -- -y
 fi
-{{- end -}}
+{{ end -}}
