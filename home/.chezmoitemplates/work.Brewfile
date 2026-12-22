@@ -73,6 +73,7 @@ cask 'mimestream'
 # k8sman
 
 # Speech to text application
+# FIXME: Switch to apple dictation and set up keyboard shortcut in defaults?
 cask 'handy'
 
 # Finder sidebar icon customiser - To set an icon for dropshare folder
