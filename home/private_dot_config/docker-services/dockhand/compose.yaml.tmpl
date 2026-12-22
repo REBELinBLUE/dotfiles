@@ -1,0 +1,24 @@
+
+# Dockhand, a web UI for docker, at http://localhost:3000
+# Started by .chezmoiscripts/run_after_04-docker-services.sh whenever this file changes or its container is missing
+name: dockhand
+
+services:
+  dockhand:
+    image: fnsys/dockhand:latest
+    container_name: dockhand
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:3000:3000
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dockhand_data:/app/data
+      # Mounted at their host paths so Dockhand can adopt stacks (compose records each
+      # config file's host path). chezmoi owns the compose files under docker-services, so
+      # edits made to them in Dockhand are overwritten on the next apply
+      - {{ joinPath .chezmoi.homeDir ".config/docker-services" }}:{{ joinPath .chezmoi.homeDir ".config/docker-services" }}
+      - /Volumes/Workspace:/Volumes/Workspace
+
+volumes:
+  dockhand_data:
+    name: dockhand_data
