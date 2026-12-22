@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Pull the images of each stack in ~/.config/docker-services/*/compose.yaml and recreate any container whose image changed (run by topgrade)
+# Skipped when colima isn't running
+
+set -uo pipefail
+
+export PATH="/opt/homebrew/bin:$PATH"
+
+docker info > /dev/null 2>&1 || exit 0
+
+status=0
+
+for f in "$HOME"/.config/docker-services/*/compose.yaml; do
+    [ -f "$f" ] || continue
+    docker compose -f "$f" pull --quiet && docker compose -f "$f" up -d --remove-orphans || status=1
+done
+
+exit "$status"
