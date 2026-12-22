@@ -19,7 +19,7 @@ fish -c '
     # fishmarks conf.d does a top-level `return` when this is set, and fisher
     # sources it mid-update: that return aborts fisher, leaving later plugins
     # (fish-nvm, bass) deleted and never reinstalled
-    set --erase __fishmarks_conf_loaded
+    # set --erase __fishmarks_conf_loaded
 
     fisher update
 '
