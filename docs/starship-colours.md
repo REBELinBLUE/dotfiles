@@ -170,6 +170,23 @@ names, so a plain `red` in the palette would also darken the modules that use
   prompt: when the one after the context segment was lost, `$fill` and the time
   moved to the second line.
 
+## Checking for new options
+
+`docs/starship-options.py` compares `starship.toml` with the schema published
+for a Starship release. It lists the modules and options not used here, and
+any config keys the release no longer knows.
+
+```fish
+python3 ~/.local/share/chezmoi/docs/starship-options.py                   # the installed version
+python3 ~/.local/share/chezmoi/docs/starship-options.py --release latest  # the newest release
+python3 ~/.local/share/chezmoi/docs/starship-options.py --since 1.27.0    # only what was added after 1.27.0
+python3 ~/.local/share/chezmoi/docs/starship-options.py --update          # accept the list as the new baseline
+```
+
+Each run ends with what changed since the baseline, `starship-options.json`.
+Only `--update` rewrites that file: run it once you've dealt with the changes,
+and commit the result.
+
 ## Modules not used yet
 
 The Starship modules the main prompt doesn't use (as of starship 1.28):

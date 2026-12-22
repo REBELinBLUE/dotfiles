@@ -60,6 +60,7 @@ When removing things from dotfiles
 - `docs/yubikey-gpg.md`: Steps for creating a GPG key and moving its subkeys onto a YubiKey
 - `docs/hazel.md`: How to connect Hazel to its rules, which sync through iCloud Drive rather than chezmoi
 - `docs/vorssaint.md`: Which installed apps Vorssaint could replace, and which it can't
+- `docs/starship-options.py`: Lists the Starship modules and options `starship.toml` doesn't use, by comparing it with the schema for a Starship release. Run it after an upgrade: it ends with what changed since the baseline in `docs/starship-options.json`, which `--update` rewrites
 - `old/`: Legacy files, no longer used by anything but kept around as they are interesting...
 
 ### Linting
