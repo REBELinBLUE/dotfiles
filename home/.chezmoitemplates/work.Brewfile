@@ -71,3 +71,6 @@ cask 'mimestream'
 
 # Speech to text application
 cask 'handy'
+
+# Finder sidebar icon customiser - To set an icon for dropshare folder
+cask 'sidebarfavorites-manager'

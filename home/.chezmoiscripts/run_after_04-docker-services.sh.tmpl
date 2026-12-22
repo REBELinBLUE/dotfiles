@@ -31,6 +31,8 @@ done
 docker info > /dev/null 2>&1 || warn "docker is not reachable (is colima running?)"
 
 # Containers made with `docker run` before the compose file have the same names, which compose can't take over
+# The list is rendered per machine and can be a single service
+# shellcheck disable=SC2043
 for name in {{ $services | join " " }}; do
   if docker container inspect "$name" > /dev/null 2>&1 &&
     [ "$(docker container inspect -f '{{ `{{ index .Config.Labels "com.docker.compose.project" }}` }}' "$name")" != docker-services ]; then

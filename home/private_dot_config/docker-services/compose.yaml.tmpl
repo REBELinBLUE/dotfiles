@@ -4,8 +4,8 @@
 name: docker-services
 
 services:
-{{- /* The Dropshare key (~/.ssh/keys/dropshare_key.pub) is only written when op is installed */ -}}
-{{- if lookPath "op" }}
+{{- /* Only needed on the work machine. The Dropshare key (~/.ssh/keys/dropshare_key.pub) is only written when op is installed */ -}}
+{{- if and (eq .machine "work") (lookPath "op") }}
   # SSH/SFTP server for Dropshare uploads. ~/Dropshare is outside the folders colima's VM
   # can't see (Desktop, Documents, ~/Library/Containers)
   dropshare-sftp:
