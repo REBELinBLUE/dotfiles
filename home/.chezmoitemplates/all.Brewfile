@@ -446,19 +446,18 @@ cask 'pdf-expert'
 cask 'fastmail'
 
 # Hides the macOS Protection Override Live Activity and menu bar icon
-# cask 'stuible/tap/disbar', args: { appdir: "/Applications" }, trusted: true  # Does not work outside of /Applications
+# cask 'stuible/tap/disbar', args: { appdir: '/Applications' }, trusted: true  # Does not work outside of /Applications
 
 # Software for espresso display
 cask 'rebelinblue/taps/espressoflow-pro'
 
 # Password manager
-# cask '1password', args: { appdir: "/Applications" } # Does not work outside of /Applications
+# cask '1password', args: { appdir: '/Applications' } # Does not work outside of /Applications
 
 # Pkg files which can't be installed as non admin user
 # Optimise your webcam, headset, and Logi Dock for video meetings
 # cask 'logitune'
 
-# Speech to text application
-cask 'handy' 
+cask 'rebelinblue/taps/purr'
 
 # VS Code extensions?

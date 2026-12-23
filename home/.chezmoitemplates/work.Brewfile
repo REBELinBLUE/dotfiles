@@ -64,6 +64,11 @@ cask 'claude'
 cask 'intellij-idea'
 # Native app email client for Gmail
 cask 'mimestream'
+# Finder sidebar icon customiser - To set an icon for dropshare folder
+cask 'sidebarfavorites-manager'
+
+# Speech to text application
+cask 'handy' 
 
 # Pkg files which can't be installed as non admin user
 # cask 'zoom' 
@@ -71,6 +76,3 @@ cask 'mimestream'
 
 # Not available in casks
 # k8sman
-
-# Finder sidebar icon customiser - To set an icon for dropshare folder
-cask 'sidebarfavorites-manager'
