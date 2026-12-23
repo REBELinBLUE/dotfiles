@@ -108,6 +108,9 @@ defaults write com.apple.dock showAppExposeGestureEnabled -bool true
 # Don't turn dictation on automatically
 defaults write com.apple.HIToolbox AppleDictationAutoEnable -int 0
 
+# Press fn/globe key to: Do Nothing (0 = Do Nothing, 1 = Change Input Source, 2 = Show Emoji & Symbols, 3 = Start Dictation)
+defaults write com.apple.HIToolbox AppleFnUsageType -int 0
+
 # Set language and text formats
 defaults write NSGlobalDomain AppleLanguages -array "en-GB"
 defaults write NSGlobalDomain AppleLocale -string "en_GB"
