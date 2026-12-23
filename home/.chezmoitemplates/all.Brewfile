@@ -451,6 +451,9 @@ cask 'fastmail'
 # Software for espresso display
 cask 'rebelinblue/taps/espressoflow-pro'
 
+# Speech-to-text and AI text processing
+cask 'typewhisper'
+
 # Password manager
 # cask '1password', args: { appdir: '/Applications' } # Does not work outside of /Applications
 

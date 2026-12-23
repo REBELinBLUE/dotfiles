@@ -4,10 +4,8 @@
 remove:
   # Homebrew formulae and casks (uninstalled with --zap)
   brew:
-    - elio
-    - resvg
-    - poppler
-    - sevenzip
+    - handy
+    - rebelinblue/taps/purr
 
   # Helm plugin names
   helm:

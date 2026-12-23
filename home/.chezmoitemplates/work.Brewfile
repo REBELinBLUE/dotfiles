@@ -67,9 +67,6 @@ cask 'mimestream'
 # Finder sidebar icon customiser - To set an icon for dropshare folder
 cask 'sidebarfavorites-manager'
 
-# Speech to text application
-cask 'handy' 
-
 # Pkg files which can't be installed as non admin user
 # cask 'zoom' 
 # cask 'microsoft-teams'
