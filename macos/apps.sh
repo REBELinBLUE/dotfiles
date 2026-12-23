@@ -220,8 +220,8 @@ fi
 if has_app LaunchOS; then
     quit_app LaunchOS
 
-    # Open with Ctrl+Space
-    defaults write app.remixdesign.LaunchOS KeyboardShortcuts_launchApp -string '{"carbonModifiers":4096,"carbonKeyCode":49}'
+    # Open with ⌥Space
+    defaults write app.remixdesign.LaunchOS KeyboardShortcuts_launchApp -string '{"carbonModifiers":2048,"carbonKeyCode":49}'
 
     # No menu bar icon
     defaults write app.remixdesign.LaunchOS MenuBarIcon -string off
