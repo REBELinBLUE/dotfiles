@@ -2,9 +2,10 @@
 
 tap 'warrensbox/tap', trusted: true
 tap 'rebelinblue/taps', trusted: true
+tap 'buo/cask-upgrade', trusted: true
 
 # Manage your dotfiles across multiple diverse machines, securely
-brew "chezmoi"
+brew 'chezmoi'
 
 ###########################
 # Install standard tools
@@ -460,7 +461,5 @@ cask 'typewhisper'
 # Pkg files which can't be installed as non admin user
 # Optimise your webcam, headset, and Logi Dock for video meetings
 # cask 'logitune'
-
-cask 'rebelinblue/taps/purr'
 
 # VS Code extensions?
