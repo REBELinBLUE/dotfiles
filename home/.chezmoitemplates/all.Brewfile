@@ -451,7 +451,6 @@ cask 'capybar'
 # Hides the macOS Protection Override Live Activity and menu bar icon
 # cask 'stuible/tap/disbar', args: { appdir: '/Applications' }, trusted: true  # Does not work outside of /Applications
 
-
 # Software for espresso display
 cask 'rebelinblue/taps/espressoflow-pro'
 
