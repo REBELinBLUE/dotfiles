@@ -3,5 +3,15 @@
 
 disable = ["remotes"]
 
-remote_topgrades = ["linode", "controller"]
+remote_topgrades = [
+    "linode",
+    "controller",
+    # K3S Raspberry Pi Cluster
+    "master",
+    "node-1",
+    "node-2",
+    "node-3"
+]
+
+ssh_arguments = "-o ConnectTimeout=5"
 {{ end }}
