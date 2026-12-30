@@ -336,3 +336,26 @@ if has_app Unclutter && has_container "$unclutter_group" Unclutter; then
     # Automation off
     defaults write "$unclutter_prefs" Automation_isDisabled -bool true
 fi
+
+###############################################################################
+# CapyBar                                                                     #
+###############################################################################
+
+if has_app CapyBar; then
+    quit_app CapyBar
+
+    # Capybara menu bar icon, and don't show apps that aren't running
+    defaults write app.capybar.CapyBar menuBarIcon -string capybara
+    defaults write app.capybar.CapyBar showsNotRunningApps -bool false
+
+    # Show VPN status, and hide newly detected apps by default
+    defaults write app.capybar.CapyBar showsVPNStatus -bool true
+    defaults write app.capybar.CapyBar hideNewApps -bool true
+
+    # Toggle with ⌘.
+    defaults write app.capybar.CapyBar hotkey -dict key -string "." keyCode -int 47 modifiers -int 8
+
+    # Don't check for updates or offer to add a login item
+    defaults write app.capybar.CapyBar checksForUpdates -bool false
+    defaults write app.capybar.CapyBar loginItemOffered -bool true
+fi
