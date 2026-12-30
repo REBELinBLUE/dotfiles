@@ -1,13 +1,5 @@
 [misc]
 
-# Disable specific steps - same options as the command line flag
-disable = [
-    # Causing "Cannot start the IDE" error
-    "jetbrains_phpstorm", 
-    "jetbrains_idea", 
-    "jetbrains_datagrip"
-]
-
 # Update chezmoi first
 first = ["chezmoi"]
 

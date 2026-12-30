@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "darwin" -}}
+[misc]
+
+disable = ["remotes"]
+
+remote_topgrades = ["linode", "controller"]
+{{ end }}
